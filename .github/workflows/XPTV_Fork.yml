@@ -23,9 +23,9 @@ jobs:
       # fork XPTV 
     - name: Fork XPTV Source
       run: |
-        mkdir -p OmniAura-repo/XPTV
+        mkdir -p OmniAura-repo/xptv
         git clone -b main https://github.com/fangkuia/XPTV.git  mki_Tmp
-        cp -r mki_Tmp/* OmniAura-repo/XPTV
+        cp -r mki_Tmp/* OmniAura-repo/xptv
         rm -rf mki_Tmp  
 
 
