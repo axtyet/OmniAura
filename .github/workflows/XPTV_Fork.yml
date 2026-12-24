@@ -14,8 +14,8 @@ jobs:
     - name: Checkout target repository
       uses: actions/checkout@v4.1.0
       with:
-        repository: axtyet/Voyagers
-        path: Voyagers-repo
+        repository: axtyet/OmniAura
+        path: OmniAura-repo
 
 ######
 
@@ -23,9 +23,9 @@ jobs:
       # fork XPTV 
     - name: Fork XPTV Source
       run: |
-        mkdir -p Voyagers-repo/XPTV
+        mkdir -p OmniAura-repo/XPTV
         git clone -b main https://github.com/fangkuia/XPTV.git  mki_Tmp
-        cp -r mki_Tmp/* Voyagers-repo/XPTV
+        cp -r mki_Tmp/* OmniAura-repo/XPTV
         rm -rf mki_Tmp  
 
 
@@ -34,7 +34,7 @@ jobs:
       # 保存、推送   
     - name: Add and Commits
       run: |
-        cd Voyagers-repo
+        cd OmniAura-repo
          if [[ -n $(git status -s) ]]; then
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
