@@ -4,54 +4,79 @@
   "author": "axtyet",
   "sources": [
     {
-      "name": "糖心Vlog",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%B3%96%E5%BF%83Vlog.webox.enc"
-    },
-    {
       "name": "粉猪追剧",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%B2%89%E7%8C%AA%E8%BF%BD%E5%89%A7.webox.enc"
-    },
-    {
-      "name": "黄果",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E9%BB%84%E6%9E%9C.webox.js"
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E5%BD%B1%E8%A7%86/%E7%B2%89%E7%8C%AA%E8%BF%BD%E5%89%A7.webox.enc"
     },
     {
       "name": "橘子动漫",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E6%A9%98%E5%AD%90%E5%8A%A8%E6%BC%AB.webox.js"
-    },
-    {
-      "name": "黑桃短剧",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E9%BB%91%E6%A1%83%E7%9F%AD%E5%89%A7.webox.js"
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E5%BD%B1%E8%A7%86/%E6%A9%98%E5%AD%90%E5%8A%A8%E6%BC%AB.webox.js"
     },
     {
       "name": "瓜子",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%93%9C%E5%AD%90.webox.enc"
-    },
-    {
-      "name": "红果短剧",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7-0.1.36.webox.enc"
-    },
-    {
-      "name": "51吃瓜",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/51%E5%90%83%E7%93%9C.webox.enc"
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E5%BD%B1%E8%A7%86/%E7%93%9C%E5%AD%90.webox.enc"
     },
     {
       "name": "剧踪影院",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E5%89%A7%E8%B8%AA%E5%BD%B1%E9%99%A2.webox.enc"
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E5%BD%B1%E8%A7%86/%E5%89%A7%E8%B8%AA%E5%BD%B1%E9%99%A2.webox.enc"
+    },
+    {
+      "name": "蒙太奇",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E5%BD%B1%E8%A7%86/%E8%92%99%E5%A4%AA%E5%A5%87.webox.enc"
+    },
+    {
+      "name": "欧乐影院",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E5%BD%B1%E8%A7%86/%E6%AC%A7%E4%B9%90%E5%BD%B1%E9%99%A2.webox.js"
+    },
+    {
+      "name": "央视频原生",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%9B%B4%E6%92%AD/%E5%A4%AE%E8%A7%86%E9%A2%91%E5%8E%9F%E7%94%9F-0.2.5.webox.enc"
+    },
+    {
+      "name": "咪咕直播",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%9B%B4%E6%92%AD/%E5%92%AA%E5%92%95%E7%9B%B4%E6%92%AD.webox.enc"
+    },
+    {
+      "name": "黄果",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%9F%AD%E5%89%A7/%E9%BB%84%E6%9E%9C.webox.js"
+    },
+    {
+      "name": "黑桃短剧",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%9F%AD%E5%89%A7/%E9%BB%91%E6%A1%83%E7%9F%AD%E5%89%A7.webox.js"
+    },
+    {
+      "name": "红果短剧",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%9F%AD%E5%89%A7/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7-0.1.36.webox.enc"
+    },
+    {
+      "name": "糖心Vlog",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/18%2B/%E7%B3%96%E5%BF%83Vlog.webox.enc"
+    },
+    {
+      "name": "51吃瓜",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/18%2B/51%E5%90%83%E7%93%9C.webox.enc"
     },
     {
       "name": "黑料网",
       "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E9%BB%91%E6%96%99%E7%BD%91.webox.enc"
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/18%2B/%E9%BB%91%E6%96%99%E7%BD%91.webox.enc"
+    },
+    {
+      "name": "每日大赛",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/18%2B/%E6%AF%8F%E6%97%A5%E5%A4%A7%E8%B5%9B.webox.enc"
     }
   ]
 }
