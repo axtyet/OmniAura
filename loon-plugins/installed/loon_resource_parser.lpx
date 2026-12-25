@@ -25,4 +25,4 @@ tlsProfile = select,"不处理","global","default","safari-ios18","safari-ios-26
 timeout = select,"30","60","120","300",tag=超时配置,desc=设置解析器超时时间默认 30 秒
 
 [Script]
-generic then script("https://raw.githubusercontent.com/mc2u/Loon/refs/heads/main/Scripts/loon_resource_parser.js", {${pre}, ${suf}, ${emoji}, ${rename}, ${sort}, ${exc}, ${ua}, ${userAgent}, ${noCache}, ${importNodes}, ${tlsProfile}}) with tag="资源解析器", img_url="https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png", timeout=${timeout}
+generic then script("https://raw.githubusercontent.com/axtyet/OmniAura/main/loon-plugins/scripts/loon_resource_parser.js", {${pre}, ${suf}, ${emoji}, ${rename}, ${sort}, ${exc}, ${ua}, ${userAgent}, ${noCache}, ${importNodes}, ${tlsProfile}}) with tag="资源解析器", img_url="https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png", timeout=${timeout}

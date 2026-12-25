@@ -4,7 +4,7 @@
 #!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Shin-chan/Shin-chan-1052.png
 
 [Script]
-http-response https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/membership\/user script-path=https://raw.githubusercontent.com/chengkongyiban/shadowrocket/main/scripts/bdcloud.js,requires-body=true,script-update-interval=0,tag=BaiduCloud
+http-response https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/membership\/user script-path=https://raw.githubusercontent.com/axtyet/OmniAura/main/loon-plugins/scripts/bdcloud.js,requires-body=true,script-update-interval=0,tag=BaiduCloud
 
 [MITM]
 hostname = pan.baidu.com

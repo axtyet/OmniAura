@@ -16,13 +16,13 @@
 DOMAIN,scripthub.vercel.app,PROXY
 
 [Script]
-request if ${url} ~= /^https?:\/\/script\.hub\/($|edit\/|reload)/i then script("https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js") with tag="Script Hub: 前端", timeout=300
+request if ${url} ~= /^https?:\/\/script\.hub\/($|edit\/|reload)/i then script("https://raw.githubusercontent.com/axtyet/OmniAura/main/loon-plugins/scripts/script-hub.js") with tag="Script Hub: 前端", timeout=300
 
-request if ${url} ~= /^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|shadowrocket-module|loon-plugin|all-module)/i then script("https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js") with tag="Script Hub: 重写转换", timeout=300
+request if ${url} ~= /^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|shadowrocket-module|loon-plugin|all-module)/i then script("https://raw.githubusercontent.com/axtyet/OmniAura/main/loon-plugins/scripts/Rewrite-Parser.js") with tag="Script Hub: 重写转换", timeout=300
 
-request if ${url} ~= /^https?:\/\/script\.hub\/file\/_start_\/.+type=rule-set/i then script("https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js") with tag="Script Hub: 规则集转换", timeout=300
+request if ${url} ~= /^https?:\/\/script\.hub\/file\/_start_\/.+type=rule-set/i then script("https://raw.githubusercontent.com/axtyet/OmniAura/main/loon-plugins/scripts/rule-parser.js") with tag="Script Hub: 规则集转换", timeout=300
 
-request if ${url} ~= /^https?:\/\/script\.hub\/convert\//i then script("https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js") with tag="Script Hub: 脚本转换", timeout=300
+request if ${url} ~= /^https?:\/\/script\.hub\/convert\//i then script("https://raw.githubusercontent.com/axtyet/OmniAura/main/loon-plugins/scripts/script-converter.js") with tag="Script Hub: 脚本转换", timeout=300
 
 [MITM]
 hostname = script.hub, *.script.hub
