@@ -1,0 +1,12 @@
+{
+  "name": "WeBox",
+  "version": 1,
+  "author": "axtyet",
+  "sources": [
+    {
+      "name": "糖心Vlog",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/%E7%B3%96%E5%BF%83Vlog.webox.enc"
+    }
+  ]
+}
