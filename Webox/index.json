@@ -34,11 +34,6 @@
       "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/Movies/%E6%AC%A7%E4%B9%90%E5%BD%B1%E9%99%A2.webox.js"
     },
     {
-      "name": "girigirilove",
-      "type": "js",
-      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/Movies/girigirilove.webox.js"
-    },
-    {
       "name": "独播库",
       "type": "js",
       "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/Movies/%E7%8B%AC%E6%92%AD%E5%BA%93.webox.js"
@@ -47,6 +42,11 @@
       "name": "4k影视",
       "type": "js",
       "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/Movies/4k%E5%BD%B1%E8%A7%86.webox.js"
+    },
+    {
+      "name": "多多",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/Movies/%E5%A4%9A%E5%A4%9A.webox.enc"
     },
     {
       "name": "央视频原生",
@@ -117,6 +117,21 @@
       "name": "one一个",
       "type": "js",
       "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/18%2B/one%E4%B8%80%E4%B8%AA.webox.js"
+    },
+    {
+      "name": "girigirilove",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/18%2B/girigirilove.webox.js"
+    },
+    {
+      "name": "91短视频",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/18%2B/91%E7%9F%AD%E8%A7%86%E9%A2%91.webox.enc"
+    },
+    {
+      "name": "MemoJav",
+      "type": "js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/Webox/18%2B/MemoJav-v1.8.1.webox.js"
     }
   ]
 }
