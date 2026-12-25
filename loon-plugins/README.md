@@ -72,4 +72,4 @@
 
 | 插件 | 用途 | 安装链接 |
 |---|---|---|
-| （暂无） | | |
+| 优酷去广告（作者：杏九，源自 xingjiu29/Youku） | 移除优酷全场景广告，67 项开关 | https://raw.githubusercontent.com/axtyet/OmniAura/main/loon-plugins/Youku.plugin |
