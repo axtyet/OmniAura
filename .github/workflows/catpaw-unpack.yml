@@ -1,0 +1,21 @@
+name: CatPaw unpack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack luyett bundle into CatPaw/
+        run: |
+          cat catpaw-dist.part00 catpaw-dist.part01 catpaw-dist.part02 catpaw-dist.part03 | base64 -d > /tmp/dist.zip
+          mkdir -p CatPaw
+          unzip -o /tmp/dist.zip -x '__MACOSX/*' -d CatPaw
+          test "$(md5sum CatPaw/index.js | cut -d' ' -f1)" = "$(cat CatPaw/index.js.md5)"
+          rm -f catpaw-dist.part00 catpaw-dist.part01 catpaw-dist.part02 catpaw-dist.part03
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add CatPaw luyett bundle, remove temp chunks"
+          git push
