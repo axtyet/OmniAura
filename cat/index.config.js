@@ -24,5 +24,10 @@ __export(index_config_exports, {
 module.exports = __toCommonJS(index_config_exports);
 var index_config_default = {
   demo: {},
+  douban: {},
+  bilibili: {
+    // 可选：填 B 站 cookie 后清晰度上限更高；留空走未登录（约 720P）
+    cookie: ""
+  },
   color: []
 };
