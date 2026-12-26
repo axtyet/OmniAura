@@ -1,6 +1,6 @@
 # MusicSources
 
-洛雪音源托管，共 10 个。索引：`index.json`，订阅链接：
+洛雪音源托管，共 12 个。索引：`index.json`，订阅链接：
 
 ```
 https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
@@ -18,3 +18,5 @@ https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
 | 墨澜音乐源v2.4.0 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%A2%A8%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90v2.4.0.js |
 | 听风落雪音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%90%AC%E9%A3%8E%E8%90%BD%E9%9B%AA%E9%9F%B3%E6%BA%90.js |
 | 裤佬SVIP音源(二改整合版) v3.1.0 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90%28%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88%29%20v3.1.0.js |
+| shiyin-请勿外传-1.7 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/shiyin-%E8%AF%B7%E5%8B%BF%E5%A4%96%E4%BC%A0-1.7.js |
+| lx-source | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/lx-source.js |

@@ -11,7 +11,7 @@
 | [`CatPaw/`](CatPaw/) | CatVod/CatPaw 猫源整包 |
 | [`Webox/`](Webox/) | WeBox 源，按 Movies / Live / Drama / 18+ 分类 |
 | [`xptv/`](xptv/) | XPTV 影视源（自动同步上游） |
-| [`MusicSources/`](MusicSources/) | 洛雪音源（10 个），索引 `MusicSources/index.json` |
+| [`MusicSources/`](MusicSources/) | 洛雪音源（12 个），索引 `MusicSources/index.json` |
 
 上游脚本镜像不在本仓库，需要时引用 [axtyet/Luminous](https://github.com/axtyet/Luminous) 的 `upstream/`。
 

@@ -49,6 +49,16 @@
       "name": "裤佬SVIP音源(二改整合版) v3.1.0",
       "file": "裤佬SVIP音源(二改整合版) v3.1.0.js",
       "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90%28%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88%29%20v3.1.0.js"
+    },
+    {
+      "name": "shiyin-请勿外传-1.7",
+      "file": "shiyin-请勿外传-1.7.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/shiyin-%E8%AF%B7%E5%8B%BF%E5%A4%96%E4%BC%A0-1.7.js"
+    },
+    {
+      "name": "lx-source",
+      "file": "lx-source.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/lx-source.js"
     }
   ]
 }
