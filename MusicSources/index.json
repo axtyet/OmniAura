@@ -59,6 +59,11 @@
       "name": "lx-source",
       "file": "lx-source.js",
       "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/lx-source.js"
+    },
+    {
+      "name": "全缝合音源-音质最高-1.0.0",
+      "file": "全缝合音源-音质最高-1.0.0.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%85%A8%E7%BC%9D%E5%90%88%E9%9F%B3%E6%BA%90-%E9%9F%B3%E8%B4%A8%E6%9C%80%E9%AB%98-1.0.0.js"
     }
   ]
 }
