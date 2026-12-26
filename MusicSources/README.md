@@ -1,0 +1,20 @@
+# MusicSources
+
+洛雪音源托管，共 10 个。索引：`index.json`，订阅链接：
+
+```
+https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
+```
+
+| 音源 | 导入链接 |
+|---|---|
+| 椰子音源 春·清明 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%A4%B0%E5%AD%90%E9%9F%B3%E6%BA%90%20%E6%98%A5%C2%B7%E6%B8%85%E6%98%8E.js |
+| 念心音源v1.0.2 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%BF%B5%E5%BF%83%E9%9F%B3%E6%BA%90v1.0.2.js |
+| 拾光·春·谷雨 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%8B%BE%E5%85%89%C2%B7%E6%98%A5%C2%B7%E8%B0%B7%E9%9B%A8.js |
+| 独家音源-v8 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90-v8.js |
+| 三姓音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E4%B8%89%E5%A7%93%E9%9F%B3%E6%BA%90.js |
+| 栖弦Dev1.1.2蛊 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%A0%96%E5%BC%A6Dev1.1.2%E8%9B%8A.js |
+| 安妮独家音源 v7.01 洛雪兼容版 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%AE%89%E5%A6%AE%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90%20v7.01%20%E6%B4%9B%E9%9B%AA%E5%85%BC%E5%AE%B9%E7%89%88.js |
+| 墨澜音乐源v2.4.0 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%A2%A8%E6%BE%9C%E9%9F%B3%E4%B9%90%E6%BA%90v2.4.0.js |
+| 听风落雪音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%90%AC%E9%A3%8E%E8%90%BD%E9%9B%AA%E9%9F%B3%E6%BA%90.js |
+| 裤佬SVIP音源(二改整合版) v3.1.0 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%A3%A4%E4%BD%ACSVIP%E9%9F%B3%E6%BA%90%28%E4%BA%8C%E6%94%B9%E6%95%B4%E5%90%88%E7%89%88%29%20v3.1.0.js |
