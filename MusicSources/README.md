@@ -1,6 +1,6 @@
 # MusicSources
 
-洛雪音源托管，共 29 个。索引：`index.json`，订阅链接：
+洛雪音源托管，共 27 个。索引：`index.json`，订阅链接：
 
 ```
 https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
@@ -24,8 +24,6 @@ https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
 | 长青SVIP音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E9%95%BF%E9%9D%92SVIP%E9%9F%B3%E6%BA%90.js |
 | 非常刀 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E9%9D%9E%E5%B8%B8%E5%88%80.js |
 | fish_music | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/fish_music.js |
-| 野花🌷 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E9%87%8E%E8%8A%B1%F0%9F%8C%B7.js |
-| 野草🌾 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E9%87%8E%E8%8D%89%F0%9F%8C%BE.js |
 | 𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/HelloWorld.js |
 | 幻音音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%B9%BB%E9%9F%B3%E9%9F%B3%E6%BA%90.js |
 | Huibq_lxmusic源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/Huibq_lxmusic%E6%BA%90.js |
