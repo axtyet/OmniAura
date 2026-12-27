@@ -1,6 +1,6 @@
 # MusicSources
 
-洛雪音源托管，共 13 个。索引：`index.json`，订阅链接：
+洛雪音源托管，共 29 个。索引：`index.json`，订阅链接：
 
 ```
 https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
@@ -21,3 +21,19 @@ https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
 | shiyin-请勿外传-1.7 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/shiyin-%E8%AF%B7%E5%8B%BF%E5%A4%96%E4%BC%A0-1.7.js |
 | lx-source | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/lx-source.js |
 | 全缝合音源-音质最高-1.0.0 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%85%A8%E7%BC%9D%E5%90%88%E9%9F%B3%E6%BA%90-%E9%9F%B3%E8%B4%A8%E6%9C%80%E9%AB%98-1.0.0.js |
+| 长青SVIP音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E9%95%BF%E9%9D%92SVIP%E9%9F%B3%E6%BA%90.js |
+| 非常刀 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E9%9D%9E%E5%B8%B8%E5%88%80.js |
+| fish_music | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/fish_music.js |
+| 野花🌷 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E9%87%8E%E8%8A%B1%F0%9F%8C%B7.js |
+| 野草🌾 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E9%87%8E%E8%8D%89%F0%9F%8C%BE.js |
+| 𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/HelloWorld.js |
+| 幻音音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%B9%BB%E9%9F%B3%E9%9F%B3%E6%BA%90.js |
+| Huibq_lxmusic源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/Huibq_lxmusic%E6%BA%90.js |
+| HYWmusic_公益版 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/HYWmusic_%E5%85%AC%E7%9B%8A%E7%89%88.js |
+| 杰翔聚合音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%9D%B0%E7%BF%94%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90.js |
+| 聚合API接口 (CF) | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%81%9A%E5%90%88API%E6%8E%A5%E5%8F%A3%20%28CF%29.js |
+| 全豆要[聚合音源] | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%85%A8%E8%B1%86%E8%A6%81%5B%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%5D.js |
+| 溯音音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%BA%AF%E9%9F%B3%E9%9F%B3%E6%BA%90.js |
+| 星海音乐源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%98%9F%E6%B5%B7%E9%9F%B3%E4%B9%90%E6%BA%90.js |
+| 星澜聚合音源 (StellarWave) | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20%28StellarWave%29.js |
+| lx-玉宁熙-Pro | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/lx-%E7%8E%89%E5%AE%81%E7%86%99-Pro.js |
