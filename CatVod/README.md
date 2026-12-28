@@ -25,5 +25,6 @@ TVBox 站点：03影院[优]、可可影视[优]、木兮[优]、Alist[盘]、�
 
 ## 说明
 
-- bundle 源自用户提供的现成猫源包（luyett 风格，2026-12-28），已排除全部 🔞 成人源（13 个）并在 bundle 层面过滤，暗号模式也无法恢复；版权归原作者所有。TVBox 版源文件源自 drpy-node（drpyS）v2.0.7 bundle 包（2026-11-15）。
+- bundle 为自写实现（2026-12-28）：按站点名单逐站从零编写 spider（CatPawOpen 格式），不含成人源。个别站点因域名失效/接口加密/需登录暂时无数据（聚影、久久短剧、瓜子影视、懂片帝、听友听书等），保留占位待修复。TVBox 版源文件源自 drpy-node（drpyS）v2.0.7 bundle 包（2026-11-15）。
+- ⚙️ 配置中心：网盘站（玩偶/蜗牛/盘搜/TG搜/123社区/我的网盘/网盘合集等）转存播放需填对应网盘 cookie/token。打开配置中心任意配置项播放「打开配置网页」在表单填写保存；或在配置中心搜索框输入 `字段名=值`（如 `quark_cookie=xxxx`，字段：ali_token、quark_cookie、uc_cookie、uc_token、y115_cookie、baidu_cookie、tianyi_cookie、pan123_cookie、pan123_token、pikpak_cookie、xunlei_cookie），清除输入 `clear 字段名`。凭据只保存在 App 本地 db.json，不上传。
 - `index.config.js` 中网盘 cookie/token/密码均为空占位，不含任何账号信息；填入自己的凭据时请勿提交到公开仓库。
