@@ -1,7 +1,29 @@
-import os, glob
-for p in glob.glob("MusicSources/*.js") + ["icons/cleanup-trigger.txt"]:
-    os.remove(p)
-with open(".github/scripts/generate_image_json.py", "w", encoding="utf-8") as f:
-    f.write('import os\nimport json\n\ndef generate_json():\n    image_folder = \'icons\'\n    json_data = {\n        "name": "图标收集",\n        "description": "自用icon图标,144×144",\n        "icons": []\n    }\n    for root, dirs, files in os.walk(image_folder):\n        for file in files:\n            if file.lower().endswith((".png", ".jpg", ".jpeg")):\n                filename = os.path.splitext(file)[0]\n                image_path = os.path.join(root, file).replace(\'\\\\\', \'/\')\n                repo = os.environ.get(\'GITHUB_REPOSITORY\', \'axtyet/OmniAura\')\n                raw_url = f"https://raw.githubusercontent.com/{repo}/main/{image_path}"\n                json_data["icons"].append({"name": filename, "url": raw_url})\n    json_data["icons"].sort(key=lambda item: item[\'name\'].lower())\n    output_path = os.path.join(os.getcwd(), \'icons.json\')\n    with open(output_path, \'w\', encoding=\'utf-8\') as json_file:\n        json.dump(json_data, json_file, ensure_ascii=False, indent=2)\n        json_file.write(\'\\n\')\n    if os.environ.get(\'GITHUB_STATE\'):\n        with open(os.environ[\'GITHUB_STATE\'], \'a\') as state_file:\n            state_file.write(f"ICONS_JSON_PATH={output_path}\\n")\n\nif __name__ == "__main__":\n    generate_json()\n')
-exec(compile('import os\nimport json\n\ndef generate_json():\n    image_folder = \'icons\'\n    json_data = {\n        "name": "图标收集",\n        "description": "自用icon图标,144×144",\n        "icons": []\n    }\n    for root, dirs, files in os.walk(image_folder):\n        for file in files:\n            if file.lower().endswith((".png", ".jpg", ".jpeg")):\n                filename = os.path.splitext(file)[0]\n                image_path = os.path.join(root, file).replace(\'\\\\\', \'/\')\n                repo = os.environ.get(\'GITHUB_REPOSITORY\', \'axtyet/OmniAura\')\n                raw_url = f"https://raw.githubusercontent.com/{repo}/main/{image_path}"\n                json_data["icons"].append({"name": filename, "url": raw_url})\n    json_data["icons"].sort(key=lambda item: item[\'name\'].lower())\n    output_path = os.path.join(os.getcwd(), \'icons.json\')\n    with open(output_path, \'w\', encoding=\'utf-8\') as json_file:\n        json.dump(json_data, json_file, ensure_ascii=False, indent=2)\n        json_file.write(\'\\n\')\n    if os.environ.get(\'GITHUB_STATE\'):\n        with open(os.environ[\'GITHUB_STATE\'], \'a\') as state_file:\n            state_file.write(f"ICONS_JSON_PATH={output_path}\\n")\n\nif __name__ == "__main__":\n    generate_json()\n', "generate_image_json.py", "exec"))
-generate_json()
+import os
+import json
+
+def generate_json():
+    image_folder = 'icons'
+    json_data = {
+        "name": "图标收集",
+        "description": "自用icon图标,144×144",
+        "icons": []
+    }
+    for root, dirs, files in os.walk(image_folder):
+        for file in files:
+            if file.lower().endswith((".png", ".jpg", ".jpeg")):
+                filename = os.path.splitext(file)[0]
+                image_path = os.path.join(root, file).replace('\\', '/')
+                repo = os.environ.get('GITHUB_REPOSITORY', 'axtyet/OmniAura')
+                raw_url = f"https://raw.githubusercontent.com/{repo}/main/{image_path}"
+                json_data["icons"].append({"name": filename, "url": raw_url})
+    json_data["icons"].sort(key=lambda item: item['name'].lower())
+    output_path = os.path.join(os.getcwd(), 'icons.json')
+    with open(output_path, 'w', encoding='utf-8') as json_file:
+        json.dump(json_data, json_file, ensure_ascii=False, indent=2)
+        json_file.write('\n')
+    if os.environ.get('GITHUB_STATE'):
+        with open(os.environ['GITHUB_STATE'], 'a') as state_file:
+            state_file.write(f"ICONS_JSON_PATH={output_path}\n")
+
+if __name__ == "__main__":
+    generate_json()
