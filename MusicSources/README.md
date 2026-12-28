@@ -35,3 +35,5 @@ https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
 | 星海音乐源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%98%9F%E6%B5%B7%E9%9F%B3%E4%B9%90%E6%BA%90.js |
 | 星澜聚合音源 (StellarWave) | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20%28StellarWave%29.js |
 | lx-玉宁熙-Pro | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/lx-%E7%8E%89%E5%AE%81%E7%86%99-Pro.js |
+
+> 来源说明：其中 14 个音源（长青SVIP音源、非常刀、fish_music、𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ、幻音音源、Huibq_lxmusic源、HYWmusic_公益版、杰翔聚合音源、聚合API接口 (CF)、全豆要[聚合音源]、溯音音源、星海音乐源、星澜聚合音源 (StellarWave)、lx-玉宁熙-Pro）来自上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) 的 latest 版，版权归原作者所有；检测到上游更新后会自动拉取同步到本目录。
