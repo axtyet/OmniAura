@@ -1,6 +1,6 @@
 # MusicSources
 
-洛雪音源托管，共 27 个。索引：`index.json`，订阅链接：
+洛雪音源托管，共 33 个。索引：`index.json`，订阅链接：
 
 ```
 https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
@@ -36,4 +36,12 @@ https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
 | 星澜聚合音源 (StellarWave) | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%98%9F%E6%BE%9C%E8%81%9A%E5%90%88%E9%9F%B3%E6%BA%90%20%28StellarWave%29.js |
 | lx-玉宁熙-Pro | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/lx-%E7%8E%89%E5%AE%81%E7%86%99-Pro.js |
 
+| gdstudio音乐源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/gdstudio%E9%9F%B3%E4%B9%90%E6%BA%90.js |
+| 屿溪-终章 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%B1%BF%E6%BA%AA-%E7%BB%88%E7%AB%A0.js |
+| 收集の聚合接口 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%94%B6%E9%9B%86%E3%81%AE%E8%81%9A%E5%90%88%E6%8E%A5%E5%8F%A3.js |
+| 稳定版音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E7%A8%B3%E5%AE%9A%E7%89%88%E9%9F%B3%E6%BA%90.js |
+| 统一音乐源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E7%BB%9F%E4%B8%80%E9%9F%B3%E4%B9%90%E6%BA%90.js |
+| 西瓜聚合源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%A5%BF%E7%93%9C%E8%81%9A%E5%90%88%E6%BA%90.js |
+
 > 来源说明：其中 14 个音源（长青SVIP音源、非常刀、fish_music、𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ、幻音音源、Huibq_lxmusic源、HYWmusic_公益版、杰翔聚合音源、聚合API接口 (CF)、全豆要[聚合音源]、溯音音源、星海音乐源、星澜聚合音源 (StellarWave)、lx-玉宁熙-Pro）来自上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) 的 latest 版，版权归原作者所有；检测到上游更新后会自动拉取同步到本目录。
+> 另有 6 个音源（gdstudio音乐源、屿溪-终章、收集の聚合接口、稳定版音源、统一音乐源、西瓜聚合源）来自上游 [guoyue2010/lxmusic-](https://github.com/guoyue2010/lxmusic-)（V260907 批次），版权归原作者所有；上游发布新批次后会自动拉取同步。

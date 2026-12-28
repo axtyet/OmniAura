@@ -134,6 +134,36 @@
       "name": "lx-玉宁熙-Pro",
       "file": "lx-玉宁熙-Pro.js",
       "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/lx-%E7%8E%89%E5%AE%81%E7%86%99-Pro.js"
+    },
+    {
+      "name": "gdstudio音乐源",
+      "file": "gdstudio音乐源.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/gdstudio%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+    },
+    {
+      "name": "屿溪-终章",
+      "file": "屿溪-终章.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%B1%BF%E6%BA%AA-%E7%BB%88%E7%AB%A0.js"
+    },
+    {
+      "name": "收集の聚合接口",
+      "file": "收集の聚合接口.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%94%B6%E9%9B%86%E3%81%AE%E8%81%9A%E5%90%88%E6%8E%A5%E5%8F%A3.js"
+    },
+    {
+      "name": "稳定版音源",
+      "file": "稳定版音源.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E7%A8%B3%E5%AE%9A%E7%89%88%E9%9F%B3%E6%BA%90.js"
+    },
+    {
+      "name": "统一音乐源",
+      "file": "统一音乐源.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E7%BB%9F%E4%B8%80%E9%9F%B3%E4%B9%90%E6%BA%90.js"
+    },
+    {
+      "name": "西瓜聚合源",
+      "file": "西瓜聚合源.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%A5%BF%E7%93%9C%E8%81%9A%E5%90%88%E6%BA%90.js"
     }
   ]
 }
