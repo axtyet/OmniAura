@@ -12,9 +12,14 @@ function extractItems($, base) {
         const m = href.match(/vod\/detail\/id\/(\d+)\.html/) || href.match(/voddetail\/(\d+)\.html/);
         if (!m) return;
         const id = m[1];
-        const $img = $a.find('img').first();
-        let pic = $img.attr('data-original') || $img.attr('data-src') || $img.attr('src') || '';
-        if (/loading|placeholder|nopic|blank|logo/i.test(pic)) pic = $img.attr('data-original') || '';
+        // 封面 img 常在卡片容器里而不在 <a> 内 (如玩偶子站), 先找 a 内, 再找卡片
+        const $card0 = $a.closest('li,.module-item,.vodlist_item,.stui-vodlist__item,.item,.col,.card,div');
+        let $img = $a.find('img').first();
+        if (!$img.length && $card0.length) $img = $card0.find('img').first();
+        let pic =
+            $img.attr('data-original') || $img.attr('data-src') || $img.attr('data-lazy-src') || $img.attr('src') || '';
+        if (/^data:image|loading|placeholder|nopic|blank|logo/i.test(pic))
+            pic = $img.attr('data-original') || $img.attr('data-src') || '';
         let name =
             $a.attr('title') ||
             $img.attr('alt') ||

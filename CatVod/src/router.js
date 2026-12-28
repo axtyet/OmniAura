@@ -58,11 +58,17 @@ export default async function router(fastify) {
             });
             reply.send(config);
         });
-        fastify.get('/config-ui', async (_request, reply) => {
+        // 配置网页: App 点配置中心齿轮时打开根路由/website, 必须返回 HTML
+        const configPage = async (_request, reply) => {
             const cfg = await getPanConfig();
             reply.type('text/html; charset=utf-8').send(configUiHtml(cfg));
-        });
-        fastify.post('/config-ui/save', async (request, reply) => {
+        };
+        fastify.get('/', configPage);
+        fastify.get('/index.html', configPage);
+        fastify.get('/website', configPage);
+        fastify.get('/website/', configPage);
+        fastify.get('/config-ui', configPage);
+        const configSave = async (request, reply) => {
             const body = request.body || {};
             let saved = 0;
             for (const f of PAN_FIELDS) {
@@ -73,6 +79,9 @@ export default async function router(fastify) {
             }
             const cfg = await getPanConfig();
             reply.type('text/html; charset=utf-8').send(configUiHtml(cfg, saved ? `已保存 ${saved} 项，返回 App 即可使用。` : '没有修改。'));
-        });
+        };
+        fastify.post('/config-ui/save', configSave);
+        fastify.post('/website/save', configSave);
+        fastify.post('/save', configSave);
     });
 }
