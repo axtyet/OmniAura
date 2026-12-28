@@ -12,7 +12,6 @@
 | 阿里巴巴 | [Alibaba.lpx](plugins/Alibaba.lpx) | - | [原链接](https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partA/Alibaba.lpx) |
 | 高德地图去广告 | [Amap_remove_ads.lpx](plugins/Amap_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx) |
 | Apple天气增强 | [AppleWeatherEnhancer.lpx](plugins/AppleWeatherEnhancer.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/AppleWeatherEnhancer.lpx) |
-| 百度网盘解锁倍速 | [BaiduCloud.plugin](plugins/BaiduCloud.plugin) | - | [原链接](https://raw.githubusercontent.com/chengkongyiban/Loon/main/Loon-Gallery/BaiduCloud.plugin) |
 | 百度网盘去广告 | [BaiduNetDisk_remove_ads.lpx](plugins/BaiduNetDisk_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/BaiduNetDisk_remove_ads.lpx) |
 | 百度网页去广告 | [BaiduSearchWebpage_remove_ads.lpx](plugins/BaiduSearchWebpage_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/BaiduSearchWebpage_remove_ads.lpx) |
 | 哔哩哔哩增强 | [bilibili.lpx](plugins/bilibili.lpx) | - | [原链接](https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/release/loon/plugin/bilibili.lpx) |
