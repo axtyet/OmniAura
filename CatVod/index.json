@@ -1,0 +1,751 @@
+{
+  "wallpaper": "https://api.likepoems.com/img/bing/",
+  "sites": [
+    {
+      "key": "drpy2_03影院[优]",
+      "name": "03影院[优]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/03%E5%BD%B1%E9%99%A2%5B%E4%BC%98%5D.js"
+    },
+    {
+      "key": "drpy2_可可影视[优]",
+      "name": "可可影视[优]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 1,
+      "quickSearch": 0,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E5%8F%AF%E5%8F%AF%E5%BD%B1%E8%A7%86%5B%E4%BC%98%5D.js"
+    },
+    {
+      "key": "drpy2_木兮[优]",
+      "name": "木兮[优]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 0,
+      "quickSearch": 1,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E6%9C%A8%E5%85%AE%5B%E4%BC%98%5D.js"
+    },
+    {
+      "key": "catvod_Alist[盘]",
+      "name": "Alist[盘]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/alist.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": "H4sIAAAAAAAAA9PT088qzs/TT8zJLC7RAzEB657OqRIAAAA="
+    },
+    {
+      "key": "catvod_嗷呜动漫[漫]",
+      "name": "嗷呜动漫[漫]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E5%97%B7%E5%91%9C%E5%8A%A8%E6%BC%AB%5B%E6%BC%AB%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_甜圈短剧[短]",
+      "name": "甜圈短剧[短]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E7%94%9C%E5%9C%88%E7%9F%AD%E5%89%A7%5B%E7%9F%AD%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_聚合短剧[短]",
+      "name": "聚合短剧[短]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E8%81%9A%E5%90%88%E7%9F%AD%E5%89%A7%5B%E7%9F%AD%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "drpy2_百忙无果[官]",
+      "name": "百忙无果[官]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 1,
+      "quickSearch": 0,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E7%99%BE%E5%BF%99%E6%97%A0%E6%9E%9C%5B%E5%AE%98%5D.js"
+    },
+    {
+      "key": "drpy2_虎牙直播[官]",
+      "name": "虎牙直播[官]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 1,
+      "quickSearch": 0,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E8%99%8E%E7%89%99%E7%9B%B4%E6%92%AD%5B%E5%AE%98%5D.js"
+    },
+    {
+      "key": "drpy2_豆瓣[官]",
+      "name": "豆瓣[官]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E8%B1%86%E7%93%A3%5B%E5%AE%98%5D.js"
+    },
+    {
+      "key": "catvod_哩哩[官]",
+      "name": "哩哩[官]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E5%93%A9%E5%93%A9%5B%E5%AE%98%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_央央[官]",
+      "name": "央央[官]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E5%A4%AE%E5%A4%AE%5B%E5%AE%98%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_奇奇[官]",
+      "name": "奇奇[官]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E5%A5%87%E5%A5%87%5B%E5%AE%98%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_果果[官]",
+      "name": "果果[官]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E6%9E%9C%E6%9E%9C%5B%E5%AE%98%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_酷酷[官]",
+      "name": "酷酷[官]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E9%85%B7%E9%85%B7%5B%E5%AE%98%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "drpy2_博看听书[听]",
+      "name": "博看听书[听]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 0,
+      "quickSearch": 0,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6%5B%E5%90%AC%5D.js"
+    },
+    {
+      "key": "drpy2_爱上听书[听]",
+      "name": "爱上听书[听]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 0,
+      "quickSearch": 0,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E7%88%B1%E4%B8%8A%E5%90%AC%E4%B9%A6%5B%E5%90%AC%5D.js"
+    },
+    {
+      "key": "drpy2_相声随身听[听]",
+      "name": "相声随身听[听]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 1,
+      "quickSearch": 0,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E7%9B%B8%E5%A3%B0%E9%9A%8F%E8%BA%AB%E5%90%AC%5B%E5%90%AC%5D.js"
+    },
+    {
+      "key": "catvod_听了么[听]",
+      "name": "听了么[听]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E5%90%AC%E4%BA%86%E4%B9%88%5B%E5%90%AC%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_网抑云[听]",
+      "name": "网抑云[听]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E7%BD%91%E6%8A%91%E4%BA%91%5B%E5%90%AC%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "more": {
+        "sourceTag": "音乐,MV,评论",
+        "errorPlayNext": true
+      },
+      "logo": "https://s1.music.126.net/style/favicon.ico?v20180823",
+      "ext": ""
+    },
+    {
+      "key": "drpy2_丫丫电子书[书]",
+      "name": "丫丫电子书[书]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 1,
+      "quickSearch": 0,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E4%B8%AB%E4%B8%AB%E7%94%B5%E5%AD%90%E4%B9%A6%5B%E4%B9%A6%5D.js"
+    },
+    {
+      "key": "catvod_青木倪壁纸[画]",
+      "name": "青木倪壁纸[画]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E9%9D%92%E6%9C%A8%E5%80%AA%E5%A3%81%E7%BA%B8%5B%E7%94%BB%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_TuneHub[B]",
+      "name": "TuneHub[B]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/TuneHub%5BB%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_云游[游戏]",
+      "name": "云游[游戏]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E4%BA%91%E6%B8%B8%5B%E6%B8%B8%E6%88%8F%5D.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_喜刷刷",
+      "name": "喜刷刷",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E5%96%9C%E5%88%B7%E5%88%B7.js",
+      "searchable": 0,
+      "filterable": 0,
+      "quickSearch": 0,
+      "ext": ""
+    },
+    {
+      "key": "catvod_月光影视",
+      "name": "月光影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E6%9C%88%E5%85%89%E5%BD%B1%E8%A7%86.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_河南电视代理",
+      "name": "河南电视代理",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E6%B2%B3%E5%8D%97%E7%94%B5%E8%A7%86%E4%BB%A3%E7%90%86.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_海龟",
+      "name": "海龟",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E6%B5%B7%E9%BE%9F.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_爱玩音乐",
+      "name": "爱玩音乐",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E7%88%B1%E7%8E%A9%E9%9F%B3%E4%B9%90.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "catvod_荐片",
+      "name": "荐片",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/catvod/%E8%8D%90%E7%89%87.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": ""
+    },
+    {
+      "key": "drpy2_爱看机器人[虫]",
+      "name": "爱看机器人[虫]",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 1,
+      "quickSearch": 0,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E7%88%B1%E7%9C%8B%E6%9C%BA%E5%99%A8%E4%BA%BA%5B%E8%99%AB%5D.js"
+    },
+    {
+      "key": "drpy2_零度",
+      "name": "零度",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/drpy2.min.js",
+      "searchable": 2,
+      "filterable": 1,
+      "quickSearch": 1,
+      "ext": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/spider/js_dr2/%E9%9B%B6%E5%BA%A6.js"
+    }
+  ],
+  "lives": [
+    {
+      "name": "ipv6",
+      "type": 0,
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/json/lives/ipv6.m3u",
+      "playerType": 1,
+      "ua": "okhttp/3.12.13",
+      "epg": "",
+      "logo": ""
+    },
+    {
+      "name": "live_1905",
+      "type": 0,
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/json/lives/live_1905.txt",
+      "playerType": 1,
+      "ua": "okhttp/3.12.13",
+      "epg": "",
+      "logo": ""
+    },
+    {
+      "name": "live_cntv",
+      "type": 0,
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/json/lives/live_cntv.txt",
+      "playerType": 1,
+      "ua": "okhttp/3.12.13",
+      "epg": "",
+      "logo": ""
+    },
+    {
+      "name": "live_sc_unicom",
+      "type": 0,
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/json/lives/live_sc_unicom.m3u",
+      "playerType": 1,
+      "ua": "okhttp/3.12.13",
+      "epg": "",
+      "logo": ""
+    },
+    {
+      "name": "live_sc_unicom",
+      "type": 0,
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/json/lives/live_sc_unicom.txt",
+      "playerType": 1,
+      "ua": "okhttp/3.12.13",
+      "epg": "",
+      "logo": ""
+    }
+  ],
+  "parses": [
+    {
+      "name": "J1",
+      "url": "https://kalbim.xatut.top/kalbim2025/781718/play/video_player.php?url=",
+      "type": 1,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "J2",
+      "url": "http://sspa8.top:8100/api/?key=1060089351&url=",
+      "type": 1,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "J芒果4k",
+      "url": "http://mg.itufm.top/mg.php?url=",
+      "type": 1,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W花旗",
+      "url": "https://www.huaqi.live/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W冰豆",
+      "url": "https://bd.jx.cn/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W盘古",
+      "url": "https://www.playm3u8.cn/jiexi.php?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W1",
+      "url": "https://jx.xymp4.cc/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W3",
+      "url": "https://yparse.ik9.cc/index.php?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W4",
+      "url": "https://jiexi.site/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W5",
+      "url": "https://jx.m3u8.tv/jiexi/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W7",
+      "url": "https://www.pangujiexi.com/jiexi/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W8",
+      "url": "https://www.pouyun.com/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "W9",
+      "url": "https://jx.xmflv.com/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "Wa",
+      "url": "https://jx.xmflv.cc/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "Wb",
+      "url": "https://jx.yparse.com/index.php?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "Wc",
+      "url": "https://www.8090g.cn/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
+    {
+      "name": "Wz",
+      "url": "https://www.ckplayer.vip/jiexi/?url=",
+      "type": 0,
+      "header": {
+        "User-Agent": "Mozilla/5.0"
+      }
+    }
+  ],
+  "flags": [],
+  "ijk": [
+    {
+      "group": "软解码",
+      "options": [
+        {
+          "category": 4,
+          "name": "opensles",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "overlay-format",
+          "value": "842225234"
+        },
+        {
+          "category": 4,
+          "name": "framedrop",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "soundtouch",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "start-on-prepared",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "http-detect-range-support",
+          "value": "0"
+        },
+        {
+          "category": 1,
+          "name": "fflags",
+          "value": "fastseek"
+        },
+        {
+          "category": 2,
+          "name": "skip_loop_filter",
+          "value": "48"
+        },
+        {
+          "category": 4,
+          "name": "reconnect",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "enable-accurate-seek",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-auto-rotate",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-handle-resolution-change",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-hevc",
+          "value": "0"
+        },
+        {
+          "category": 1,
+          "name": "dns_cache_timeout",
+          "value": "600000000"
+        },
+        {
+          "category": 4,
+          "name": "max-buffer-size",
+          "value": "15728640"
+        }
+      ]
+    },
+    {
+      "group": "硬解码",
+      "options": [
+        {
+          "category": 4,
+          "name": "opensles",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "overlay-format",
+          "value": "842225234"
+        },
+        {
+          "category": 4,
+          "name": "framedrop",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "soundtouch",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "start-on-prepared",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "http-detect-range-support",
+          "value": "0"
+        },
+        {
+          "category": 1,
+          "name": "fflags",
+          "value": "fastseek"
+        },
+        {
+          "category": 2,
+          "name": "skip_loop_filter",
+          "value": "48"
+        },
+        {
+          "category": 4,
+          "name": "reconnect",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "max-buffer-size",
+          "value": "15728640"
+        },
+        {
+          "category": 4,
+          "name": "enable-accurate-seek",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-auto-rotate",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-handle-resolution-change",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-hevc",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "dns_cache_timeout",
+          "value": "600000000"
+        }
+      ]
+    }
+  ],
+  "ads": [
+    "mimg.0c1q0l.cn",
+    "www.googletagmanager.com",
+    "www.google-analytics.com",
+    "mc.usihnbcq.cn",
+    "mg.g1mm3d.cn",
+    "mscs.svaeuzh.cn",
+    "cnzz.hhttm.top",
+    "tp.vinuxhome.com",
+    "cnzz.mmstat.com",
+    "www.baihuillq.com",
+    "s23.cnzz.com",
+    "z3.cnzz.com",
+    "c.cnzz.com",
+    "stj.v1vo.top",
+    "z12.cnzz.com",
+    "img.mosflower.cn",
+    "tips.gamevvip.com",
+    "ehwe.yhdtns.com",
+    "xdn.cqqc3.com",
+    "www.jixunkyy.cn",
+    "sp.chemacid.cn",
+    "hm.baidu.com",
+    "s9.cnzz.com",
+    "z6.cnzz.com",
+    "um.cavuc.com",
+    "mav.mavuz.com",
+    "wofwk.aoidf3.com",
+    "z5.cnzz.com",
+    "xc.hubeijieshikj.cn",
+    "tj.tianwenhu.com",
+    "xg.gars57.cn",
+    "k.jinxiuzhilv.com",
+    "cdn.bootcss.com",
+    "ppl.xunzhuo123.com",
+    "xomk.jiangjunmh.top",
+    "img.xunzhuo123.com",
+    "z1.cnzz.com",
+    "s13.cnzz.com",
+    "xg.huataisangao.cn",
+    "z7.cnzz.com",
+    "xg.huataisangao.cn",
+    "z2.cnzz.com",
+    "s96.cnzz.com",
+    "q11.cnzz.com",
+    "thy.dacedsfa.cn",
+    "xg.whsbpw.cn",
+    "s19.cnzz.com",
+    "z8.cnzz.com",
+    "s4.cnzz.com",
+    "f5w.as12df.top",
+    "ae01.alicdn.com",
+    "www.92424.cn",
+    "k.wudejia.com",
+    "vivovip.mmszxc.top",
+    "qiu.xixiqiu.com",
+    "cdnjs.hnfenxun.com",
+    "cms.qdwght.com",
+    "wan.51img1.com",
+    "iqiyi.hbuioo.com",
+    "vip.ffzyad.com",
+    "https://lf1-cdn-tos.bytegoofy.com/obj/tos-cn-i-dy/455ccf9e8ae744378118e4bd289288dd"
+  ]
+}
