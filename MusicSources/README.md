@@ -1,6 +1,6 @@
 # MusicSources
 
-洛雪音源托管，共 33 个。索引：`index.json`，订阅链接：
+洛雪音源托管，共 41 个。索引：`index.json`，订阅链接：
 
 ```
 https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
@@ -43,5 +43,15 @@ https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/index.json
 | 统一音乐源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E7%BB%9F%E4%B8%80%E9%9F%B3%E4%B9%90%E6%BA%90.js |
 | 西瓜聚合源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%A5%BF%E7%93%9C%E8%81%9A%E5%90%88%E6%BA%90.js |
 
+| 回避聚合 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%9B%9E%E9%81%BF%E8%81%9A%E5%90%88.js |
+| 六源合一 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%85%AD%E6%BA%90%E5%90%88%E4%B8%80.js |
+| 三音源融合 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E4%B8%89%E9%9F%B3%E6%BA%90%E8%9E%8D%E5%90%88.js |
+| 星尘音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%98%9F%E5%B0%98%E9%9F%B3%E6%BA%90.js |
+| 宇宙音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%AE%87%E5%AE%99%E9%9F%B3%E6%BA%90.js |
+| 轻量音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%BD%BB%E9%87%8F%E9%9F%B3%E6%BA%90.js |
+| aya音源 | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/aya%E9%9F%B3%E6%BA%90.js |
+| YX_Music_Free | https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/YX_Music_Free.js |
+
 > 来源说明：其中 14 个音源（长青SVIP音源、非常刀、fish_music、𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ、幻音音源、Huibq_lxmusic源、HYWmusic_公益版、杰翔聚合音源、聚合API接口 (CF)、全豆要[聚合音源]、溯音音源、星海音乐源、星澜聚合音源 (StellarWave)、lx-玉宁熙-Pro）来自上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) 的 latest 版，版权归原作者所有；检测到上游更新后会自动拉取同步到本目录。
 > 另有 6 个音源（gdstudio音乐源、屿溪-终章、收集の聚合接口、稳定版音源、统一音乐源、西瓜聚合源）来自上游 [guoyue2010/lxmusic-](https://github.com/guoyue2010/lxmusic-)（V260907 批次），版权归原作者所有；上游发布新批次后会自动拉取同步。
+> 另有音源来自 [AnhePlayer 音源状态监测](https://anhe-player.loc.cc/sources)（回避聚合、六源合一、三音源融合、星尘音源、宇宙音源、轻量音源、aya音源、YX_Music_Free，及独家音源/墨澜/fish_music/杰翔/屿溪的新版），版权归原作者所有；该站每 4 小时检测音源状态，检测到新版后会自动拉取同步。

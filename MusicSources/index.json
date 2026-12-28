@@ -164,6 +164,46 @@
       "name": "西瓜聚合源",
       "file": "西瓜聚合源.js",
       "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%A5%BF%E7%93%9C%E8%81%9A%E5%90%88%E6%BA%90.js"
+    },
+    {
+      "name": "回避聚合",
+      "file": "回避聚合.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%9B%9E%E9%81%BF%E8%81%9A%E5%90%88.js"
+    },
+    {
+      "name": "六源合一",
+      "file": "六源合一.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%85%AD%E6%BA%90%E5%90%88%E4%B8%80.js"
+    },
+    {
+      "name": "三音源融合",
+      "file": "三音源融合.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E4%B8%89%E9%9F%B3%E6%BA%90%E8%9E%8D%E5%90%88.js"
+    },
+    {
+      "name": "星尘音源",
+      "file": "星尘音源.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E6%98%9F%E5%B0%98%E9%9F%B3%E6%BA%90.js"
+    },
+    {
+      "name": "宇宙音源",
+      "file": "宇宙音源.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E5%AE%87%E5%AE%99%E9%9F%B3%E6%BA%90.js"
+    },
+    {
+      "name": "轻量音源",
+      "file": "轻量音源.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/%E8%BD%BB%E9%87%8F%E9%9F%B3%E6%BA%90.js"
+    },
+    {
+      "name": "aya音源",
+      "file": "aya音源.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/aya%E9%9F%B3%E6%BA%90.js"
+    },
+    {
+      "name": "YX_Music_Free",
+      "file": "YX_Music_Free.js",
+      "url": "https://raw.githubusercontent.com/axtyet/OmniAura/main/MusicSources/YX_Music_Free.js"
     }
   ]
 }
