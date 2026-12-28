@@ -1,0 +1,222 @@
+[
+  {
+    "i": 0,
+    "key": "Alist",
+    "name": "Alist[盘]",
+    "type": 40,
+    "ext": "H4sIAAAAAAAAA9PT088qzs/TT8zJLC7RAzEB657OqRIAAAA=",
+    "file": "alist.js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 1,
+    "key": "site1",
+    "name": "嗷呜动漫[漫]",
+    "type": 3,
+    "ext": "",
+    "file": "嗷呜动漫[漫].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 2,
+    "key": "site2",
+    "name": "甜圈短剧[短]",
+    "type": 3,
+    "ext": "",
+    "file": "甜圈短剧[短].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 3,
+    "key": "site3",
+    "name": "聚合短剧[短]",
+    "type": 3,
+    "ext": "",
+    "file": "聚合短剧[短].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 4,
+    "key": "site4",
+    "name": "哩哩[官]",
+    "type": 3,
+    "ext": "",
+    "file": "哩哩[官].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 5,
+    "key": "site5",
+    "name": "央央[官]",
+    "type": 3,
+    "ext": "",
+    "file": "央央[官].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 6,
+    "key": "site6",
+    "name": "奇奇[官]",
+    "type": 3,
+    "ext": "",
+    "file": "奇奇[官].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 7,
+    "key": "site7",
+    "name": "果果[官]",
+    "type": 3,
+    "ext": "",
+    "file": "果果[官].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 8,
+    "key": "site8",
+    "name": "酷酷[官]",
+    "type": 3,
+    "ext": "",
+    "file": "酷酷[官].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 9,
+    "key": "site9",
+    "name": "听了么[听]",
+    "type": 30,
+    "ext": "",
+    "file": "听了么[听].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 10,
+    "key": "site10",
+    "name": "网抑云[听]",
+    "type": 30,
+    "ext": "",
+    "file": "网抑云[听].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 11,
+    "key": "site11",
+    "name": "青木倪壁纸[画]",
+    "type": 3,
+    "ext": "",
+    "file": "青木倪壁纸[画].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 12,
+    "key": "TuneHub_B",
+    "name": "TuneHub[B]",
+    "type": 3,
+    "ext": "",
+    "file": "TuneHub[B].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 13,
+    "key": "site13",
+    "name": "云游[游戏]",
+    "type": 3,
+    "ext": "",
+    "file": "云游[游戏].js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 14,
+    "key": "site14",
+    "name": "喜刷刷",
+    "type": 3,
+    "ext": "",
+    "file": "喜刷刷.js",
+    "searchable": 0,
+    "filterable": 0,
+    "quickSearch": 0
+  },
+  {
+    "i": 15,
+    "key": "site15",
+    "name": "月光影视",
+    "type": 3,
+    "ext": "",
+    "file": "月光影视.js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 16,
+    "key": "site16",
+    "name": "河南电视代理",
+    "type": 3,
+    "ext": "",
+    "file": "河南电视代理.js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 17,
+    "key": "site17",
+    "name": "海龟",
+    "type": 3,
+    "ext": "",
+    "file": "海龟.js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 18,
+    "key": "site18",
+    "name": "爱玩音乐",
+    "type": 3,
+    "ext": "",
+    "file": "爱玩音乐.js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  },
+  {
+    "i": 19,
+    "key": "site19",
+    "name": "荐片",
+    "type": 3,
+    "ext": "",
+    "file": "荐片.js",
+    "searchable": 1,
+    "filterable": 1,
+    "quickSearch": 1
+  }
+]
