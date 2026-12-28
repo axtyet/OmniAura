@@ -6,7 +6,7 @@
 
 | 目录 | 说明 |
 |---|---|
-| [`loon-plugins/`](loon-plugins/) | Loon 插件备份与自制插件，插件在 `plugins/`（58 个），引用脚本在 `scripts/`（63 个），自包含不依赖原作者服务器；索引见 [loon-plugins/README.md](loon-plugins/README.md) |
+| [`loon-plugins/`](loon-plugins/) | Loon 插件备份与自制插件，插件在 `plugins/`（57 个），引用脚本在 `scripts/`（62 个），自包含不依赖原作者服务器；索引见 [loon-plugins/README.md](loon-plugins/README.md) |
 | [`icons/`](icons/) | 图标库（105 个），索引 [`icons.json`](icons.json) 自动生成 |
 | [`Webox/`](Webox/) | WeBox 源，按 Movies / Live / Drama / 18+ 分类 |
 | [`xptv/`](xptv/) | XPTV 影视源（自动同步上游） |
