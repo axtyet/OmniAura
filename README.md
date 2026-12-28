@@ -8,7 +8,7 @@
 |---|---|
 | [`loon-plugins/`](loon-plugins/) | Loon 插件备份与自制插件，插件在 `plugins/`（57 个），引用脚本在 `scripts/`（62 个），自包含不依赖原作者服务器；索引见 [loon-plugins/README.md](loon-plugins/README.md) |
 | [`icons/`](icons/) | 图标库（105 个），索引 [`icons.json`](icons.json) 自动生成 |
-| [`CatVod/`](CatVod/) | TVBox/CatVod 猫源静态包（32 站），订阅 `CatVod/index.json` |
+| [`CatVod/`](CatVod/) | 猫源 bundle（18 站，iOS 订阅 `CatVod/index.js.md5`）+ TVBox 配置（31 站，安卓订阅 `CatVod/index.json`） |
 | [`Webox/`](Webox/) | WeBox 源，按 Movies / Live / Drama / 18+ 分类 |
 | [`xptv/`](xptv/) | XPTV 影视源（自动同步上游） |
 | [`MusicSources/`](MusicSources/) | 洛雪音源（41 个），索引 `MusicSources/index.json` |
@@ -17,7 +17,12 @@
 
 ## 订阅链接
 
-**猫源（CatVod）**
+**猫源（iOS 猫影视等）**
+```
+https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/index.js.md5
+```
+
+**TVBox（安卓）**
 ```
 https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/index.json
 ```
