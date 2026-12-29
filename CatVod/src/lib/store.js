@@ -49,7 +49,7 @@ export const PAN_FIELDS = [
     { key: 'pan123_cookie', pan: '123', label: '123网盘 Cookie', hint: '123云盘 Cookie' },
     { key: 'pan123_token', pan: '123', label: '123网盘 Token', hint: '123云盘 Authorization(可选)' },
     { key: 'pikpak_cookie', pan: 'pikpak', label: 'PikPak Token', hint: 'PikPak access_token(可选)' },
-    { key: 'xunlei_cookie', pan: 'xunlei', label: '迅雷云盘 Cookie', hint: '迅雷云盘 Cookie(可选)' },
+    { key: 'xunlei_cookie', pan: 'xunlei', label: '迅雷云盘 Token', hint: '迅雷 access_token(扫码登录自动保存)' },
 ];
 
 export async function getPanConfig() {

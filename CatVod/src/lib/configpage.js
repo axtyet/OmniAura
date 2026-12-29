@@ -2,6 +2,7 @@
 // 保存走同源相对路径 JSON API (fetch -> XHR -> 表单 三重兜底),
 // 兼容 App webview 对表单 POST 导航/绝对路径前缀的拦截问题。
 import { PAN_FIELDS, getPanConfig, setPanField, storeGet, storeSet } from './store.js';
+import { QR_PANS, qrStart, qrPoll, qrCancel } from './qrlogin.js';
 import { BUILD_DATE } from '../build-date.js';
 
 export const PAN_CARDS = [
@@ -11,9 +12,9 @@ export const PAN_CARDS = [
     { pan: '115', name: '115网盘', desc: '115 Cookie', login: 'https://115.com/' },
     { pan: 'baidu', name: '百度网盘', desc: '百度 Cookie', login: 'https://pan.baidu.com/' },
     { pan: 'tianyi', name: '天翼云盘', desc: '天翼 Cookie', login: 'https://cloud.189.cn/' },
-    { pan: '123', name: '123云盘', desc: '123 Cookie / Token', login: 'https://www.123pan.com/' },
+    { pan: '123', name: '123云盘', desc: '123 Token', login: 'https://www.123pan.com/' },
     { pan: 'pikpak', name: 'PikPak', desc: 'PikPak access_token', login: 'https://mypikpak.com/' },
-    { pan: 'xunlei', name: '迅雷云盘', desc: '迅雷 Cookie', login: 'https://pan.xunlei.com/' },
+    { pan: 'xunlei', name: '迅雷云盘', desc: '迅雷 Token', login: 'https://pan.xunlei.com/' },
 ];
 
 // 站源设置里可真实生效的配置项 (对应 store 键)
@@ -139,6 +140,24 @@ export function registerConfigRoutes(fastify, siteCount) {
             .send(configPageHtml(msg));
     };
 
+    const qrStartRoute = async (request, reply) => {
+        try {
+            return json(reply, await qrStart(String((request.body || {}).pan || '')));
+        } catch (e) {
+            return json(reply, { ok: false, error: String((e && e.message) || e) });
+        }
+    };
+    const qrPollRoute = async (request, reply) => {
+        const r = await qrPoll(String((request.body || {}).sessionId || ''));
+        if (r.status === 'success') {
+            const st = await configState(siteCount);
+            return json(reply, { ...st, status: 'success', saved: r.saved });
+        }
+        return json(reply, r);
+    };
+    const qrCancelRoute = async (request, reply) =>
+        json(reply, qrCancel(String((request.body || {}).sessionId || '')));
+
     // API 在多个前缀下注册, 配合页面相对路径候选, 兼容 App 代理前缀
     for (const prefix of ['', '/website', '/config-ui']) {
         fastify.get(prefix + '/config-api/state', state);
@@ -146,6 +165,9 @@ export function registerConfigRoutes(fastify, siteCount) {
         fastify.post(prefix + '/config-api/clear-all', clearAll);
         fastify.post(prefix + '/config-api/export', exportCfg);
         fastify.post(prefix + '/config-api/import', importCfg);
+        fastify.post(prefix + '/config-api/qr-start', qrStartRoute);
+        fastify.post(prefix + '/config-api/qr-poll', qrPollRoute);
+        fastify.post(prefix + '/config-api/qr-cancel', qrCancelRoute);
         fastify.post(prefix + '/config-api/save-form', saveForm);
     }
     // 兼容旧保存地址
@@ -157,7 +179,7 @@ export function registerConfigRoutes(fastify, siteCount) {
 export function configPageHtml(msg = '') {
     const cards = PAN_CARDS.map((c) => {
         const fields = PAN_FIELDS.filter((f) => f.pan === c.pan);
-        return { ...c, fields: fields.map((f) => ({ key: f.key, label: f.label, hint: f.hint })) };
+        return { ...c, qr: QR_PANS.includes(c.pan), fields: fields.map((f) => ({ key: f.key, label: f.label, hint: f.hint })) };
     });
     const data = JSON.stringify({ cards, settings: SETTING_FIELDS, msg }).replace(/</g, '\\u003c');
     return `<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
@@ -194,6 +216,9 @@ textarea{min-height:110px;resize:vertical}
 padding:11px 22px;border-radius:999px;font-weight:700;display:none;z-index:20;max-width:92vw;text-align:center}
 .toast.on{display:block}
 a.btn{text-decoration:none}
+.qrbox{text-align:center;background:#101c33;border-radius:12px;padding:16px 12px;margin:14px 0}
+.qrbox img{width:220px;height:220px;max-width:80vw;background:#fff;border-radius:10px;padding:6px}
+.qrstat{margin-top:10px;font-size:15px;color:#c8d3e6;line-height:1.6}
 </style></head><body><div class="wrap">
 <div class="tabs">
 <div class="tab on" data-p="pan">网盘登录</div><div class="tab" data-p="site">站源设置</div>
@@ -231,6 +256,7 @@ a.btn{text-decoration:none}
 <div class="mask" id="mask"><div class="sheet sheetwrap">
 <button class="x" id="closeSheet">✕</button><h3 id="sheetTitle"></h3>
 <div class="status" id="sheetStatus"></div>
+<div id="sheetQr"></div>
 <div id="sheetFields"></div>
 <div class="row"><button class="btn gold" id="sheetSave">保存</button>
 <button class="btn red" id="sheetClear">清除</button></div>
@@ -336,7 +362,46 @@ function saveFields(fields){
     return false;
   });
 }
+var qrTimer=null,qrSession=null,qrDeadline=0;
+function stopQr(cancel){
+  if(qrTimer){clearTimeout(qrTimer);qrTimer=null}
+  if(cancel&&qrSession){req('POST','qr-cancel',{sessionId:qrSession}).catch(function(){})}
+  qrSession=null;
+}
+function qrStatus(t){var e=$('qrStat');if(e)e.textContent=t}
+function pollQr(){
+  if(!qrSession)return;
+  if(Date.now()>qrDeadline){qrStatus('二维码已过期, 点「刷新二维码」重新获取');stopQr(true);return}
+  req('POST','qr-poll',{sessionId:qrSession}).then(function(j){
+    if(!qrSession)return;
+    if(j&&j.status==='success'){
+      stopQr(false);
+      if(j.fields){state=j;render()}
+      toast('扫码登录成功, 已保存');
+      if(currentCard)openSheet(currentCard);
+      return;
+    }
+    if(j&&j.status==='expired'){qrStatus('二维码已过期, 点「刷新二维码」重新获取');stopQr(false);return}
+    qrStatus(j&&j.status==='scanned'?'已扫码, 请在手机上确认登录':'等待扫码… 用对应网盘 App 扫一扫');
+    qrTimer=setTimeout(pollQr,2000);
+  }).catch(function(){qrTimer=setTimeout(pollQr,3000)});
+}
+function startQr(){
+  if(!currentCard)return;
+  stopQr(true);
+  $('sheetQr').innerHTML='<div class="qrbox"><div class="qrstat" id="qrStat">正在获取二维码…</div></div>';
+  req('POST','qr-start',{pan:currentCard.pan}).then(function(j){
+    if(!j||!j.ok){qrStatus('获取二维码失败: '+((j&&j.error)||'未知错误'));return}
+    qrSession=j.sessionId;
+    qrDeadline=Date.now()+(j.expiresIn||300)*1000;
+    $('sheetQr').innerHTML='<div class="qrbox"><img alt="登录二维码" src="'+j.qrImage+'">'+
+      '<div class="qrstat" id="qrStat">等待扫码… 用对应网盘 App 扫一扫</div>'+
+      '<button class="btn" onclick="startQr()">刷新二维码</button></div>';
+    qrTimer=setTimeout(pollQr,1500);
+  }).catch(function(e){qrStatus('获取二维码失败: '+e.message)});
+}
 function openSheet(c){
+  stopQr(true);
   currentCard=c;
   $('sheetTitle').textContent=c.name;
   var lines=c.fields.map(function(f){
@@ -348,12 +413,15 @@ function openSheet(c){
     return '<label>'+f.label+'（'+f.key+'）</label>'+
       '<textarea id="fld-'+f.key+'" placeholder="'+f.hint+'，粘贴后点保存；留空不修改"></textarea>';
   }).join('');
+  $('sheetQr').innerHTML=c.qr?
+    '<div class="row"><button class="btn green" onclick="startQr()">扫码登录</button></div>'+
+    '<p class="tip">点扫码登录后, 用'+c.name+' App 扫码确认, 凭据自动保存。也可以在下方手动填写。</p>':'';
   $('sheetLinks').innerHTML=c.login?
     '<a class="btn blue" href="'+c.login+'" target="_blank" rel="noopener">打开官网登录</a>':'';
   $('mask').className='mask on';
 }
-$('closeSheet').onclick=function(){$('mask').className='mask'};
-$('mask').onclick=function(e){if(e.target===$('mask'))$('mask').className='mask'};
+$('closeSheet').onclick=function(){stopQr(true);$('mask').className='mask'};
+$('mask').onclick=function(e){if(e.target===$('mask')){stopQr(true);$('mask').className='mask'}};
 $('sheetSave').onclick=function(){
   if(!currentCard)return;
   var fields={},any=false;
