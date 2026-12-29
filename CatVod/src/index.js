@@ -26,6 +26,8 @@ export async function start(config) {
         forceCloseConnections: true,
         logger: !!(process.env.NODE_ENV !== 'development'),
         maxParamLength: 10240,
+        // 配置中心保存大 cookie/导入备份需要更大请求体 (默认 1MB)
+        bodyLimit: 5 * 1024 * 1024,
     });
     server.messageToDart = async (data, inReq) => {
         try {

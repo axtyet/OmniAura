@@ -22,12 +22,19 @@ export async function storeGet(key, def = null) {
     return mem.has(key) ? mem.get(key) : def;
 }
 
-export async function storeSet(key, value) {
-    if (db) {
-        await db.push('/' + key, value, true);
-        return;
-    }
-    mem.set(key, value);
+// 写串行化: 避免多个字段连续保存时读-改-写互相覆盖
+let writeQueue = Promise.resolve();
+export function storeSet(key, value) {
+    const run = async () => {
+        if (db) {
+            await db.push('/' + key, value, true);
+            if (typeof db.save === 'function') await db.save();
+            return;
+        }
+        mem.set(key, value);
+    };
+    writeQueue = writeQueue.then(run, run);
+    return writeQueue;
 }
 
 // 网盘凭据字段定义: 配置中心与各网盘站共用
@@ -63,6 +70,6 @@ export async function getPanCookie(pan) {
 }
 export function maskValue(v) {
     if (!v) return '未填写';
-    const s = String(v);
-    return s.length <= 8 ? '已填写(***)' : `已填写(${s.slice(0, 4)}***${s.slice(-4)},共${s.length}字符)`;
+    // 只显示长度, 不回显任何明文片段
+    return `已填写(共${String(v).length}字符)`;
 }

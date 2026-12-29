@@ -50,7 +50,8 @@ npm run build
 
 网盘站（玩偶/蜗牛/盘搜/TG搜/123社区/我的网盘/网盘合集等）转存播放需填对应网盘 cookie/token：
 
-- 打开配置中心任意配置项，播放「打开配置网页」，在表单填写保存；
+- 点配置中心齿轮打开配置网页（深色四标签页：网盘登录 / 站源设置 / 综合设置 / 备份数据），在「网盘登录」点对应网盘卡片，粘贴 Cookie/Token 保存，徽标变「已配置」即成功；也可清除、刷新状态、打开官网登录页；
+- 「站源设置」可填 Alist 服务器地址、点播|直播订阅地址；「备份数据」可导出/导入全部配置（备份含凭据，切勿外传）；
 - 或在配置中心搜索框输入 `字段名=值`（如 `quark_cookie=xxxx`），清除输入 `clear 字段名`。
 
 字段：`ali_token`、`quark_cookie`、`uc_cookie`、`uc_token`、`y115_cookie`、`baidu_cookie`、`tianyi_cookie`、`pan123_cookie`、`pan123_token`、`pikpak_cookie`、`xunlei_cookie`。
