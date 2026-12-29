@@ -204,7 +204,7 @@ export function makeLeijing(hosts) {
     const bases = hosts.map((h) => h.replace(/\/$/, ''));
     async function fetchPath(path) {
         for (const base of bases) {
-            const r = await request(base + path, { ua: UA_PC, timeout: 15000, headers: { Referer: base + '/' } });
+            const r = await request(base + path, { ua: UA_PC, timeout: 6000, headers: { Referer: base + '/' } });
             if (r.ok && !/\/login/.test(r.url)) return { ...r, base };
         }
         return { code: 0, text: '', ok: false, base: bases[0] };
@@ -229,7 +229,7 @@ export function makeLeijing(hosts) {
             $('a[href*="tagId="]').each((_, a) => {
                 const m = ($(a).attr('href') || '').match(/tagId=(\d+)/);
                 const name = cleanText($(a).text());
-                if (m && name && name.length <= 12 && !classes.some((c) => c.type_id === m[1]))
+                if (m && name && name.length <= 12 && /电影|剧集|电视剧|影视|原盘|动漫|动画|纪录|综艺|短剧|合集|蓝光|4K/i.test(name) && !classes.some((c) => c.type_id === m[1]))
                     classes.push({ type_id: m[1], type_name: name });
             });
             return { class: classes.slice(0, 25), list: threads($, r.base).slice(0, 60) };
@@ -363,7 +363,7 @@ export function makePanAggregate(subs, opts = {}) {
                 const h = await subHome(s);
                 const firstClass = (h.class || [])[0];
                 if (!firstClass || !s.engine.category) return { sub: s, list: [] };
-                const c = await withTimeout(s.engine.category(firstClass.type_id, page), 9000, null);
+                const c = await withTimeout(s.engine.category(firstClass.type_id, page), 7000, null);
                 return { sub: s, list: (c && c.list) || [] };
             })
         );
@@ -371,7 +371,7 @@ export function makePanAggregate(subs, opts = {}) {
     }
     async function subCategory(sub, cat, page) {
         if (cat && sub.engine.category) {
-            const c = await withTimeout(sub.engine.category(cat, page), 12000, null);
+            const c = await withTimeout(sub.engine.category(cat, page), 8000, null);
             if (c && (c.list || []).length) return { ...c, list: tag(sub, c.list) };
             // 分类抓取失败降级为子站默认列表
             const h = await subHome(sub);
@@ -424,7 +424,7 @@ export function makePanAggregate(subs, opts = {}) {
         const results = await Promise.allSettled(
             subs.map(async (s) => {
                 const r = opts.twoLevel
-                    ? await withTimeout(s.engine.search(wd, page), 12000, null)
+                    ? await withTimeout(s.engine.search(wd, page), 8000, null)
                     : await s.engine.search(wd, page);
                 return tag(s, (r && r.list) || []);
             })
