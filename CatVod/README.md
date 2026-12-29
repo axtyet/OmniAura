@@ -16,21 +16,13 @@ https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/index.js.md5
 |---|---|
 | `index.js` / `index.js.md5` | 构建好的猫源 bundle 及校验文件（订阅入口） |
 | `index.config.js` / `index.config.js.md5` | bundle 配置（网盘 cookie/token 均为空占位）及校验文件 |
-| `src/` | 源码工程：`src/sites/` spider（注册 59 站，另有下线站源码保留未注册）、`src/lib/` 公共引擎、`src/util/`、`src/catLib/`、`src/rules/`、`src/spider/`、`src/index.js`、`src/router.js`、`src/index.config.js` |
-| `esbuild.js` / `esbuild-config.js` | 构建脚本（esbuild 打包 bundle 与配置） |
-| `package.json` / `package-lock.json` | 依赖清单 |
-| `sites-meta.json` | 站点元数据 |
-| `scripts/` | 辅助脚本（单站测试等） |
+| `README.md` | 本说明 |
+
+源码工程已移至私人仓库 `axtyet/CatPawOpen`，本目录只保留订阅文件。
 
 ## 构建方法
 
-```bash
-cd CatVod
-npm install
-npm run build
-```
-
-构建产物输出到 `dist/`（`index.js` + `index.config.js`）；发布时把产物复制到本目录根部，并重新计算各自的 `.md5` 文件（内容为对应文件的 md5 十六进制字符串）。
+在私人仓库 `axtyet/CatPawOpen` 中 `npm install && npm run build`，构建产物（`index.js` + `index.config.js` 及各自 `.md5`）发布到本目录。
 
 豆瓣|首页下一条是日期站（如 `更新:20261229`），不是站源，只是订阅更新日期标识；每次 `npm run build` 时由 `scripts/gen-build-date.mjs` 按构建日（Asia/Shanghai，YYYYMMDD）自动生成 `src/build-date.js` 并更新该名称，无需手改。
 
