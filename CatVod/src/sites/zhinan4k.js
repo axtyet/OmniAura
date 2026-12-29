@@ -3,7 +3,7 @@ import * as cheerio from 'cheerio';
 import { request, cleanText, absUrl, extractPanLinks, panPlayFields, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'zhinan4k', name: '原盘|4K', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'zhinan4k', name: '原盘|4K', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const HOSTS = ['https://4kzn.com', 'https://4kzn.cc'];
 const CLASSES = [

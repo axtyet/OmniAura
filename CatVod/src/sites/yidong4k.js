@@ -4,7 +4,7 @@ import crypto from 'crypto';
 import { request, extractPanLinks, panPlayFields, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'yidong4k', name: '移动|4K', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'yidong4k', name: '移动|4K', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const API = 'https://vidsite.cloudseekr.com/vidsite/vs/';
 const CLASSES = [

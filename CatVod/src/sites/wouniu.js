@@ -1,7 +1,7 @@
 import { makeMacCMS } from '../lib/maccms.js';
 import { cleanText } from '../lib/http.js';
 import { vod } from '../util/native.js';
-export const meta = { key: 'wouniu', name: '蜗牛|4K', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'wouniu', name: '蜗牛|4K', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 // 网盘站: 详情页网盘链接登录后可见, 游客仅见资源标题; 线路=网盘分组, 集名=资源标题, 链接回详情页
 export const impl = makeMacCMS({
     hosts: ['https://wn4k.com'],

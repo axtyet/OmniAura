@@ -5,7 +5,7 @@ import { request, cleanText, absUrl, extractPanLinks, panPlayFields, cookieHint,
 import { vod, pageResult } from '../util/native.js';
 import { storeGet } from '../lib/store.js';
 
-export const meta = { key: 'pan123ziyuan', name: '盘迷|4K', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'pan123ziyuan', name: '盘迷|4K', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const BASE = 'https://123panfx.com';
 const CLASSES = [
