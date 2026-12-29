@@ -21,7 +21,6 @@ export const PAN_CARDS = [
 // 站源设置里可真实生效的配置项 (对应 store 键)
 export const SETTING_FIELDS = [
     { key: 'alistTvboxServer', label: 'Alist 服务器地址', hint: 'Alist|网盘 使用，如 https://alist.example.com' },
-    { key: 'livetovodUrl', label: '点播|直播 订阅地址', hint: 'IPTV m3u 订阅 URL，留空用默认' },
 ];
 
 const MAX_VALUE = 200000;

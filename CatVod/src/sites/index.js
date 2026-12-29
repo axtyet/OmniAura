@@ -1,4 +1,4 @@
-// 站点注册表: 同类别相邻, 顺序 配置|中心/豆瓣|首页/日期|更新 -> 4K -> 影视 -> 秒播 -> 采集 -> 网盘 -> 动漫 -> 漫剧 -> 音乐 -> 其余类别(推送/聚合/短剧/少儿/戏曲/舞蹈/舞曲/直播/体育/听书/电台/歌曲/频道/Alist)
+// 站点注册表: 同类别相邻, 顺序 配置|中心/豆瓣|首页/更新:日期 -> 4K(片库在4K底部) -> 影视 -> 秒播 -> 采集 -> 网盘 -> 动漫 -> 漫剧 -> 其余类别(推送/体育/频道/Alist); 少儿/短剧/聚合/戏曲/舞蹈/舞曲/直播/音乐/听书/电台/歌曲已按用户要求下线(源码保留未注册)
 import * as s_baseset from './baseset.js';
 import * as s_douban from './douban.js';
 import * as s_site261228 from './site261228.js';
@@ -46,34 +46,11 @@ import * as s_xgcartoon from './xgcartoon.js';
 import * as s_animehuazi from './animehuazi.js';
 import * as s_animemodu from './animemodu.js';
 import * as s_yhmanju from './yhmanju.js';
-import * as s_musicaikuwoa from './musicaikuwoa.js';
-import * as s_musicaikg from './musicaikg.js';
-import * as s_musicaiqq from './musicaiqq.js';
-import * as s_musicaiwy from './musicaiwy.js';
 import * as s_push from './push.js';
-import * as s_lxyy from './lxyy.js';
-import * as s_aggduanju from './aggduanju.js';
-import * as s_baiduduanju from './baiduduanju.js';
-import * as s_sm3 from './sm3.js';
-import * as s_tutu from './tutu.js';
-import * as s_baobao from './baobao.js';
-import * as s_beiva from './beiva.js';
-import * as s_liyuan from './liyuan.js';
-import * as s_tangdou from './tangdou.js';
-import * as s_lunhuiwuqu from './lunhuiwuqu.js';
-import * as s_huashijie from './huashijie.js';
-import * as s_huya from './huya.js';
-import * as s_douyu from './douyu.js';
-import * as s_livetovod from './livetovod.js';
 import * as s_kanqiu9580 from './kanqiu9580.js';
 import * as s_sportkafei from './sportkafei.js';
 import * as s_sportwwe from './sportwwe.js';
-import * as s_ximalaya from './ximalaya.js';
-import * as s_yunting from './yunting.js';
-import * as s_tingyou from './tingyou.js';
-import * as s_qingting from './qingting.js';
-import * as s_musicailunhui from './musicailunhui.js';
 import * as s_tgchannel from './tgchannel.js';
 import * as s_alist_ceshi from './alist_ceshi.js';
 
-export const siteModules = [s_baseset, s_douban, s_site261228, s_pianku, s_wanoujuhe, s_wouniu, s_filejin, s_zhinan4k, s_yidong4k, s_pan123ziyuan, s_123qsxy, s_guangyaqsxy, s_gyweb, s_jying, s_biliys, s_hdmoli, s_dy6v, s_duse, s_ppnix, s_kvms, s_mogo, s_cuptgr, s_kankanya, s_ysdq, s_fktv, s_aizj, s_keke, s_movtor, s_dbku, s_bahao, s_hanxiaoquan, s_guazi, s_dongpian, s_quanwang, s_ikanbot, s_tiantang, s_pansou, s_tgsou, s_pan1, s_sharemount, s_mycloud, s_alist_tvbox, s_vivy, s_xgcartoon, s_animehuazi, s_animemodu, s_yhmanju, s_musicaikuwoa, s_musicaikg, s_musicaiqq, s_musicaiwy, s_push, s_lxyy, s_aggduanju, s_baiduduanju, s_sm3, s_tutu, s_baobao, s_beiva, s_liyuan, s_tangdou, s_lunhuiwuqu, s_huashijie, s_huya, s_douyu, s_livetovod, s_kanqiu9580, s_sportkafei, s_sportwwe, s_ximalaya, s_yunting, s_tingyou, s_qingting, s_musicailunhui, s_tgchannel, s_alist_ceshi];
+export const siteModules = [s_baseset, s_douban, s_site261228, s_wanoujuhe, s_wouniu, s_filejin, s_zhinan4k, s_yidong4k, s_pan123ziyuan, s_123qsxy, s_guangyaqsxy, s_gyweb, s_jying, s_pianku, s_biliys, s_hdmoli, s_dy6v, s_duse, s_ppnix, s_kvms, s_mogo, s_cuptgr, s_kankanya, s_ysdq, s_fktv, s_aizj, s_keke, s_movtor, s_dbku, s_bahao, s_hanxiaoquan, s_guazi, s_dongpian, s_quanwang, s_ikanbot, s_tiantang, s_pansou, s_tgsou, s_pan1, s_sharemount, s_mycloud, s_alist_tvbox, s_vivy, s_xgcartoon, s_animehuazi, s_animemodu, s_yhmanju, s_push, s_kanqiu9580, s_sportkafei, s_sportwwe, s_tgchannel, s_alist_ceshi];
