@@ -1,4 +1,5 @@
 // 玩偶聚合: 多个网盘资源子站聚合搜索 (木偶/玩偶哥哥/雷鲸/多多/至臻/欧歌/蜡笔)
+// 二级分类: 一级=全部+子站, filters=各子站自身分类
 // 探活(2026-12-28): 欧歌/多多/雷鲸可用; 木偶/蜡笔/至臻域名连不上或已停放, 保留域名待恢复。
 import { makePanMac, makeLeijing, makePanAggregate } from '../lib/panmac.js';
 
@@ -20,4 +21,4 @@ export const impl = makePanAggregate([
         engine: makePanMac({ hosts: ['https://mihdr.top', 'https://www.zhizhenpan.fun', 'https://www.miqk.cc'] }),
     },
     { key: 'labi', name: '蜡笔', engine: makePanMac({ hosts: ['https://feimao666.fun', 'http://feimo.fun'] }) },
-]);
+], { twoLevel: true });

@@ -277,58 +277,188 @@ export function makeLeijing(hosts) {
 
 // 多子站聚合: home 分类=子站, category=子站列表, search 并行合并, detail 按子站前缀路由
 // subs: [{key,name,engine}]  vod_id 形如 subKey:原始id
-export function makePanAggregate(subs) {
+// opts.twoLevel: 一级分类=全部+子站, 二级分类(filters)=各子站自身分类
+export function makePanAggregate(subs, opts = {}) {
     const byKey = Object.fromEntries(subs.map((s) => [s.key, s]));
     const tag = (sub, list) =>
         (list || []).map((v) => ({ ...v, vod_id: `${sub.key}:${v.vod_id}`, vod_remarks: v.vod_remarks || sub.name }));
-    return {
-        async home() {
-            const classes = subs.map((s) => ({ type_id: s.key, type_name: s.name }));
-            for (const s of subs) {
-                try {
-                    const h = await s.engine.home();
-                    if (h.list && h.list.length) return { class: classes, list: tag(s, h.list).slice(0, 60) };
-                } catch (e) {}
-            }
-            return { class: classes, list: [] };
-        },
-        async category(id, page = 1) {
-            const sub = byKey[id] || subs[0];
-            const h = await sub.engine.home().catch(() => ({ class: [], list: [] }));
-            if (page > 1 || !(h.list || []).length) {
-                // 子站有自己的分类时用第一个分类翻页
-                const firstClass = (h.class || [])[0];
-                if (firstClass && sub.engine.category) {
-                    const c = await sub.engine.category(firstClass.type_id, page).catch(() => null);
-                    if (c && c.list.length) return { ...c, list: tag(sub, c.list) };
+    if (!opts.twoLevel) {
+        return {
+            async home() {
+                const classes = subs.map((s) => ({ type_id: s.key, type_name: s.name }));
+                for (const s of subs) {
+                    try {
+                        const h = await s.engine.home();
+                        if (h.list && h.list.length) return { class: classes, list: tag(s, h.list).slice(0, 60) };
+                    } catch (e) {}
                 }
-            }
-            return pageResult(tag(sub, h.list || []), page, page + 1, (h.list || []).length);
-        },
-        async search(wd, page = 1) {
-            const results = await Promise.allSettled(
-                subs.map(async (s) => tag(s, (await s.engine.search(wd, page)).list || []))
-            );
-            const seen = new Set();
-            const list = [];
-            for (const r of results) {
-                if (r.status !== 'fulfilled') continue;
-                for (const v of r.value) {
-                    const k = v.vod_name + '|' + v.vod_id.split(':')[0];
-                    if (!seen.has(k)) {
-                        seen.add(k);
-                        list.push(v);
+                return { class: classes, list: [] };
+            },
+            async category(id, page = 1) {
+                const sub = byKey[id] || subs[0];
+                const h = await sub.engine.home().catch(() => ({ class: [], list: [] }));
+                if (page > 1 || !(h.list || []).length) {
+                    const firstClass = (h.class || [])[0];
+                    if (firstClass && sub.engine.category) {
+                        const c = await sub.engine.category(firstClass.type_id, page).catch(() => null);
+                        if (c && c.list.length) return { ...c, list: tag(sub, c.list) };
                     }
                 }
+                return pageResult(tag(sub, h.list || []), page, page + 1, (h.list || []).length);
+            },
+            search: aggregateSearch,
+            detail: aggregateDetail,
+            play: playPan,
+        };
+    }
+    // ---- 二级分类模式 ----
+    const homeCache = new Map(); // subKey -> {ts, class, list}
+    const CACHE_TTL = 10 * 60 * 1000;
+    const withTimeout = (p, ms, fallback) =>
+        Promise.race([
+            Promise.resolve(p).catch(() => fallback),
+            new Promise((r) => setTimeout(() => r(fallback), ms)),
+        ]);
+    async function subHome(sub, timeout = 6000) {
+        const cached = homeCache.get(sub.key);
+        if (cached && Date.now() - cached.ts < (cached.list.length ? CACHE_TTL : 2 * 60 * 1000)) return cached;
+        const h = await withTimeout(sub.engine.home(), timeout, null);
+        if (h && ((h.list || []).length || (h.class || []).length)) {
+            const entry = { ts: Date.now(), class: h.class || [], list: h.list || [] };
+            homeCache.set(sub.key, entry);
+            return entry;
+        }
+        // 抓取失败降级: 用旧缓存, 没有则空并负缓存 (不整站报错, 不反复重试死域名)
+        if (cached && cached.list.length) return cached;
+        const empty = { ts: Date.now(), class: (cached && cached.class) || [], list: [] };
+        homeCache.set(sub.key, empty);
+        return empty;
+    }
+    // 各子站列表交错合并 (聚合推荐), 同名去重
+    function mergeLists(pairs, limit = 60) {
+        const seen = new Set();
+        const out = [];
+        const maxLen = Math.max(0, ...pairs.map((p) => p.list.length));
+        for (const picOnly of [true, false]) {
+        for (let i = 0; i < maxLen && out.length < limit; i++) {
+            for (const { sub, list } of pairs) {
+                const v = list[i];
+                if (!v || seen.has(v.vod_name) || (picOnly && !v.vod_pic)) continue;
+                seen.add(v.vod_name);
+                out.push(...tag(sub, [v]));
+                if (out.length >= limit) break;
             }
-            return pageResult(list.slice(0, 100), page, 1, list.length);
+        }
+        }
+        return out;
+    }
+    async function aggregateList(page) {
+        if (page <= 1) {
+            const homes = await Promise.all(subs.map(async (s) => ({ sub: s, list: (await subHome(s)).list })));
+            return mergeLists(homes);
+        }
+        // 翻页: 各子站用其第一个分类取该页, 并行合并
+        const pairs = await Promise.all(
+            subs.map(async (s) => {
+                const h = await subHome(s);
+                const firstClass = (h.class || [])[0];
+                if (!firstClass || !s.engine.category) return { sub: s, list: [] };
+                const c = await withTimeout(s.engine.category(firstClass.type_id, page), 9000, null);
+                return { sub: s, list: (c && c.list) || [] };
+            })
+        );
+        return mergeLists(pairs);
+    }
+    async function subCategory(sub, cat, page) {
+        if (cat && sub.engine.category) {
+            const c = await withTimeout(sub.engine.category(cat, page), 12000, null);
+            if (c && (c.list || []).length) return { ...c, list: tag(sub, c.list) };
+            // 分类抓取失败降级为子站默认列表
+            const h = await subHome(sub);
+            return pageResult(tag(sub, h.list || []), page, page, (h.list || []).length);
+        }
+        const h = await subHome(sub);
+        if (page > 1 || !(h.list || []).length) {
+            const firstClass = (h.class || [])[0];
+            if (firstClass && sub.engine.category) {
+                const c = await withTimeout(sub.engine.category(firstClass.type_id, page), 12000, null);
+                if (c && (c.list || []).length) return { ...c, list: tag(sub, c.list) };
+            }
+        }
+        return pageResult(tag(sub, h.list || []), page, page + 1, (h.list || []).length);
+    }
+    return {
+        async home() {
+            const classes = [
+                { type_id: 'all', type_name: '全部' },
+                ...subs.map((s) => ({ type_id: s.key, type_name: s.name })),
+            ];
+            const homes = await Promise.all(subs.map(async (s) => ({ sub: s, home: await subHome(s) })));
+            const filters = {
+                all: [
+                    {
+                        key: 'sub',
+                        name: '子站',
+                        value: [{ n: '全部', v: '' }, ...subs.map((s) => ({ n: s.name, v: s.key }))],
+                    },
+                ],
+            };
+            for (const { sub, home } of homes) {
+                const cats = (home.class || []).filter((c) => c.type_id && c.type_name);
+                filters[sub.key] = [
+                    {
+                        key: 'cat',
+                        name: '分类',
+                        value: [
+                            { n: '全部', v: '' },
+                            ...cats.map((c) => ({ n: c.type_name, v: String(c.type_id) })),
+                        ],
+                    },
+                ];
+            }
+            const list = mergeLists(homes.map(({ sub, home }) => ({ sub, list: home.list || [] })));
+            return { class: classes, filters, list };
         },
-        async detail(id) {
-            const m = String(id).match(/^([a-z0-9]+):(.+)$/i);
-            if (!m || !byKey[m[1]]) return { list: [] };
-            const d = await byKey[m[1]].engine.detail(m[2]);
-            return { list: tag(byKey[m[1]], d.list || []) };
+        async category(id, page = 1, filters = {}) {
+            const f = filters && typeof filters === 'object' ? filters : {};
+            if (id === 'all' || !byKey[id]) {
+                if (f.sub && byKey[f.sub]) return subCategory(byKey[f.sub], f.cat || '', page);
+                const list = await aggregateList(page);
+                return pageResult(list, page, page + (list.length >= 20 ? 1 : 0), list.length);
+            }
+            return subCategory(byKey[id], f.cat || f.class || f.type || '', page);
         },
+        search: aggregateSearch,
+        detail: aggregateDetail,
         play: playPan,
     };
+    async function aggregateSearch(wd, page = 1) {
+        const results = await Promise.allSettled(
+            subs.map(async (s) => {
+                const r = opts.twoLevel
+                    ? await withTimeout(s.engine.search(wd, page), 12000, null)
+                    : await s.engine.search(wd, page);
+                return tag(s, (r && r.list) || []);
+            })
+        );
+        const seen = new Set();
+        const list = [];
+        for (const r of results) {
+            if (r.status !== 'fulfilled') continue;
+            for (const v of r.value) {
+                const k = v.vod_name + '|' + v.vod_id.split(':')[0];
+                if (!seen.has(k)) {
+                    seen.add(k);
+                    list.push(v);
+                }
+            }
+        }
+        return pageResult(list.slice(0, 100), page, 1, list.length);
+    }
+    async function aggregateDetail(id) {
+        const m = String(id).match(/^([a-z0-9]+):(.+)$/i);
+        if (!m || !byKey[m[1]]) return { list: [] };
+        const d = await byKey[m[1]].engine.detail(m[2]);
+        return { list: tag(byKey[m[1]], d.list || []) };
+    }
 }
