@@ -277,7 +277,7 @@ export function makeLeijing(hosts) {
 
 // 多子站聚合: home 分类=子站, category=子站列表, search 并行合并, detail 按子站前缀路由
 // subs: [{key,name,engine}]  vod_id 形如 subKey:原始id
-// opts.twoLevel: 一级分类=全部+子站, 二级分类(filters)=各子站自身分类
+// opts.twoLevel: 二级分类平铺在一级分类栏 (协议无嵌套 class): 全部, 子站, 子站·分类, 子站·分类, 下一子站...
 export function makePanAggregate(subs, opts = {}) {
     const byKey = Object.fromEntries(subs.map((s) => [s.key, s]));
     const tag = (sub, list) =>
@@ -389,38 +389,26 @@ export function makePanAggregate(subs, opts = {}) {
     }
     return {
         async home() {
-            const classes = [
-                { type_id: 'all', type_name: '全部' },
-                ...subs.map((s) => ({ type_id: s.key, type_name: s.name })),
-            ];
             const homes = await Promise.all(subs.map(async (s) => ({ sub: s, home: await subHome(s) })));
-            const filters = {
-                all: [
-                    {
-                        key: 'sub',
-                        name: '子站',
-                        value: [{ n: '全部', v: '' }, ...subs.map((s) => ({ n: s.name, v: s.key }))],
-                    },
-                ],
-            };
+            // 二级平铺: 全部, 欧歌, 欧歌·电影, 欧歌·剧集..., 多多, 多多·电影...
+            // 死子站抓不到分类, 只保留子站本身
+            const classes = [{ type_id: 'all', type_name: '全部' }];
             for (const { sub, home } of homes) {
-                const cats = (home.class || []).filter((c) => c.type_id && c.type_name);
-                filters[sub.key] = [
-                    {
-                        key: 'cat',
-                        name: '分类',
-                        value: [
-                            { n: '全部', v: '' },
-                            ...cats.map((c) => ({ n: c.type_name, v: String(c.type_id) })),
-                        ],
-                    },
-                ];
+                classes.push({ type_id: sub.key, type_name: sub.name });
+                const seen = new Set();
+                for (const c of home.class || []) {
+                    if (!c.type_id || !c.type_name || seen.has(String(c.type_id))) continue;
+                    seen.add(String(c.type_id));
+                    classes.push({ type_id: `${sub.key}~${c.type_id}`, type_name: `${sub.name}·${c.type_name}` });
+                }
             }
             const list = mergeLists(homes.map(({ sub, home }) => ({ sub, list: home.list || [] })));
-            return { class: classes, filters, list };
+            return { class: classes, list };
         },
         async category(id, page = 1, filters = {}) {
             const f = filters && typeof filters === 'object' ? filters : {};
+            const m = String(id).match(/^([a-z0-9]+)~(.+)$/i);
+            if (m && byKey[m[1]]) return subCategory(byKey[m[1]], m[2], page);
             if (id === 'all' || !byKey[id]) {
                 if (f.sub && byKey[f.sub]) return subCategory(byKey[f.sub], f.cat || '', page);
                 const list = await aggregateList(page);
