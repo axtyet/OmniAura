@@ -152,9 +152,10 @@ export async function cookieHint(links) {
     return parts.join('；');
 }
 
-// 网盘链接播放: 交给 App 的网盘解析 (parse:1); 直链 parse:0
+// 网盘链接播放: 用配置中心凭据解析成直链 (lib/panplay.js); 直链 parse:0
 export async function playPan(flag, id) {
     const url = String(id || '');
     if (/\.m3u8(\?|$)/i.test(url) || /\.mp4(\?|$)/i.test(url)) return { parse: 0, url };
-    return { parse: 1, url };
+    const { resolvePanPlay } = await import('./panplay.js');
+    return resolvePanPlay(flag, id);
 }

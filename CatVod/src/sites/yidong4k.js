@@ -1,7 +1,8 @@
 // 移动|4K: 移动云盘影视库公开 API (vidsite), 详情 resUrl 为 yun.139.com 分享链接
 // 游客流程: 先 addAccessRecord 登记设备指纹, 再 qryVideoDetail 取详情
 import crypto from 'crypto';
-import { request, extractPanLinks, panPlayFields, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
+import { request, extractPanLinks, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
+import { expandPanPlayFields } from '../lib/panplay.js';
 import { vod, pageResult } from '../util/native.js';
 
 export const meta = { key: 'yidong4k', name: '移动|4K', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
@@ -108,7 +109,7 @@ export const impl = {
         const item = toVod(v);
         item.vod_remarks = links.length ? '移动云盘分享' : item.vod_remarks;
         item.vod_content = [item.vod_content, hint].filter(Boolean).join('\n');
-        Object.assign(item, panPlayFields(links));
+        Object.assign(item, await expandPanPlayFields(links));
         return { list: [item] };
     },
     async play(flag, id) {

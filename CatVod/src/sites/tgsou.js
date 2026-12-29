@@ -1,6 +1,7 @@
 // TG搜: tgsou 聚合搜索 API (GET /?keyword=&channelUsername=频道1,频道2,...)
 // 返回 results: ["频道$$$链接$$标题$$日期##链接$$标题$$日期", ...]
-import { getJson, extractPanLinks, panPlayFields, cookieHint, playPan } from '../lib/panhttp.js';
+import { getJson, extractPanLinks, cookieHint, playPan } from '../lib/panhttp.js';
+import { expandPanPlayFields } from '../lib/panplay.js';
 import { fetchChannel, msgToVod } from '../lib/pantg.js';
 import { vod, pageResult } from '../util/native.js';
 
@@ -67,7 +68,7 @@ export const impl = {
                 list: [
                     vod(id, msg.title, msg.pic, msg.date, {
                         vod_content: [msg.text.slice(0, 1200), hint].filter(Boolean).join('\n'),
-                        ...panPlayFields(msg.links),
+                        ...await expandPanPlayFields(msg.links),
                     }),
                 ],
             };
@@ -88,7 +89,7 @@ export const impl = {
             list: [
                 vod(id, it.title.slice(0, 90), '', [it.channel, it.date].filter(Boolean).join(' · '), {
                     vod_content: hint,
-                    ...panPlayFields(it.links),
+                    ...await expandPanPlayFields(it.links),
                 }),
             ],
         };

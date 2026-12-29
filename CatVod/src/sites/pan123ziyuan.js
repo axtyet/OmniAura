@@ -1,7 +1,8 @@
 // 盘迷|4K: 123分享社区 (Xiuno BBS), 游客可看短剧版列表/搜索/帖子正文;
 // 网盘链接为回复可见, 游客详情如实提示需登录回复 (若本地存有站点 cookie 则带上请求)
 import * as cheerio from 'cheerio';
-import { request, cleanText, absUrl, extractPanLinks, panPlayFields, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
+import { request, cleanText, absUrl, extractPanLinks, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
+import { expandPanPlayFields } from '../lib/panplay.js';
 import { vod, pageResult } from '../util/native.js';
 import { storeGet } from '../lib/store.js';
 
@@ -92,7 +93,7 @@ export const impl = {
                     ]
                         .filter(Boolean)
                         .join('\n'),
-                    ...panPlayFields(links),
+                    ...await expandPanPlayFields(links),
                 }),
             ],
         };

@@ -1,7 +1,8 @@
 // 网盘类 MacCMS 站引擎 + 多子站聚合 (自己实现, 基于站点公开网页结构)
 // 这类站详情页正文里直接放阿里/夸克/百度等分享链接, 播放即打开网盘链接。
 import * as cheerio from 'cheerio';
-import { request, cleanText, absUrl, extractPanLinks, panPlayFields, cookieHint, playPan, UA_PC } from './panhttp.js';
+import { request, cleanText, absUrl, extractPanLinks, cookieHint, playPan, UA_PC } from './panhttp.js';
+import { expandPanPlayFields } from './panplay.js';
 import { vod, pageResult } from '../util/native.js';
 
 function extractItems($, base) {
@@ -166,7 +167,7 @@ export function makePanMac(cfg) {
                     const filtered = links.filter((l) => cfg.typeFilter.includes(l.type));
                     if (filtered.length) links = filtered;
                 }
-                let fields = panPlayFields(links);
+                let fields = await expandPanPlayFields(links);
                 if (!links.length) {
                     // 无网盘链接时退回站内播放页链接
                     const eps = [];
@@ -265,7 +266,7 @@ export function makeLeijing(hosts) {
                         vod_content: [hidden ? '部分内容被站方隐藏, 可能需登录/积分后可见。' : '', hint]
                             .filter(Boolean)
                             .join('\n'),
-                        ...panPlayFields(links),
+                        ...await expandPanPlayFields(links),
                     }),
                 ],
             };

@@ -1,5 +1,6 @@
 // TG频道: t.me/s/<channel> 网页版抓消息里的网盘链接
-import { panPlayFields, cookieHint, playPan } from '../lib/panhttp.js';
+import { cookieHint, playPan } from '../lib/panhttp.js';
+import { expandPanPlayFields } from '../lib/panplay.js';
 import { fetchChannel, msgToVod } from '../lib/pantg.js';
 import { vod, pageResult } from '../util/native.js';
 
@@ -67,7 +68,7 @@ export const impl = {
             list: [
                 vod(id, msg.title, msg.pic, [msg.channel, msg.date].filter(Boolean).join(' · '), {
                     vod_content: [msg.text.slice(0, 1200), hint].filter(Boolean).join('\n'),
-                    ...panPlayFields(msg.links),
+                    ...await expandPanPlayFields(msg.links),
                 }),
             ],
         };

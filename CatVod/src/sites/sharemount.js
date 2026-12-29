@@ -2,6 +2,8 @@
 import { request } from '../lib/http.js';
 import { getPanConfig, PAN_FIELDS, maskValue } from '../lib/store.js';
 import { vod, pageResult } from '../util/native.js';
+import { playPan, panTypeOf } from '../lib/panhttp.js';
+import { expandPanPlayFields } from '../lib/panplay.js';
 export const meta = { key: 'sharemount', name: '合集|网盘', type: 40, searchable: 1, filterable: 0, quickSearch: 1 };
 const PANS = [
     ['ali', '阿里云盘', 'https://www.aliyundrive.com/'], ['quark', '夸克网盘', 'https://pan.quark.cn/'],
@@ -52,7 +54,9 @@ export const impl = {
         const s = String(id);
         if (s.startsWith('link:')) {
             const link = decodeURIComponent(s.slice(5));
-            return { list: [vod(s, '网盘分享链接', '', '', { vod_content: link, vod_play_from: '网盘', vod_play_url: '打开分享链接$' + link })] };
+            const t = panTypeOf(link);
+            const fields = await expandPanPlayFields([{ type: t.type, label: t.label, url: link }]);
+            return { list: [vod(s, '网盘分享链接', '', '', { vod_content: link, ...fields })] };
         }
         if (s === 'help') return { list: [vod('help', '盘搜说明', '', '', { vod_content: '盘搜 API 当前不可用或无结果, 可打开网页版搜索。', vod_play_from: '盘搜', vod_play_url: '打开盘搜$https://so.111651.xyz/' })] };
         const p = PANS.find((x) => x[0] === s) || PANS[0];
@@ -61,5 +65,5 @@ export const impl = {
             vod_play_from: p[1], vod_play_url: '打开网盘网页$' + p[2],
         })] };
     },
-    async play(flag, id) { return { parse: 1, url: String(id) }; },
+    play: playPan,
 };

@@ -57,3 +57,6 @@ npm run build
 字段：`ali_token`、`quark_cookie`、`uc_cookie`、`uc_token`、`y115_cookie`、`baidu_cookie`、`tianyi_cookie`、`pan123_cookie`、`pan123_token`、`pikpak_cookie`、`xunlei_cookie`。
 
 凭据只保存在 App 本地 `db.json`，不上传；仓库内 `index.config.js` 与源码中均为空占位，不含任何账号信息。填入自己的凭据时请勿提交到公开仓库。
+## 网盘播放解析
+
+网盘站（玩偶|4K、观影|4K、盘搜|网盘、TG搜|网盘等）详情页会把分享链接展开为文件集（每集一个视频文件）；点播放时用配置中心已扫码/填写的凭据把分享文件解析成可播放直链，不再只返回分享链接。支持夸克、UC、阿里、百度、115、天翼、123、PikPak、迅雷 9 家。未配置对应网盘凭据时播放会提示先到配置中心扫码登录。部分网盘（阿里/夸克/UC/百度/PikPak/迅雷等）在直取失败时会转存到自己网盘再取直链，转存副本留在自己网盘根目录，可自行清理。

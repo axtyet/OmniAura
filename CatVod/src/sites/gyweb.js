@@ -1,6 +1,7 @@
 // 观影视界: SSR 资源搜索站, 首页/搜索 /?q= , 详情 /r/<id>, 页内含网盘链接
 import * as cheerio from 'cheerio';
-import { request, cleanText, absUrl, extractPanLinks, panPlayFields, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
+import { request, cleanText, absUrl, extractPanLinks, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
+import { expandPanPlayFields } from '../lib/panplay.js';
 import { vod, pageResult } from '../util/native.js';
 
 export const meta = { key: 'gyweb', name: '视界|4K', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
@@ -78,7 +79,7 @@ export const impl = {
             list: [
                 vod(id, name, absUrl(BASE, pic), links.length ? `${links.length}个网盘链接` : '', {
                     vod_content: [content, hint].filter(Boolean).join('\n'),
-                    ...panPlayFields(links),
+                    ...await expandPanPlayFields(links),
                 }),
             ],
         };

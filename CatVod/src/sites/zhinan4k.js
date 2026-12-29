@@ -1,6 +1,7 @@
 // 原盘|4K: 4K指南 (WordPress onenav 主题), 详情页含夸克等网盘分享链接, 游客可看
 import * as cheerio from 'cheerio';
-import { request, cleanText, absUrl, extractPanLinks, panPlayFields, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
+import { request, cleanText, absUrl, extractPanLinks, cookieHint, playPan, UA_PC } from '../lib/panhttp.js';
+import { expandPanPlayFields } from '../lib/panplay.js';
 import { vod, pageResult } from '../util/native.js';
 
 export const meta = { key: 'zhinan4k', name: '原盘|4K', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
@@ -89,7 +90,7 @@ export const impl = {
                     vod_content: [grab(/剧情简介\s*(.+?)(?:相关|暂无评论|网盘链接|$)/), hint]
                         .filter(Boolean)
                         .join('\n'),
-                    ...panPlayFields(links),
+                    ...await expandPanPlayFields(links),
                 }),
             ],
         };

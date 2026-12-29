@@ -1,6 +1,7 @@
 // 盘搜: PanSou 聚合搜索 API (GET /api/search?kw=)
 // 返回 data.merged_by_type: {网盘类型: [{url,password,note,datetime,source}]}
-import { getJson, panTypeOf, panPlayFields, cookieHint, playPan } from '../lib/panhttp.js';
+import { getJson, panTypeOf, cookieHint, playPan } from '../lib/panhttp.js';
+import { expandPanPlayFields } from '../lib/panplay.js';
 import { vod, pageResult } from '../util/native.js';
 
 export const meta = { key: 'pansou', name: '盘搜|网盘', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
@@ -76,7 +77,7 @@ export const impl = {
                     ]
                         .filter(Boolean)
                         .join('\n'),
-                    ...panPlayFields(links),
+                    ...await expandPanPlayFields(links),
                 }),
             ],
         };
