@@ -2,7 +2,7 @@
 import * as s_baseset from './baseset.js';
 import * as s_douban from './douban.js';
 import * as s_site261228 from './site261228.js';
-import * as s_wanoujuhe from './wanoujuhe.js';
+import { ouge as s_ouge, duoduo as s_duoduo, leijing as s_leijing, muou as s_muou, wogg as s_wogg, zhizhen as s_zhizhen, labi as s_labi } from './wanou-subs.js';
 import * as s_wouniu from './wouniu.js';
 import * as s_filejin from './filejin.js';
 import * as s_zhinan4k from './zhinan4k.js';
@@ -53,4 +53,4 @@ import * as s_sportwwe from './sportwwe.js';
 import * as s_tgchannel from './tgchannel.js';
 import * as s_alist_ceshi from './alist_ceshi.js';
 
-export const siteModules = [s_baseset, s_douban, s_site261228, s_wanoujuhe, s_wouniu, s_filejin, s_zhinan4k, s_yidong4k, s_pan123ziyuan, s_123qsxy, s_guangyaqsxy, s_gyweb, s_jying, s_pianku, s_biliys, s_hdmoli, s_dy6v, s_duse, s_ppnix, s_kvms, s_mogo, s_cuptgr, s_kankanya, s_ysdq, s_fktv, s_aizj, s_keke, s_movtor, s_dbku, s_bahao, s_hanxiaoquan, s_guazi, s_dongpian, s_quanwang, s_ikanbot, s_tiantang, s_pansou, s_tgsou, s_pan1, s_sharemount, s_mycloud, s_alist_tvbox, s_vivy, s_xgcartoon, s_animehuazi, s_animemodu, s_yhmanju, s_push, s_kanqiu9580, s_sportkafei, s_sportwwe, s_tgchannel, s_alist_ceshi];
+export const siteModules = [s_baseset, s_douban, s_site261228, s_ouge, s_duoduo, s_leijing, s_muou, s_wogg, s_zhizhen, s_labi, s_wouniu, s_filejin, s_zhinan4k, s_yidong4k, s_pan123ziyuan, s_123qsxy, s_guangyaqsxy, s_gyweb, s_jying, s_pianku, s_biliys, s_hdmoli, s_dy6v, s_duse, s_ppnix, s_kvms, s_mogo, s_cuptgr, s_kankanya, s_ysdq, s_fktv, s_aizj, s_keke, s_movtor, s_dbku, s_bahao, s_hanxiaoquan, s_guazi, s_dongpian, s_quanwang, s_ikanbot, s_tiantang, s_pansou, s_tgsou, s_pan1, s_sharemount, s_mycloud, s_alist_tvbox, s_vivy, s_xgcartoon, s_animehuazi, s_animemodu, s_yhmanju, s_push, s_kanqiu9580, s_sportkafei, s_sportwwe, s_tgchannel, s_alist_ceshi];

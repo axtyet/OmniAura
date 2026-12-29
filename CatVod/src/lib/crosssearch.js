@@ -1,5 +1,5 @@
 // 豆瓣跨站找资源: 并行搜索多站, 聚合 detail 线路, play 路由回原站 impl (含网盘解析)
-import * as wanoujuhe from '../sites/wanoujuhe.js';
+import { ouge, duoduo, leijing } from '../sites/wanou-subs.js';
 import * as filejin from '../sites/filejin.js';
 import * as zhinan4k from '../sites/zhinan4k.js';
 import * as yidong4k from '../sites/yidong4k.js';
@@ -17,7 +17,7 @@ import * as ikanbot from '../sites/ikanbot.js';
 import * as tiantang from '../sites/tiantang.js';
 
 // 优先级: 网盘4K -> 盘搜/TG搜 -> 秒播 -> 采集
-const SITES = [wanoujuhe, filejin, zhinan4k, yidong4k, pan123ziyuan, pianku, pansou, tgsou,
+const SITES = [ouge, duoduo, leijing, filejin, zhinan4k, yidong4k, pan123ziyuan, pianku, pansou, tgsou,
 hdmoli, cuptgr, keke, dbku, hanxiaoquan, quanwang, ikanbot, tiantang];
 const BY_KEY = new Map(SITES.map((s) => [s.meta.key, s]));
 const SEARCH_TIMEOUT = 9000;
