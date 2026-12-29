@@ -277,7 +277,7 @@ export function makeLeijing(hosts) {
 
 // 多子站聚合: home 分类=子站, category=子站列表, search 并行合并, detail 按子站前缀路由
 // subs: [{key,name,engine}]  vod_id 形如 subKey:原始id
-// opts.twoLevel: 二级分类平铺在一级分类栏 (协议无嵌套 class): 全部, 子站, 子站·分类, 子站·分类, 下一子站...
+// opts.twoLevel: 两行分类, 一级 class=全部+子站, 二级 filters=子站自身分类 (全部的二级为子站切换)
 export function makePanAggregate(subs, opts = {}) {
     const byKey = Object.fromEntries(subs.map((s) => [s.key, s]));
     const tag = (sub, list) =>
@@ -390,20 +390,29 @@ export function makePanAggregate(subs, opts = {}) {
     return {
         async home() {
             const homes = await Promise.all(subs.map(async (s) => ({ sub: s, home: await subHome(s) })));
-            // 二级平铺: 全部, 欧歌, 欧歌·电影, 欧歌·剧集..., 多多, 多多·电影...
-            // 死子站抓不到分类, 只保留子站本身
-            const classes = [{ type_id: 'all', type_name: '全部' }];
+            // 两行分类: 一级 class=全部+子站, 二级走 filters (App 在一级栏下渲染第二行)
+            // filters 标准结构: {classId: [{key, name, value: [{n, v}]}]}, category 以 filters.cat/sub 回传
+            const classes = [{ type_id: 'all', type_name: '全部' }, ...subs.map((s) => ({ type_id: s.key, type_name: s.name }))];
+            const filters = {
+                all: [{
+                    key: 'sub',
+                    name: '子站',
+                    value: [{ n: '全部', v: '' }, ...subs.map((s) => ({ n: s.name, v: s.key }))],
+                }],
+            };
             for (const { sub, home } of homes) {
-                classes.push({ type_id: sub.key, type_name: sub.name });
                 const seen = new Set();
+                const value = [{ n: '全部', v: '' }];
                 for (const c of home.class || []) {
                     if (!c.type_id || !c.type_name || seen.has(String(c.type_id))) continue;
                     seen.add(String(c.type_id));
-                    classes.push({ type_id: `${sub.key}~${c.type_id}`, type_name: `${sub.name}·${c.type_name}` });
+                    value.push({ n: c.type_name, v: String(c.type_id) });
                 }
+                // 死子站抓不到分类, 二级仅「全部」
+                filters[sub.key] = [{ key: 'cat', name: '分类', value }];
             }
             const list = mergeLists(homes.map(({ sub, home }) => ({ sub, list: home.list || [] })));
-            return { class: classes, list };
+            return { class: classes, filters, list };
         },
         async category(id, page = 1, filters = {}) {
             const f = filters && typeof filters === 'object' ? filters : {};
