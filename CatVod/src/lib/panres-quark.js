@@ -189,15 +189,18 @@ function shareError(p, r, passcode) {
         return `${p.label}分享已被分享者取消`;
     if ([41001, 41002, 41003, 41004, 41005, 41009, 41010, 41011].includes(code) || /失效|过期/.test(msg))
         return `${p.label}分享已失效${msg ? `：${msg}` : ''}`;
-    if (r.http === 401 || r.http === 403 || /未登录|登录失效|请先登录/.test(msg))
+    if (r.http === 401 || r.code === 31001 || /未登录|登录失效|请先登录|require login/.test(msg))
         return `${p.label}需要登录，请到配置中心扫码登录后重试`;
     if (r.http === 0) return `${p.label}请求失败：${msg || '网络错误'}`;
     return `${p.label}打开分享失败${msg ? `：${msg}` : ''}${code !== undefined ? `（code ${code}）` : ''}`;
 }
 
 function authError(p, r) {
-    // 已带 cookie 仍被拒: 多半 cookie 失效
-    if (r.http === 401 || r.http === 403 || r.code === 31001 || /未登录|登录失效|请先登录|require login|cookie/i.test(r.message || ''))
+    // 只认明确的登录失效信号。http403 多为业务校验拒绝 (如 41020
+    // 转存文件token校验异常), 不能误报登录失效, 更不能因此截断后续路线。
+    if (!r) return '';
+    if (r.code === 41020) return '';
+    if (r.http === 401 || r.code === 31001 || /未登录|登录失效|请先登录|require login/i.test(r.message || ''))
         return `${p.label}登录已失效，请到配置中心重新扫码登录`;
     return '';
 }
@@ -388,8 +391,8 @@ async function tryDownload(p, jar, body, ua, steps, tag) {
         );
         if (r.code === 0 && item?.download_url) return { ok: true, url: item.download_url };
         last = { ok: false, raw: r };
-        // 登录失效不必换域名重试
-        if (authError(p, r)) break;
+        // 登录失效 / token校验异常换域名也无用, 不必逐个 variant 重试
+        if (authError(p, r) || r.code === 41020 || r.code === 14001) break;
     }
     return last || { ok: false, raw: null };
 }
@@ -491,69 +494,73 @@ async function playShare(kind, shareUrl, cfg, file) {
     await flushCookie(p, jar, steps);
     await persistRotated(p, cfg, jar);
 
-    // stoken 可能过期, 播放时现换一个; 提取码优先链接里带的, 其次 list 时存的
+    // 关键: share_fid_token 与列目录时用的 stoken 会话绑定。播放时现换一个
+    // 新 stoken 再配旧 token, 服务端必回 41020 转存文件token校验异常
+    // (本地公开分享实测: 列目录 stoken 直取 code0, 新 stoken 同 token 41020)。
+    // 因此直取/转存必须用 target.extra.stoken (列目录会话); 缺失或 41020 时
+    // 重新列目录, 用新列表项自带的 stoken+token 成对使用, 不再单独换 stoken。
     const passcode = share.passcode || target.extra?.passcode || '';
-    const tok = await getStoken(p, jar, share.pwdId, passcode);
-    steps.push(`stoken:${tok.ok ? 'ok' : tok.msg}`);
-    if (!tok.ok) return fail(tok.msg);
+    if (!target.extra?.stoken || !target.extra?.share_fid_token) {
+        steps.push('集id缺stoken/token, 重新列目录成对刷新');
+        const listed = await listShare(kind, shareUrl, cfg);
+        const fresh = listed.ok
+            ? listed.files.find((f) => !f.isDir && (f.id === target.id || f.name === target.name))
+            : null;
+        if (fresh) target = fresh;
+        else steps.push('重新列目录失败:' + (listed.msg || '未找到文件'));
+    }
+    steps.push(`stoken:${target.extra?.stoken ? '列目录会话' : '无'}`);
 
-    // 路线 1: 分享上下文直取 (fids + fids_token + pwd_id + stoken), 不转存
-    let dl = await tryDownload(
-        p,
-        jar,
-        {
-            fids: [target.id],
-            fids_token: [target.extra?.share_fid_token || ''],
-            pwd_id: share.pwdId,
-            stoken: tok.stoken,
-        },
-        p.clientUa,
-        steps,
-        '直取'
-    );
+    const directBody = () => ({
+        fids: [target.id],
+        fids_token: [target.extra?.share_fid_token || ''],
+        pwd_id: share.pwdId,
+        stoken: target.extra?.stoken || '',
+    });
+
+    // 路线 1: 分享上下文直取 (fids + fids_token + pwd_id + 列目录 stoken), 不转存
+    let dl = await tryDownload(p, jar, directBody(), p.clientUa, steps, '直取');
     if (dl.ok) {
         await persistRotated(p, cfg, jar);
         return { ok: true, msg: 'ok', url: dl.url, header: playHeader(p, jar, p.clientUa, true), diag: steps };
     }
-    if (dl.raw?.code === 41020) {
-        // share_fid_token 过期/校验异常: 重新列目录拿新 token 再直取一次
-        steps.push('直取41020, 刷新share_fid_token重试');
+    if (dl.raw?.code === 41020 || dl.raw?.code === 14001) {
+        // token 与会话不配对/过期: 重新列目录拿成对的 stoken+share_fid_token 再直取
+        steps.push(`直取${dl.raw.code}, 重新列目录成对刷新stoken+token重试`);
         const listed = await listShare(kind, shareUrl, cfg);
         const fresh = listed.ok
             ? listed.files.find((f) => !f.isDir && (f.id === target.id || f.name === target.name))
             : null;
         if (fresh) {
             target = fresh;
-            const tok2 = await getStoken(p, jar, share.pwdId, passcode);
-            if (tok2.ok) {
-                dl = await tryDownload(
-                    p,
-                    jar,
-                    {
-                        fids: [target.id],
-                        fids_token: [target.extra?.share_fid_token || ''],
-                        pwd_id: share.pwdId,
-                        stoken: tok2.stoken,
-                    },
-                    p.clientUa,
-                    steps,
-                    '直取(刷新token)'
-                );
-                if (dl.ok) {
-                    await persistRotated(p, cfg, jar);
-                    return { ok: true, msg: 'ok', url: dl.url, header: playHeader(p, jar, p.clientUa, true), diag: steps };
-                }
+            dl = await tryDownload(p, jar, directBody(), p.clientUa, steps, '直取(成对刷新)');
+            if (dl.ok) {
+                await persistRotated(p, cfg, jar);
+                return { ok: true, msg: 'ok', url: dl.url, header: playHeader(p, jar, p.clientUa, true), diag: steps };
             }
         } else {
-            steps.push('刷新token:重新列目录失败');
+            steps.push('成对刷新:重新列目录失败');
         }
     }
-    const authMsg = authError(p, dl.raw || {});
-    if (authMsg) return fail(authMsg);
+    // 不因单条路线失败提前返回: 转存/转码路线必须串行兜底并记录诊断
 
     // 路线 2: 转存到自己网盘根目录 -> 用新 fid 取 download_url
+    // 转存同样用列目录会话 stoken 与 fid_token 成对提交
     let savedFid = '';
-    const saved = await saveToDrive(p, jar, share, tok.stoken, target, steps);
+    let saved = await saveToDrive(p, jar, share, target.extra?.stoken || '', target, steps);
+    if (!saved.ok && (saved.raw?.code === 41020 || saved.raw?.code === 14001)) {
+        steps.push(`转存${saved.raw.code}, 重新列目录成对刷新后重试转存`);
+        const listed = await listShare(kind, shareUrl, cfg);
+        const fresh = listed.ok
+            ? listed.files.find((f) => !f.isDir && (f.id === target.id || f.name === target.name))
+            : null;
+        if (fresh) {
+            target = fresh;
+            saved = await saveToDrive(p, jar, share, target.extra?.stoken || '', target, steps);
+        } else {
+            steps.push('转存成对刷新:重新列目录失败');
+        }
+    }
     if (saved.ok) {
         savedFid = saved.fid;
         dl = await tryDownload(p, jar, { fids: [savedFid] }, p.clientUa, steps, '转存取链');
@@ -568,10 +575,8 @@ async function playShare(kind, shareUrl, cfg, file) {
             await persistRotated(p, cfg, jar);
             return { ok: true, msg: 'ok（已转存到网盘根目录）', url: dl.url, header: playHeader(p, jar, p.clientUa, true), diag: steps };
         }
-    } else {
-        const m = authError(p, saved.raw || {});
-        if (m) return fail(m);
     }
+    // 转存失败不提前返回, 继续转码路线兜底
 
     // 路线 3: 转码播放流 (转存后的 fid 优先, 否则分享 fid)
     const stream = await tryPlayStream(p, jar, savedFid || target.id, steps);
@@ -587,10 +592,15 @@ async function playShare(kind, shareUrl, cfg, file) {
     }
 
     const big = steps.some((e) => e.includes('23018'));
+    const tokenBad = steps.some((e) => e.includes('41020'));
+    const authMsg = authError(p, dl.raw || {}) || authError(p, saved.raw || {});
     return fail(
         big
             ? `${p.label}文件过大被限（code 23018）：账号档位/会员或客户端口径受限，请确认扫码账号可下载该文件；详情见配置中心综合设置「最近播放诊断」`
-            : `${p.label}取播放直链失败，详情见配置中心综合设置「最近播放诊断」`
+            : tokenBad
+              ? `${p.label}分享文件token校验异常（code 41020）：请退出详情重新打开该条目刷新文件列表后再播放；详情见配置中心综合设置「最近播放诊断」`
+              : authMsg ||
+                `${p.label}取播放直链失败，详情见配置中心综合设置「最近播放诊断」`
     );
 }
 
