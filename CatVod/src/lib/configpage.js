@@ -3,6 +3,7 @@
 // 兼容 App webview 对表单 POST 导航/绝对路径前缀的拦截问题。
 import { PAN_FIELDS, getPanConfig, setPanField, storeGet, storeSet } from './store.js';
 import { QR_PANS, qrStart, qrPoll, qrCancel } from './qrlogin.js';
+import { getPlayDiag, clearPlayDiag } from './diag.js';
 import { BUILD_DATE } from '../build-date.js';
 
 export const PAN_CARDS = [
@@ -44,6 +45,7 @@ export async function configState(siteCount) {
         siteCount: siteCount || 0,
         fields: fieldState(cfg),
         settings,
+        diag: await getPlayDiag().catch(() => []),
     };
 }
 
@@ -140,6 +142,10 @@ export function registerConfigRoutes(fastify, siteCount) {
             .send(configPageHtml(msg));
     };
 
+    const clearDiag = async (_request, reply) => {
+        await clearPlayDiag();
+        return json(reply, await configState(siteCount));
+    };
     const qrStartRoute = async (request, reply) => {
         try {
             return json(reply, await qrStart(String((request.body || {}).pan || '')));
@@ -163,6 +169,7 @@ export function registerConfigRoutes(fastify, siteCount) {
         fastify.get(prefix + '/config-api/state', state);
         fastify.post(prefix + '/config-api/save', save);
         fastify.post(prefix + '/config-api/clear-all', clearAll);
+        fastify.post(prefix + '/config-api/clear-diag', clearDiag);
         fastify.post(prefix + '/config-api/export', exportCfg);
         fastify.post(prefix + '/config-api/import', importCfg);
         fastify.post(prefix + '/config-api/qr-start', qrStartRoute);
@@ -239,6 +246,10 @@ a.btn{text-decoration:none}
 
 <section class="panel" id="p-general">
 <div class="head"><h2>综合设置</h2><p id="generalInfo">加载中…</p></div>
+<div class="card"><h3>最近播放诊断</h3><p>网盘播放失败时这里记录路线与接口状态（不含 Cookie/直链），截图发给维护者即可定位。</p>
+<div id="diagList" class="tip">暂无记录。播放一次网盘线路后回来刷新。</div>
+<button class="btn" id="refreshDiag">刷新诊断</button>
+<button class="btn red" id="clearDiag">清空诊断</button></div>
 <div class="card"><h3>清除全部网盘凭据</h3><p>删除本机保存的全部 Cookie/Token，不可恢复。</p>
 <button class="btn red" id="clearAll">清除全部</button></div>
 <p class="tip">配置保存在 App 本地数据库，清除 App 缓存可能会一并清掉，建议在「备份数据」里留一份备份。</p>
@@ -333,6 +344,21 @@ function render(){
     b.onclick=function(){var k=b.getAttribute('data-clearset');
       saveFields((function(){var o={};o[k]='';return o})())};
   });
+  var dl=$('diagList');
+  if(dl){
+    var arr=state.diag||[];
+    if(!arr.length){dl.textContent='暂无记录。播放一次网盘线路后回来刷新。'}
+    else{
+      dl.innerHTML=arr.map(function(d){
+        var t=(d.time||'').replace('T',' ').slice(0,19);
+        var head=(d.ok?'✅':'❌')+' '+t+' '+d.pan+' '+(d.file||'')+
+          (d.size?' ('+(d.size/1048576).toFixed(1)+'MB)':'')+' '+(d.ms||0)+'ms';
+        var lines=[head,d.msg||''].concat(d.steps||[]);
+        return '<div style="border-top:1px solid #22314f;padding:8px 0;word-break:break-all">'+
+          lines.map(function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}).join('<br>')+'</div>';
+      }).join('');
+    }
+  }
   var n=Object.keys(state.fields).filter(function(k){return state.fields[k].configured}).length;
   $('generalInfo').textContent='站点 '+(state.siteCount||'-')+' 个 · 更新 '+(state.buildDate||'-')+
     ' · 已配置网盘凭据 '+n+' 项';
@@ -442,6 +468,12 @@ $('sheetClear').onclick=function(){
   saveFields(fields).then(function(ok){if(ok)openSheet(currentCard)});
 };
 $('refresh').onclick=function(){loadState(true)};
+$('refreshDiag').onclick=function(){loadState(true)};
+$('clearDiag').onclick=function(){
+  req('POST','clear-diag',{}).then(function(j){
+    if(j&&j.ok){state=j;render();toast('诊断已清空')}
+  }).catch(function(e){toast('清空失败: '+e.message)});
+};
 $('clearAll').onclick=function(){
   if(!confirm('清除全部网盘凭据？不可恢复。'))return;
   req('POST','clear-all',{}).then(function(j){

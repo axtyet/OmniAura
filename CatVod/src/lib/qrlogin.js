@@ -130,12 +130,29 @@ async function casPoll(pan, s) {
     });
     const st = r.json?.status;
     if (st === 50004001) return { status: 'waiting' };
+    if (st === 50004003) return { status: 'scanned' };
     if (st !== 2000000) return { status: 'expired', code: st };
     const ticket = r.json.data.members.service_ticket;
     const bizJar = {};
     const info = await req(`${c.bizHost}/account/info?st=${encodeURIComponent(ticket)}`,
         { jar: bizJar, referer: c.bizHost + '/' });
-    if (!info.json?.success || !jarStr(bizJar)) return { status: 'expired', code: 'exchange' };
+    // account/info 对游客也回 success:true + ctoken, 必须有登录态字段才算换票成功
+    const loginKeys = ['__pus', '__puus', '__kp', '__kps', '__uid'];
+    if (!info.json?.success || !loginKeys.some((k) => bizJar[k]))
+        return { status: 'expired', code: 'exchange' };
+    // 补全 cookie: account/info 下发的字段常缺 __puus/__pus, 再调 drive 接口
+    // auth/pc/flush + config 合并全域 cookie, 否则播放取链会被判游客/登录失效
+    if (pan === 'quark') {
+        const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) ' +
+            'quark-cloud-drive/3.20.0 Chrome/112.0.5615.165 Safari/537.36 Channel/pckk_other_ch';
+        for (const path of ['auth/pc/flush', 'config']) {
+            try {
+                await req(`https://drive-pc.quark.cn/1/clouddrive/${path}?pr=ucpro&fr=pc`,
+                    { jar: bizJar, referer: c.bizHost + '/', headers: { 'User-Agent': ua } });
+            } catch (e) { /* 补全失败不阻塞保存, 播放时会再补 */ }
+            if (bizJar.__puus && bizJar.__pus) break;
+        }
+    }
     const credentials = { [c.field]: jarStr(bizJar) };
     if (pan === 'uc') credentials.uc_token = ticket;
     return { status: 'success', credentials };

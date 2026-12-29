@@ -34,6 +34,7 @@ const PROVIDERS = {
     quark: {
         label: '夸克网盘',
         api: 'https://drive-pc.quark.cn',
+        dlApi: 'https://drive.quark.cn',
         pr: 'ucpro',
         referer: 'https://pan.quark.cn/',
         cookieField: 'quark_cookie',
@@ -43,6 +44,7 @@ const PROVIDERS = {
     uc: {
         label: 'UC网盘',
         api: 'https://pc-api.uc.cn',
+        dlApi: 'https://pc-api.uc.cn',
         pr: 'UCBrowser',
         referer: 'https://drive.uc.cn/',
         cookieField: 'uc_cookie',
@@ -100,15 +102,21 @@ function collectCookies(res, jar) {
 }
 
 // ---------- HTTP ----------
-async function apiReq(p, jar, path, { method = 'GET', body, query = {}, ua } = {}) {
-    const q = new URLSearchParams({
-        pr: p.pr,
-        fr: 'pc',
-        uc_param_str: '',
-        ...query,
-        __dt: String(Math.floor(100 + Math.random() * 900)),
-        __t: String(Date.now()),
-    });
+async function apiReq(p, jar, path, { method = 'GET', body, query = {}, ua, host, minimal = false, timeout = 15000 } = {}) {
+    // minimal: 只带 pr/fr (+调用方 query)。大文件 file/download 带 __dt/__t/uc_param_str
+    // 会被服务端重新判成游客档回 23018, 取链必须用 minimal 口径。
+    const q = new URLSearchParams(
+        minimal
+            ? { pr: p.pr, fr: 'pc', ...query }
+            : {
+                  pr: p.pr,
+                  fr: 'pc',
+                  uc_param_str: '',
+                  ...query,
+                  __dt: String(Math.floor(100 + Math.random() * 900)),
+                  __t: String(Date.now()),
+              }
+    );
     const headers = {
         'User-Agent': ua || UA_PC,
         Accept: 'application/json, text/plain, */*',
@@ -121,9 +129,9 @@ async function apiReq(p, jar, path, { method = 'GET', body, query = {}, ua } = {
         payload = JSON.stringify(body);
     }
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15000);
+    const timer = setTimeout(() => ctrl.abort(), timeout);
     try {
-        const res = await fetch(`${p.api}/1/clouddrive/${path}?${q}`, {
+        const res = await fetch(`${host || p.api}/1/clouddrive/${path}?${q}`, {
             method,
             headers,
             body: payload,
@@ -189,7 +197,7 @@ function shareError(p, r, passcode) {
 
 function authError(p, r) {
     // 已带 cookie 仍被拒: 多半 cookie 失效
-    if (r.http === 401 || r.http === 403 || /未登录|登录失效|请先登录|cookie/i.test(r.message || ''))
+    if (r.http === 401 || r.http === 403 || r.code === 31001 || /未登录|登录失效|请先登录|require login|cookie/i.test(r.message || ''))
         return `${p.label}登录已失效，请到配置中心重新扫码登录`;
     return '';
 }
@@ -327,23 +335,66 @@ async function persistRotated(p, cfg, jar) {
     }
 }
 
-function playHeader(p, jar, ua) {
-    return { Cookie: jarStr(jar), Referer: p.referer, 'User-Agent': ua };
+function playHeader(p, jar, ua, puusOnly = false) {
+    // 夸克 CDN 直链只认刚轮换的 __puus, 带完整账号 cookie 反而可能 412;
+    // 转码流(m3u8)则保留完整 cookie。
+    const cookie = puusOnly && jar.__puus ? `__puus=${jar.__puus}` : jarStr(jar);
+    return { Cookie: cookie, Referer: p.referer, 'User-Agent': ua };
 }
 
-async function tryDownload(p, jar, body, ua) {
-    const r = await apiReq(p, jar, 'file/download', {
-        method: 'POST',
-        body,
-        query: { entry: 'ft' },
-        ua,
-    });
-    const item = Array.isArray(r.data) ? r.data[0] : null;
-    if (r.code === 0 && item?.download_url) return { ok: true, url: item.download_url };
-    return { ok: false, raw: r };
+const cookieNames = (jar) => Object.keys(jar || {}).sort().join(',') || '(空)';
+
+// 扫码保存的 cookie 可能只有 account/info 下发的字段, 缺 __puus/__pus。
+// 播放前用现有登录态调 auth/pc/flush + config 补全/轮换, 合并回 jar。
+async function flushCookie(p, jar, steps) {
+    if (jar.__puus && jar.__pus) {
+        steps.push(`cookie字段:${cookieNames(jar)}`);
+        return;
+    }
+    steps.push(`cookie字段(补全前):${cookieNames(jar)}`);
+    for (const path of ['auth/pc/flush', 'config']) {
+        const r = await apiReq(p, jar, path, { minimal: true, ua: p.clientUa, timeout: 10000 });
+        steps.push(`${path}:http${r.http} code${r.code ?? '-'}${r.message ? ' ' + r.message : ''}`);
+        if (jar.__puus && jar.__pus) break;
+    }
+    steps.push(`cookie字段(补全后):${cookieNames(jar)}`);
 }
 
-async function saveToDrive(p, jar, share, stoken, file) {
+async function tryDownload(p, jar, body, ua, steps, tag) {
+    // 大文件取链口径: drive 域名 + 只带 pr/fr/entry, 不带 __dt/__t/uc_param_str;
+    // 失败再换 drive-pc / 去 entry 逐个试, 每条结果记诊断。
+    const variants =
+        p.dlApi === p.api
+            ? [{ host: p.api, query: { entry: 'ft' }, label: 'api+entry' }]
+            : [
+                  { host: p.dlApi, query: { entry: 'ft' }, label: 'drive+entry' },
+                  { host: p.api, query: { entry: 'ft' }, label: 'drive-pc+entry' },
+                  { host: p.dlApi, query: {}, label: 'drive' },
+              ];
+    let last = null;
+    for (const v of variants) {
+        const r = await apiReq(p, jar, 'file/download', {
+            method: 'POST',
+            body,
+            query: v.query,
+            ua,
+            host: v.host,
+            minimal: true,
+            timeout: 12000,
+        });
+        const item = Array.isArray(r.data) ? r.data[0] : null;
+        steps.push(
+            `${tag}[${v.label}]:http${r.http} code${r.code ?? '-'}${r.message ? ' ' + r.message : ''}${item?.download_url ? ' 有直链' : ''}`
+        );
+        if (r.code === 0 && item?.download_url) return { ok: true, url: item.download_url };
+        last = { ok: false, raw: r };
+        // 登录失效不必换域名重试
+        if (authError(p, r)) break;
+    }
+    return last || { ok: false, raw: null };
+}
+
+async function saveToDrive(p, jar, share, stoken, file, steps) {
     const r = await apiReq(p, jar, 'share/sharepage/save', {
         method: 'POST',
         ua: p.clientUa,
@@ -357,9 +408,10 @@ async function saveToDrive(p, jar, share, stoken, file) {
             scene: 'link',
         },
     });
+    steps.push(`转存save:http${r.http} code${r.code ?? '-'}${r.message ? ' ' + r.message : ''}${r.data?.task_id ? ' 有task' : ''}`);
     if (r.code !== 0 || !r.data?.task_id) return { ok: false, raw: r };
     const taskId = r.data.task_id;
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 15; i++) {
         await new Promise((res) => setTimeout(res, 800));
         const t = await apiReq(p, jar, 'task', {
             query: { task_id: taskId, retry_index: '0' },
@@ -368,15 +420,20 @@ async function saveToDrive(p, jar, share, stoken, file) {
         const status = t.data?.status;
         if (status === 2) {
             const fid = t.data?.save_as?.save_as_top_fids?.[0];
+            steps.push(`转存task:status2${fid ? ' 有新fid' : ' 无新fid'}`);
             if (fid) return { ok: true, fid };
             return { ok: false, raw: t };
         }
-        if (status !== undefined && status !== 0 && status !== 1) return { ok: false, raw: t };
+        if (status !== undefined && status !== 0 && status !== 1) {
+            steps.push(`转存task:status${status} code${t.code ?? '-'}${t.message ? ' ' + t.message : ''}`);
+            return { ok: false, raw: t };
+        }
+        if (i === 14) steps.push(`转存task:超时 status${status ?? '-'}`);
     }
     return { ok: false, raw: r, msg: '转存超时' };
 }
 
-async function tryPlayStream(p, jar, fid) {
+async function tryPlayStream(p, jar, fid, steps) {
     // 转码播放流兜底: 优先完整音视频的 normal_video_info, 再 video_info
     for (const path of ['file/v2/play', 'file/v2/play/project']) {
         const r = await apiReq(p, jar, path, {
@@ -385,6 +442,9 @@ async function tryPlayStream(p, jar, fid) {
             body: { fid, resolutions: 'normal,low,high,super,2k,4k', supports: 'fmp4_av,m3u8' },
         });
         const list = r.data?.video_list;
+        steps.push(
+            `转码${path}:http${r.http} code${r.code ?? '-'}${r.message ? ' ' + r.message : ''} list${Array.isArray(list) ? list.length : 0}`
+        );
         if (r.code === 0 && Array.isArray(list) && list.length) {
             const rank = { '4k': 6, '2k': 5, super: 4, high: 3, normal: 2, low: 1 };
             const sorted = [...list].sort(
@@ -401,42 +461,41 @@ async function tryPlayStream(p, jar, fid) {
 
 async function playShare(kind, shareUrl, cfg, file) {
     const p = PROVIDERS[kind];
+    const steps = [];
+    const fail = (msg) => ({ ok: false, msg, url: '', header: {}, diag: steps });
     const share = parseShare(p, shareUrl);
-    if (!share) return { ok: false, msg: `未识别到${p.label}分享链接`, url: '', header: {} };
+    if (!share) return fail(`未识别到${p.label}分享链接`);
 
     const jar = await ensureCookie(kind, p, cfg);
-    if (!jar)
-        return {
-            ok: false,
-            msg: `${p.label}播放需要登录，请到配置中心扫码登录${p.label}后重试`,
-            url: '',
-            header: {},
-        };
+    if (!jar) {
+        steps.push('无cookie');
+        return fail(`${p.label}播放需要登录，请到配置中心扫码登录${p.label}后重试`);
+    }
 
     // file 可为 list 返回的元素, 也可为 fid 字符串 (此时重新列目录定位)
     let target = null;
     if (file && typeof file === 'object' && file.id) target = file;
     else {
         const listed = await listShare(kind, shareUrl, cfg);
-        if (!listed.ok) return { ok: false, msg: listed.msg, url: '', header: {} };
+        if (!listed.ok) return fail(listed.msg);
         const want = typeof file === 'string' ? file : '';
         target =
             listed.files.find((f) => !f.isDir && f.id === want) ||
             listed.files.find((f) => !f.isDir);
-        if (!target) return { ok: false, msg: `${p.label}分享中没有可播放的文件`, url: '', header: {} };
+        if (!target) return fail(`${p.label}分享中没有可播放的文件`);
     }
-    if (target.isDir) return { ok: false, msg: '该条目是文件夹，请选择其中的文件播放', url: '', header: {} };
+    if (target.isDir) return fail('该条目是文件夹，请选择其中的文件播放');
+    steps.push(`文件:${target.name || ''} size${target.size || 0} shareToken${target.extra?.share_fid_token ? '有' : '无'}`);
+
+    // 扫码 cookie 补全 __puus/__pus (缺失时), 并回写配置中心
+    await flushCookie(p, jar, steps);
+    await persistRotated(p, cfg, jar);
 
     // stoken 可能过期, 播放时现换一个; 提取码优先链接里带的, 其次 list 时存的
     const passcode = share.passcode || target.extra?.passcode || '';
     const tok = await getStoken(p, jar, share.pwdId, passcode);
-    if (!tok.ok) return { ok: false, msg: tok.msg, url: '', header: {} };
-
-    const errors = [];
-    const note = (tag, r) => {
-        if (r?.raw) errors.push(`${tag}:${r.raw.code ?? r.raw.http}${r.raw.message ? ' ' + r.raw.message : ''}`);
-        else if (r?.msg) errors.push(`${tag}:${r.msg}`);
-    };
+    steps.push(`stoken:${tok.ok ? 'ok' : tok.msg}`);
+    if (!tok.ok) return fail(tok.msg);
 
     // 路线 1: 分享上下文直取 (fids + fids_token + pwd_id + stoken), 不转存
     let dl = await tryDownload(
@@ -448,44 +507,74 @@ async function playShare(kind, shareUrl, cfg, file) {
             pwd_id: share.pwdId,
             stoken: tok.stoken,
         },
-        p.clientUa
+        p.clientUa,
+        steps,
+        '直取'
     );
     if (dl.ok) {
         await persistRotated(p, cfg, jar);
-        return { ok: true, msg: 'ok', url: dl.url, header: playHeader(p, jar, p.clientUa) };
+        return { ok: true, msg: 'ok', url: dl.url, header: playHeader(p, jar, p.clientUa, true), diag: steps };
     }
-    note('直取', dl);
+    if (dl.raw?.code === 41020) {
+        // share_fid_token 过期/校验异常: 重新列目录拿新 token 再直取一次
+        steps.push('直取41020, 刷新share_fid_token重试');
+        const listed = await listShare(kind, shareUrl, cfg);
+        const fresh = listed.ok
+            ? listed.files.find((f) => !f.isDir && (f.id === target.id || f.name === target.name))
+            : null;
+        if (fresh) {
+            target = fresh;
+            const tok2 = await getStoken(p, jar, share.pwdId, passcode);
+            if (tok2.ok) {
+                dl = await tryDownload(
+                    p,
+                    jar,
+                    {
+                        fids: [target.id],
+                        fids_token: [target.extra?.share_fid_token || ''],
+                        pwd_id: share.pwdId,
+                        stoken: tok2.stoken,
+                    },
+                    p.clientUa,
+                    steps,
+                    '直取(刷新token)'
+                );
+                if (dl.ok) {
+                    await persistRotated(p, cfg, jar);
+                    return { ok: true, msg: 'ok', url: dl.url, header: playHeader(p, jar, p.clientUa, true), diag: steps };
+                }
+            }
+        } else {
+            steps.push('刷新token:重新列目录失败');
+        }
+    }
     const authMsg = authError(p, dl.raw || {});
-    if (authMsg) return { ok: false, msg: authMsg, url: '', header: {} };
+    if (authMsg) return fail(authMsg);
 
     // 路线 2: 转存到自己网盘根目录 -> 用新 fid 取 download_url
-    // (大文件/直取被限时走这条; 转存副本留在网盘根目录, 不自动删除以免直链失效)
     let savedFid = '';
-    const saved = await saveToDrive(p, jar, share, tok.stoken, target);
+    const saved = await saveToDrive(p, jar, share, tok.stoken, target, steps);
     if (saved.ok) {
         savedFid = saved.fid;
-        dl = await tryDownload(p, jar, { fids: [savedFid] }, p.clientUa);
+        dl = await tryDownload(p, jar, { fids: [savedFid] }, p.clientUa, steps, '转存取链');
         if (!dl.ok && kind === 'uc') {
-            // UC 客户端 UA 未实测: 网页 UA 再试一次
-            dl = await tryDownload(p, jar, { fids: [savedFid] }, UA_PC);
+            dl = await tryDownload(p, jar, { fids: [savedFid] }, UA_PC, steps, '转存取链(网页UA)');
             if (dl.ok) {
                 await persistRotated(p, cfg, jar);
-                return { ok: true, msg: 'ok（已转存到网盘根目录）', url: dl.url, header: playHeader(p, jar, UA_PC) };
+                return { ok: true, msg: 'ok（已转存到网盘根目录）', url: dl.url, header: playHeader(p, jar, UA_PC, true), diag: steps };
             }
         }
         if (dl.ok) {
             await persistRotated(p, cfg, jar);
-            return { ok: true, msg: 'ok（已转存到网盘根目录）', url: dl.url, header: playHeader(p, jar, p.clientUa) };
+            return { ok: true, msg: 'ok（已转存到网盘根目录）', url: dl.url, header: playHeader(p, jar, p.clientUa, true), diag: steps };
         }
-        note('转存取链', dl);
     } else {
-        note('转存', saved);
         const m = authError(p, saved.raw || {});
-        if (m) return { ok: false, msg: m, url: '', header: {} };
+        if (m) return fail(m);
     }
 
     // 路线 3: 转码播放流 (转存后的 fid 优先, 否则分享 fid)
-    const stream = await tryPlayStream(p, jar, savedFid || target.id);
+    const stream = await tryPlayStream(p, jar, savedFid || target.id, steps);
     if (stream.ok) {
         await persistRotated(p, cfg, jar);
         return {
@@ -493,18 +582,16 @@ async function playShare(kind, shareUrl, cfg, file) {
             msg: `ok（转码流${stream.resolution ? ' ' + stream.resolution : ''}）`,
             url: stream.url,
             header: playHeader(p, jar, p.clientUa),
+            diag: steps,
         };
     }
 
-    const big = errors.some((e) => e.includes('23018'));
-    return {
-        ok: false,
-        msg: big
-            ? `${p.label}文件过大，当前账号/客户端档位受限（code 23018），请确认已扫码登录且账号可下载该文件`
-            : `${p.label}取播放直链失败（${errors.join('；') || '未知错误'}），请确认配置中心扫码登录未失效后重试`,
-        url: '',
-        header: {},
-    };
+    const big = steps.some((e) => e.includes('23018'));
+    return fail(
+        big
+            ? `${p.label}文件过大被限（code 23018）：账号档位/会员或客户端口径受限，请确认扫码账号可下载该文件；详情见配置中心综合设置「最近播放诊断」`
+            : `${p.label}取播放直链失败，详情见配置中心综合设置「最近播放诊断」`
+    );
 }
 
 export async function listQuark(shareUrl, cfg) {

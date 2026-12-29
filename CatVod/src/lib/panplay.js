@@ -2,6 +2,7 @@
 // detail: 把分享链接展开为文件集 (每集一个文件), 集 id 编码分享链接+文件信息
 // play: 用配置中心凭据把分享文件解析成可播放直链 (parse:0 + header)
 import { getPanConfig } from './store.js';
+import { recordPlayDiag } from './diag.js';
 import { panTypeOf, PAN_DEFS } from './panhttp.js';
 import { listQuark, playQuark, listUc, playUc } from './panres-quark.js';
 import { listAli, playAli, list123, play123, listPikpak, playPikpak, listXunlei, playXunlei } from './panres-ali.js';
@@ -112,6 +113,7 @@ export async function expandPanPlayFields(links) {
 
 // play 入口: 集 id 为 panplay:// 或原始分享链接
 export async function resolvePanPlay(flag, id) {
+    const t0 = Date.now();
     const raw = String(id || '').trim();
     if (/\.m3u8(\?|$)/i.test(raw) || /\.mp4(\?|$)/i.test(raw)) return { parse: 0, url: raw };
     const ep = decodePanEp(raw);
@@ -119,33 +121,47 @@ export async function resolvePanPlay(flag, id) {
     const type = ep ? ep.t : panTypeOf(shareUrl).type;
     const resolver = PAN_RESOLVERS[type];
     const label = (PAN_DEFS.find((d) => d.type === type) || {}).label || '网盘';
+    const fileName = ep?.f?.name || '';
+    const fileSize = ep?.f?.size || 0;
+    // 失败也要把原因带回去: App 对 msg 的支持不一, 多字段冗余 + 诊断落盘
+    const fail = async (msg, steps) => {
+        await recordPlayDiag({
+            pan: label, file: fileName, size: fileSize, ok: false,
+            ms: Date.now() - t0, msg, steps: steps || [],
+        });
+        return { parse: 0, url: '', msg, message: msg, error: msg, err: msg };
+    };
     if (!resolver) return { parse: 1, url: shareUrl };
     const cfg = await getPanConfig().catch(() => ({}));
     const hasCred = resolver.credKeys.some((k) => cfg[k]);
     if (!hasCred) {
-        return {
-            parse: 0,
-            url: '',
-            msg: `${label}未配置凭据: 请到配置中心「网盘登录」扫码登录${label}后再播放`,
-        };
+        return fail(`${label}未配置凭据: 请到配置中心「网盘登录」扫码登录${label}后再播放`, ['无凭据']);
     }
     try {
         let file = ep ? ep.f : null;
         if (!file) {
             const r = await listShare(type, shareUrl, cfg);
             if (!r.ok || !r.files || !r.files.length)
-                return { parse: 0, url: '', msg: `${label}分享解析失败: ${r.msg || '无文件'}` };
+                return fail(`${label}分享解析失败: ${r.msg || '无文件'}`, ['list失败']);
             const videos = r.files.filter((f) => !f.isDir && isVideoName(f.name));
             file = (videos.length ? videos : r.files.filter((f) => !f.isDir))[0];
-            if (!file) return { parse: 0, url: '', msg: `${label}分享里没有可播放文件` };
+            if (!file) return fail(`${label}分享里没有可播放文件`, ['list无视频文件']);
         }
         const p = await Promise.race([
             resolver.play(shareUrl, cfg, file),
-            new Promise((res) => setTimeout(() => res({ ok: false, msg: '解析超时, 请重试' }), 30000)),
+            new Promise((res) =>
+                setTimeout(() => res({ ok: false, msg: '解析超时(60s), 请重试', diag: ['总超时60s'] }), 60000)
+            ),
         ]);
-        if (p && p.ok && p.url) return { parse: 0, url: p.url, header: p.header || {} };
-        return { parse: 0, url: '', msg: `${label}播放解析失败: ${(p && p.msg) || '未知错误'}` };
+        if (p && p.ok && p.url) {
+            await recordPlayDiag({
+                pan: label, file: file.name || fileName, size: file.size || fileSize,
+                ok: true, ms: Date.now() - t0, msg: p.msg || 'ok', steps: p.diag || [],
+            });
+            return { parse: 0, url: p.url, header: p.header || {} };
+        }
+        return fail(`${label}播放解析失败: ${(p && p.msg) || '未知错误'}`, (p && p.diag) || []);
     } catch (e) {
-        return { parse: 0, url: '', msg: `${label}播放解析失败: ${e.message}` };
+        return fail(`${label}播放解析失败: ${e.message}`, ['异常:' + e.message]);
     }
 }
