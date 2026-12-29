@@ -1,7 +1,7 @@
 import { getJson, cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'ysdq', name: '影视大全', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'ysdq', name: '大全|秒播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOST = 'https://yingshidaquan.top';
 const api = (qs) => getJson(`${HOST}/api_proxy.php?${qs}`, { headers: { Referer: HOST + '/' }, timeout: 20000 });
 

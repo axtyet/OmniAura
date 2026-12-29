@@ -4,7 +4,7 @@
 import { getJson, cleanText } from '../lib/panhttp.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'quanwang', name: '🎬 聚合采集', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'quanwang', name: '全网|采集', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const APIS = [
     'http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/json',

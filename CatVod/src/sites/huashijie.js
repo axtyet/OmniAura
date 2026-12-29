@@ -1,5 +1,5 @@
 import { makeMacCMS } from '../lib/maccms.js';
-export const meta = { key: 'huashijie', name: '华视界直播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'huashijie', name: '华视|直播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 export const impl = makeMacCMS({
     hosts: ['https://huashijie.tv'],
     catPath: (id, page) => `/index.php/vod/type/id/${id}/page/${page}.html`,

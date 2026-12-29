@@ -4,7 +4,7 @@
 // 如实返回空结果, 不造假数据; 拿到抓包路由与签名方式后可在此接入。
 import { pageResult } from '../util/native.js';
 
-export const meta = { key: 'guazi', name: '🎬 瓜子影视', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'guazi', name: '瓜子|秒播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 
 // 已知 API 域名 (待接入)
 export const API_HOSTS = ['https://api.bp7kprw.com/Pc', 'https://api.yamkxn4.com/Pc', 'https://sdapi.cfxyr5z.com/Pc'];

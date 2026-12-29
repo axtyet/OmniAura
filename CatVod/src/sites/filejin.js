@@ -2,7 +2,7 @@
 // 探活(2026-12-28): 快影可用; 虎斑跳转到不可达 IP, 保留域名待恢复。
 import { makePanMac, makePanAggregate } from '../lib/panmac.js';
 
-export const meta = { key: 'filejin', name: '☁️ 观影', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'filejin', name: '观影|4K', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
 
 export const impl = makePanAggregate([
     {

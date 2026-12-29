@@ -8,7 +8,7 @@ import { vod, pageResult } from '../util/native.js';
 
 export const meta = {
     key: 'baseset',
-    name: '⚙️ 配置中心',
+    name: '配置|中心',
     type: 3,
     searchable: 1,
     filterable: 0,

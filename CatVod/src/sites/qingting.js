@@ -1,7 +1,7 @@
 // 蜻蜓FM (自己实现): SSR 首页/分类页解析专辑 + webapi.qtfm.cn 移动接口取节目单
 import { getText, getJson, cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
-export const meta = { key: 'qingting', name: '蜻蜓FM', type: 30, searchable: 1, filterable: 0, quickSearch: 1 };
+export const meta = { key: 'qingting', name: '蜻蜓|电台', type: 30, searchable: 1, filterable: 0, quickSearch: 1 };
 const CLASSES = [[521, '小说'], [1599, '儿童故事'], [3613, '文化'], [529, '情感故事'], [537, '教育'], [531, '历史'], [3251, '脱口秀'], [3496, '评书'], [5, '广播电台']];
 // 从 SSR 页面递归收集 {title,imgUrl,urlScheme:/vchannels/id} 专辑对象
 function parseAlbums(html) {

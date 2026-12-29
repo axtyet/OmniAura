@@ -2,7 +2,7 @@
 // 探活(2026-12-28): 欧歌/多多/雷鲸可用; 木偶/蜡笔/至臻域名连不上或已停放, 保留域名待恢复。
 import { makePanMac, makeLeijing, makePanAggregate } from '../lib/panmac.js';
 
-export const meta = { key: 'wanoujuhe', name: '☁️ 玩偶', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'wanoujuhe', name: '玩偶|4K', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
 
 export const impl = makePanAggregate([
     { key: 'ouge', name: '欧歌', engine: makePanMac({ hosts: ['https://woog.430520.xyz', 'https://woog.nxog.fun'] }) },

@@ -3,7 +3,7 @@
 import { request } from '../lib/http.js';
 import { storeGet } from '../lib/store.js';
 import { vod, pageResult } from '../util/native.js';
-export const meta = { key: 'alist_ceshi', name: 'Alist测试', type: 40, searchable: 1, filterable: 0, quickSearch: 1 };
+export const meta = { key: 'alist_ceshi', name: '测试|Alist', type: 40, searchable: 1, filterable: 0, quickSearch: 1 };
 const DEFAULT_SERVER = 'http://118.122.130.22:5678';
 async function server() {
     const s = await storeGet('alistCeshiServer', '');

@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import { absUrl, cleanText, UA_PC } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'kankanya', name: '看看鸭', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'kankanya', name: '看看|秒播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOSTS = ['https://www.kankanya.me', 'https://www.kankanya.cc', 'https://www.kankanya.vip'];
 let host = HOSTS[0];
 let verified = false;

@@ -2,7 +2,7 @@
 import { getJson, UA_PC } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'douban', name: '豆瓣', type: 3, searchable: 1, filterable: 0, quickSearch: 1 };
+export const meta = { key: 'douban', name: '豆瓣|首页', type: 3, searchable: 1, filterable: 0, quickSearch: 1 };
 const H = { headers: { Referer: 'https://movie.douban.com/' }, ua: UA_PC, timeout: 12000 };
 // 分类: type|tag
 const CLASSES = [

@@ -2,7 +2,7 @@
 import { request } from '../lib/http.js';
 import { getPanConfig, PAN_FIELDS, maskValue } from '../lib/store.js';
 import { vod, pageResult } from '../util/native.js';
-export const meta = { key: 'sharemount', name: '网盘合集', type: 40, searchable: 1, filterable: 0, quickSearch: 1 };
+export const meta = { key: 'sharemount', name: '合集|网盘', type: 40, searchable: 1, filterable: 0, quickSearch: 1 };
 const PANS = [
     ['ali', '阿里云盘', 'https://www.aliyundrive.com/'], ['quark', '夸克网盘', 'https://pan.quark.cn/'],
     ['uc', 'UC网盘', 'https://drive.uc.cn/'], ['115', '115网盘', 'https://115.com/'],

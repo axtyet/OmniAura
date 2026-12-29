@@ -3,7 +3,7 @@ import { getPage } from '../lib/maccms.js';
 import { getJson, absUrl, cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'xgcartoon', name: '西瓜卡通', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'xgcartoon', name: '西瓜|动漫', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOST = 'https://www.xgcartoon.com';
 
 function parseList(html) {

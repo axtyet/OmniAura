@@ -4,7 +4,7 @@
 import { getJson, cleanText } from '../lib/panhttp.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'lxyy', name: '🎬 洛雪聚合', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'lxyy', name: '洛雪|聚合', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const BASE = 'https://tv.lxyy.club';
 let homeCache = null;

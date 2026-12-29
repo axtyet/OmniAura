@@ -4,7 +4,7 @@ import { getJson, extractPanLinks, panPlayFields, cookieHint, playPan } from '..
 import { fetchChannel, msgToVod } from '../lib/pantg.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'tgsou', name: '☁️ TG搜', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'tgsou', name: 'TG搜|网盘', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const API = 'https://tgsou.lmentor.dpdns.org';
 const CHANNELS = [

@@ -3,7 +3,7 @@ import { getPage } from '../lib/maccms.js';
 import { absUrl, cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'hdmoli', name: 'HDmoli', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'hdmoli', name: '摩哩|秒播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOSTS = ['https://www.hdmoli.com', 'https://www.hdmoli.pro'];
 let host = null;
 async function get(path) {

@@ -1,6 +1,6 @@
 // 手动推送 (自己实现): 搜索框粘贴链接生成条目, 直链直接播放
 import { vod, pageResult } from '../util/native.js';
-export const meta = { key: 'push', name: '手动推送', type: 3, searchable: 1, filterable: 0, quickSearch: 1 };
+export const meta = { key: 'push', name: '手动|推送', type: 3, searchable: 1, filterable: 0, quickSearch: 1 };
 const HELP = '用法: 在搜索框粘贴 m3u8/mp4 等直链或网盘/网页链接, 生成条目后点击播放。直链 parse:0 直接播放, 其他链接 parse:1 交给播放器解析。';
 function isUrl(s) { return /^https?:\/\/\S+$/i.test(String(s).trim()); }
 function isDirect(s) { return /\.(m3u8|mp4|mkv|mp3|m4a|flac)(\?|$)/i.test(s); }

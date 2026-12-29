@@ -3,7 +3,7 @@ import { panPlayFields, cookieHint, playPan } from '../lib/panhttp.js';
 import { fetchChannel, msgToVod } from '../lib/pantg.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'tgchannel', name: '☁️ TG频道', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'tgchannel', name: 'TG|频道', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const CHANNELS = [
     'Q66Share', 'alyp_TV', 'ucpanpan', 'ucquark', 'tianyirigeng', 'hao115', 'guaguale115', 'ydypzyfx',

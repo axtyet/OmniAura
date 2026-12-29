@@ -1,7 +1,7 @@
 // 我的网盘 (自己实现): 展示配置中心各网盘凭据状态, 播放打开对应网盘网页
 import { getPanConfig, PAN_FIELDS, maskValue } from '../lib/store.js';
 import { vod, pageResult } from '../util/native.js';
-export const meta = { key: 'mycloud', name: '我的网盘', type: 40, searchable: 0, filterable: 0, quickSearch: 0 };
+export const meta = { key: 'mycloud', name: '我的|网盘', type: 40, searchable: 0, filterable: 0, quickSearch: 0 };
 const PANS = [
     ['ali', '阿里云盘', 'https://www.aliyundrive.com/'], ['quark', '夸克网盘', 'https://pan.quark.cn/'],
     ['uc', 'UC网盘', 'https://drive.uc.cn/'], ['115', '115网盘', 'https://115.com/'],

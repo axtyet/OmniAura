@@ -3,7 +3,7 @@
 import { getJson, panTypeOf, panPlayFields, cookieHint, playPan } from '../lib/panhttp.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'pansou', name: '☁️ 盘搜', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'pansou', name: '盘搜|网盘', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const API = 'https://so.111651.xyz';
 // 搜索结果缓存: detail 按序号取回 (id = 缓存键)

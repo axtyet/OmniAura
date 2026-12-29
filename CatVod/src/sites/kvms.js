@@ -3,7 +3,7 @@ import { getPage } from '../lib/maccms.js';
 import { absUrl, cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'kvms', name: '4K影视', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'kvms', name: '四K|秒播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOST = 'https://www.4kvms.com';
 
 function parseList(html) {

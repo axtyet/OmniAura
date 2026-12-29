@@ -2,7 +2,7 @@
 // 如实返回空结果, 不造假数据; 拿到域名后按 aggduanju 的 SSR/API 方式接入即可。
 import { pageResult } from '../util/native.js';
 
-export const meta = { key: 'sm3', name: '🎬 久久短剧', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'sm3', name: '久久|短剧', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 
 export const impl = {
     async home() {

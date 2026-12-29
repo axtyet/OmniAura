@@ -3,7 +3,7 @@ import { getPage } from '../lib/maccms.js';
 import { request, absUrl, cleanText, UA_PC } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'dy6v', name: '6v电影', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'dy6v', name: '六维|秒播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOSTS = ['https://www.6vdy.org', 'https://www.xb6v.com'];
 let host = HOSTS[0];
 const CLASSES = [

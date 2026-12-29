@@ -3,7 +3,7 @@
 // 保留域名与通用引擎, 域名恢复后即可用; 当前 home/search 如实返回空。
 import { makePanMac, makePanAggregate } from '../lib/panmac.js';
 
-export const meta = { key: 'jying', name: '☁️ 聚影', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'jying', name: '聚影|4K', type: 40, searchable: 1, filterable: 1, quickSearch: 1 };
 
 export const impl = makePanAggregate([
     {

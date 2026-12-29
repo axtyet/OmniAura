@@ -1,7 +1,7 @@
 // 9580看球 (自己实现): 解析赛程页锚点, 详情页提取 m3u8 直播源
 import { getText, cleanText, UA_PC } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
-export const meta = { key: 'kanqiu9580', name: '9580看球', type: 3, searchable: 1, filterable: 0, quickSearch: 1 };
+export const meta = { key: 'kanqiu9580', name: '看球|体育', type: 3, searchable: 1, filterable: 0, quickSearch: 1 };
 const BASE = 'https://www.9580.cc';
 const CLASSES = [['/', '全部比赛'], ['/zuqiu/', '足球'], ['/lanqiu/', '篮球'], ['/remen/', '热门'], ['/huifang/', '回放']];
 function parseList(html) {

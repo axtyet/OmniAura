@@ -1,7 +1,7 @@
 import { cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'hanxiaoquan', name: '韩小圈', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'hanxiaoquan', name: '韩剧|秒播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOST = 'https://hanxiaoquan.hanju.workers.dev';
 const CLASSES = [
     { type_id: '0', type_name: '韩剧' },

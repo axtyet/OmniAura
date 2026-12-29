@@ -3,7 +3,7 @@ import { getPage } from '../lib/maccms.js';
 import { absUrl, cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'yhmanju', name: '樱花漫剧', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'yhmanju', name: '樱花|漫剧', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOST = 'https://yhmanju.com';
 
 function parseList(html) {

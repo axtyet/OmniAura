@@ -3,7 +3,7 @@ import { getPage } from '../lib/maccms.js';
 import { absUrl, cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'fktv', name: '凡客TV', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'fktv', name: '凡客|秒播', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 const HOSTS = ['https://fktv.me', 'https://m.fktv.me'];
 let host = HOSTS[0];
 async function get(path) {

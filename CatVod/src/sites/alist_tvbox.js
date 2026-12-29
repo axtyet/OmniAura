@@ -3,7 +3,7 @@
 import { request } from '../lib/http.js';
 import { storeGet } from '../lib/store.js';
 import { vod, pageResult } from '../util/native.js';
-export const meta = { key: 'alist_tvbox', name: 'Alist-TVbox', type: 40, searchable: 1, filterable: 0, quickSearch: 1 };
+export const meta = { key: 'alist_tvbox', name: 'Alist|网盘', type: 40, searchable: 1, filterable: 0, quickSearch: 1 };
 const DEFAULT_SERVER = 'http://127.0.0.1:4567';
 async function server() {
     const s = await storeGet('alistTvboxServer', '');

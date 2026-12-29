@@ -3,7 +3,7 @@ import { makeMacCMS, getPage } from '../lib/maccms.js';
 import { getJson, cleanText } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'vivy', name: 'vivy追番', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'vivy', name: '微微|动漫', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 // vivy 主接口签名保护; 其公开 gg-catalog 目录 (GV 码) 对应 girigiri 播放页, 以此实现
 const GG = 'https://bg.girigirilove.com';
 const mac = makeMacCMS({ hosts: [GG] });

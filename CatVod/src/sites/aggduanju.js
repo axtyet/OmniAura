@@ -2,7 +2,7 @@
 import { getJson, cleanText } from '../lib/panhttp.js';
 import { vod, pageResult } from '../util/native.js';
 
-export const meta = { key: 'aggduanju', name: '🎬 聚合短剧', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
+export const meta = { key: 'aggduanju', name: '短剧|聚合', type: 3, searchable: 1, filterable: 1, quickSearch: 1 };
 
 const APIS = [
     'https://cj.lziapi.com/api.php/provide/vod',

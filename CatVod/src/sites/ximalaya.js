@@ -2,7 +2,7 @@
 // 注: 本机代理 IP 下搜索接口返回 risk invalid、曲目接口返回需登录; 手机直连可能正常, 已做降级说明条目
 import { getJson, UA_PC } from '../lib/http.js';
 import { vod, pageResult } from '../util/native.js';
-export const meta = { key: 'ximalaya', name: '喜马拉雅', type: 30, searchable: 1, filterable: 0, quickSearch: 1 };
+export const meta = { key: 'ximalaya', name: '喜马|听书', type: 30, searchable: 1, filterable: 0, quickSearch: 1 };
 const H = { headers: { Referer: 'https://www.ximalaya.com/' }, ua: UA_PC, timeout: 15000 };
 // 常用分类 id (有声书/相声评书/儿童/历史/商业财经/情感生活/悬疑/广播剧)
 const CLASSES = [[3, '有声书'], [12, '相声评书'], [6, '儿童'], [5, '历史'], [8, '商业财经'], [10, '情感生活'], [51, '悬疑'], [14, '广播剧']];
