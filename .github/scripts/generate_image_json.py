@@ -13,7 +13,7 @@ def generate_json():
             if file.lower().endswith((".png", ".jpg", ".jpeg")):
                 filename = os.path.splitext(file)[0]
                 image_path = os.path.join(root, file).replace('\\', '/')
-                repo = os.environ.get('GITHUB_REPOSITORY', 'axtyet/Core')
+                repo = os.environ.get('GITHUB_REPOSITORY', 'axtyet/ScriptSilo')
                 raw_url = f"https://raw.githubusercontent.com/{repo}/main/{image_path}"
                 json_data["icons"].append({"name": filename, "url": raw_url})
     json_data["icons"].sort(key=lambda item: item['name'].lower())

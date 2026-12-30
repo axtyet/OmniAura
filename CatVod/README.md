@@ -7,7 +7,7 @@
 iOS 猫影视等支持猫源 bundle 的 App 用这个：
 
 ```
-https://raw.githubusercontent.com/axtyet/Core/main/CatVod/index.js.md5
+https://raw.githubusercontent.com/axtyet/ScriptSilo/main/CatVod/index.js.md5
 ```
 
 ## 目录结构

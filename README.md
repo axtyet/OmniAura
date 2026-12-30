@@ -19,27 +19,27 @@
 
 **猫源（iOS 猫影视等）**
 ```
-https://raw.githubusercontent.com/axtyet/Core/main/CatVod/index.js.md5
+https://raw.githubusercontent.com/axtyet/ScriptSilo/main/CatVod/index.js.md5
 ```
 
 **WeBox**
 ```
-https://raw.githubusercontent.com/axtyet/Core/main/Webox/index.json
+https://raw.githubusercontent.com/axtyet/ScriptSilo/main/Webox/index.json
 ```
 
 **Loon 插件**（示例：优酷去广告，其余见 loon-plugins 索引）
 ```
-https://raw.githubusercontent.com/axtyet/Core/main/loon-plugins/plugins/Youku.plugin
+https://raw.githubusercontent.com/axtyet/ScriptSilo/main/loon-plugins/plugins/Youku.plugin
 ```
 
 **洛雪音源索引**
 ```
-https://raw.githubusercontent.com/axtyet/Core/main/MusicSources/index.json
+https://raw.githubusercontent.com/axtyet/ScriptSilo/main/MusicSources/index.json
 ```
 
 **图标索引**
 ```
-https://raw.githubusercontent.com/axtyet/Core/main/icons.json
+https://raw.githubusercontent.com/axtyet/ScriptSilo/main/icons.json
 ```
 
 ## 说明
