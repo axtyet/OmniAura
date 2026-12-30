@@ -14,8 +14,8 @@ jobs:
     - name: Checkout target repository
       uses: actions/checkout@v4.1.0
       with:
-        repository: axtyet/Core
-        path: Core-repo
+        repository: axtyet/ScriptSilo
+        path: ScriptSilo-repo
 
 ######
 
@@ -23,9 +23,9 @@ jobs:
       # fork XPTV 
     - name: Fork XPTV Source
       run: |
-        mkdir -p Core-repo/xptv
+        mkdir -p ScriptSilo-repo/xptv
         git clone -b main https://github.com/fangkuia/XPTV.git  mki_Tmp
-        cp -r mki_Tmp/* Core-repo/xptv
+        cp -r mki_Tmp/* ScriptSilo-repo/xptv
         rm -rf mki_Tmp  
 
 
@@ -34,7 +34,7 @@ jobs:
       # 保存、推送   
     - name: Add and Commits
       run: |
-        cd Core-repo
+        cd ScriptSilo-repo
          if [[ -n $(git status -s) ]]; then
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
