@@ -13,7 +13,7 @@
 | [`xptv/`](xptv/) | XPTV 影视源（自动同步上游） |
 | [`MusicSources/`](MusicSources/) | 洛雪音源（41 个），索引 `MusicSources/index.json` |
 
-上游脚本镜像不在本仓库，需要时引用 [axtyet/vantage](https://github.com/axtyet/vantage) 的 `upstream/`。
+上游脚本镜像不在本仓库，需要时引用 [axtyet/OriginGlean](https://github.com/axtyet/OriginGlean) 的 `upstream/`。
 
 ## 订阅链接
 
