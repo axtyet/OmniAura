@@ -10,4 +10,4 @@
 DOMAIN,api.globalping.io,PROXY
 
 [Script]
-generic script-path=https://raw.githubusercontent.com/axtyet/ScriptSilo/main/loon-plugins/scripts/nodetcpcheck.js, tag=连通性测试, timeout=60,img-url=globe.asia.australia.system
+generic script-path=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/nodetcpcheck.js, tag=连通性测试, timeout=60,img-url=globe.asia.australia.system
