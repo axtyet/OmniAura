@@ -1,4 +1,4 @@
-# Core
+# ScriptSilo
 
 个人资源仓库：Loon 插件与脚本、图标、影视源托管。
 
