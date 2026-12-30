@@ -65,10 +65,10 @@
 | YouTube双语翻译 | [YouTubeSubtitlesTranslation.lpx](plugins/YouTubeSubtitlesTranslation.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/YouTubeSubtitlesTranslation.lpx) |
 | 知乎去广告 | [Zhihu_remove_ads.lpx](plugins/Zhihu_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/Zhihu_remove_ads.lpx) |
 
-安装链接格式：`https://raw.githubusercontent.com/axtyet/ScriptSilo/main/loon-plugins/plugins/<插件文件>`
+安装链接格式：`https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/<插件文件>`
 
 ## Muse 生成的插件
 
 | 插件 | 用途 | 安装链接 |
 |---|---|---|
-| 优酷去广告（作者：杏九，源自 xingjiu29/Youku） | 移除优酷全场景广告，67 项开关 | https://raw.githubusercontent.com/axtyet/ScriptSilo/main/loon-plugins/plugins/Youku.plugin |
+| 优酷去广告（作者：杏九，源自 xingjiu29/Youku） | 移除优酷全场景广告，67 项开关 | https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Youku.plugin |
