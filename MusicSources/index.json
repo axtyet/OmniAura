@@ -204,6 +204,11 @@
       "name": "YX_Music_Free",
       "file": "YX_Music_Free.js",
       "url": "https://raw.githubusercontent.com/axtyet/script-silo/main/MusicSources/js/YX_Music_Free.js"
+    },
+    {
+      "name": "仓库音源整合",
+      "file": "仓库音源整合.js",
+      "url": "https://raw.githubusercontent.com/axtyet/script-silo/main/MusicSources/js/%E4%BB%93%E5%BA%93%E9%9F%B3%E6%BA%90%E6%95%B4%E5%90%88.js"
     }
   ]
 }
