@@ -23,32 +23,46 @@ __export(index_config_exports, {
 });
 module.exports = __toCommonJS(index_config_exports);
 var index_config_default = {
+  ali: {
+    token: ""
+  },
+  quark: {
+    cookie: ""
+  },
+  uc: {
+    cookie: "",
+    token: "",
+    refresh_token: ""
+  },
+  y115: {
+    cookie: ""
+  },
+  baidu: {
+    cookie: ""
+  },
+  tianyi: {
+    cookie: "",
+    username: "",
+    password: ""
+  },
+  pikpak: {
+    cookie: "",
+    token: "",
+    username: "",
+    password: "",
+    refresh_token: ""
+  },
+  pan123: {
+    cookie: "",
+    token: "",
+    username: "",
+    password: ""
+  },
+  xunlei: {
+    cookie: "",
+    token: "",
+    refresh_token: ""
+  },
   color: [],
-  alist: [],
-  // 标准猫源结构 (CatPawOpen 约定): App 跨订阅扫描/注入认分网盘对象
-  // ali.token / quark.cookie / uc.cookie|token / y115.cookie / baidu.cookie 等
-  ali: { token: "" },
-  quark: { cookie: "" },
-  uc: { cookie: "", token: "", refresh_token: "" },
-  y115: { cookie: "" },
-  baidu: { cookie: "" },
-  tianyi: { cookie: "", username: "", password: "" },
-  pan123: { cookie: "", token: "", username: "", password: "" },
-  pikpak: { cookie: "", token: "", username: "", password: "", refresh_token: "" },
-  xunlei: { cookie: "", token: "", refresh_token: "" },
-  // 兼容旧版自创结构, 与上面双写
-  pan: {
-    ali_token: "",
-    quark_cookie: "",
-    uc_cookie: "",
-    uc_token: "",
-    uc_refresh_token: "",
-    y115_cookie: "",
-    baidu_cookie: "",
-    tianyi_cookie: "",
-    pan123_cookie: "",
-    pan123_token: "",
-    pikpak_cookie: "",
-    xunlei_cookie: ""
-  }
+  alist: []
 };
