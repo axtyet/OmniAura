@@ -1,5 +1,5 @@
 {
-  "说明": "每日上游同步按此表改写：上游文件匹配 upstream_file 或文件头 @name 匹配 upstream_name 时，保存为 local_file 并把 @name 改为 display_name，保留 @author/@version。仓库音源整合、三姓音源未改名不在表内。",
+  "说明": "每日上游同步按此表改写：上游文件匹配 upstream_file 或文件头 @name 匹配 upstream_name 时，保存为 local_file 并把 @name 改为 display_name，保留 @author/@version。",
   "sources": [
     {
       "upstream_file": "椰子音源 春·清明.js",

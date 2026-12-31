@@ -21,11 +21,6 @@
       "url": "https://raw.githubusercontent.com/axtyet/script-silo/main/MusicSources/js/%E7%8B%AC%E5%AE%B6%E9%9F%B3%E6%BA%90.js"
     },
     {
-      "name": "三姓音源",
-      "file": "三姓音源.js",
-      "url": "https://raw.githubusercontent.com/axtyet/script-silo/main/MusicSources/js/%E4%B8%89%E5%A7%93%E9%9F%B3%E6%BA%90.js"
-    },
-    {
       "name": "🎵 栖弦 | 音源",
       "file": "栖弦音源.js",
       "url": "https://raw.githubusercontent.com/axtyet/script-silo/main/MusicSources/js/%E6%A0%96%E5%BC%A6%E9%9F%B3%E6%BA%90.js"
@@ -204,11 +199,6 @@
       "name": "🎵 YX | 音源",
       "file": "YX音源.js",
       "url": "https://raw.githubusercontent.com/axtyet/script-silo/main/MusicSources/js/YX%E9%9F%B3%E6%BA%90.js"
-    },
-    {
-      "name": "仓库音源整合",
-      "file": "仓库音源整合.js",
-      "url": "https://raw.githubusercontent.com/axtyet/script-silo/main/MusicSources/js/%E4%BB%93%E5%BA%93%E9%9F%B3%E6%BA%90%E6%95%B4%E5%90%88.js"
     }
   ]
 }
