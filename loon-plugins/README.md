@@ -52,6 +52,7 @@
 | 顺丰速运去广告 | [SF-Express_remove_ads.lpx](plugins/SF-Express_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/SF-Express_remove_ads.lpx) |
 | 淘宝去广告 | [Taobao_remove_ads.lpx](plugins/Taobao_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx) |
 | 腾讯文档去广告 | [TXDocs_remove_ads.lpx](plugins/TXDocs_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/TXDocs_remove_ads.lpx) |
+| UC浏览器去广告 | [UCBrowser.lpx](plugins/UCBrowser.lpx) | - | [原链接](https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partU/UCBrowser.lpx) |
 | 航旅纵横去广告 | [Umetrip_remove_ads.lpx](plugins/Umetrip_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx) |
 | 微博去广告 | [Weibo_remove_ads.lpx](plugins/Weibo_remove_ads.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/Weibo_remove_ads.lpx) |
 | 微信外部链接解锁 | [Weixin_external_links_unlock.lpx](plugins/Weixin_external_links_unlock.lpx) | - | [原链接](https://kelee.one/Tool/Loon/Lpx/Weixin_external_links_unlock.lpx) |
