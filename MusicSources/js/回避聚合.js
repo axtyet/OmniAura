@@ -1,5 +1,5 @@
 /*!
- * @name 回避聚合 (HuiBi Aggregate)
+ * @name 🎵 回避 | 聚合
  * @version 0.0.1
  * @description 融合多源之精华，全平台母带/全景声，智能缓存+并发/顺序Fallback，支持酷我代理解密、ChKSz API。
  * @author 回避
