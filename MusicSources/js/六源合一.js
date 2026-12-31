@@ -1,5 +1,5 @@
 /**
- * @name 六源合一
+ * @name 🎵 六源 | 合一
  * @description 六源合一 · 洛雪 LX 自定义源 (globalThis.lx / send / EVENT_NAMES)
  * @version 1.7.6
  * @author hebijunge
