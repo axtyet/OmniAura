@@ -1,5 +1,5 @@
 /*!
- * @name aya `https://t.me/aya_app_tool`
+ * @name 🎵 aya | 音源
  * @description aya `https://t.me/aya_app_tool`
  * @version v1.0.2
  * @author aya `https://t.me/aya_app_tool`
