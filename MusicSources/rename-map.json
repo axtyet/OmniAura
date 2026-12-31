@@ -1,0 +1,325 @@
+{
+  "说明": "每日上游同步按此表改写：上游文件匹配 upstream_file 或文件头 @name 匹配 upstream_name 时，保存为 local_file 并把 @name 改为 display_name，保留 @author/@version。仓库音源整合、三姓音源未改名不在表内。",
+  "sources": [
+    {
+      "upstream_file": "椰子音源 春·清明.js",
+      "upstream_name": "椰子音源 春·清明",
+      "author": "",
+      "version_at_rename": "",
+      "local_file": "椰子音源.js",
+      "display_name": "🎵 椰子 | 音源"
+    },
+    {
+      "upstream_file": "念心音源v1.0.2.js",
+      "upstream_name": "念心音源",
+      "author": "念心小站",
+      "version_at_rename": "1.0.2",
+      "local_file": "念心音源.js",
+      "display_name": "🎵 念心 | 音源"
+    },
+    {
+      "upstream_file": "拾光·春·谷雨.js",
+      "upstream_name": "拾光音源",
+      "author": "栀夏",
+      "version_at_rename": "春·谷雨",
+      "local_file": "拾光音源.js",
+      "display_name": "🎵 拾光 | 音源"
+    },
+    {
+      "upstream_file": "独家音源-v8.js",
+      "upstream_name": "独家音源",
+      "author": "w",
+      "version_at_rename": "9",
+      "local_file": "独家音源.js",
+      "display_name": "🎵 独家 | 音源"
+    },
+    {
+      "upstream_file": "栖弦Dev1.1.2蛊.js",
+      "upstream_name": "栖弦Dev1.1.2蛊",
+      "author": "",
+      "version_at_rename": "",
+      "local_file": "栖弦音源.js",
+      "display_name": "🎵 栖弦 | 音源"
+    },
+    {
+      "upstream_file": "安妮独家音源 v7.01 洛雪兼容版.js",
+      "upstream_name": "安妮独家音源 v7.01 洛雪兼容版",
+      "author": "",
+      "version_at_rename": "",
+      "local_file": "安妮音源.js",
+      "display_name": "🎵 安妮 | 音源"
+    },
+    {
+      "upstream_file": "墨澜音乐源v2.4.0.js",
+      "upstream_name": "墨澜聚合音源",
+      "author": "白姬9527(2449067834)",
+      "version_at_rename": "2.5.0",
+      "local_file": "墨澜音源.js",
+      "display_name": "🎵 墨澜 | 音源"
+    },
+    {
+      "upstream_file": "听风落雪音源.js",
+      "upstream_name": "听风（分享版）",
+      "author": "豆包定制 + 栖弦Dev + 杰翔 + maflya + 星海 + 星澜（融合）",
+      "version_at_rename": "融合版 2.0.6（高强度混淆版）-分享版",
+      "local_file": "听风音源.js",
+      "display_name": "🎵 听风 | 音源"
+    },
+    {
+      "upstream_file": "裤佬SVIP音源(二改整合版) v3.1.0.js",
+      "upstream_name": "裤佬SVIP音源(二改整合版) v3.1.0",
+      "author": "",
+      "version_at_rename": "",
+      "local_file": "裤佬音源.js",
+      "display_name": "🎵 裤佬 | 音源"
+    },
+    {
+      "upstream_file": "shiyin-请勿外传-1.7.js",
+      "upstream_name": "拾音整合",
+      "author": "拾光音乐",
+      "version_at_rename": "1.7.0",
+      "local_file": "拾音聚合.js",
+      "display_name": "🎵 拾音 | 聚合"
+    },
+    {
+      "upstream_file": "lx-source.js",
+      "upstream_name": "豆包定制[聚合音源]",
+      "author": "豆包定制",
+      "version_at_rename": "11.11 接口满编版",
+      "local_file": "豆包聚合.js",
+      "display_name": "🎵 豆包 | 聚合"
+    },
+    {
+      "upstream_file": "全缝合音源-音质最高-1.0.0.js",
+      "upstream_name": "全缝合音源·音质最高",
+      "author": "云霄",
+      "version_at_rename": "1.0.0",
+      "local_file": "缝合音源.js",
+      "display_name": "🎵 缝合 | 音源"
+    },
+    {
+      "upstream_file": "长青SVIP音源.js",
+      "upstream_name": "长青SVIP音源",
+      "author": "SVIP",
+      "version_at_rename": "1.3.0",
+      "local_file": "长青音源.js",
+      "display_name": "🎵 长青 | 音源"
+    },
+    {
+      "upstream_file": "非常刀.js",
+      "upstream_name": "非常刀",
+      "author": "群主要进去",
+      "version_at_rename": "v5",
+      "local_file": "非常刀音源.js",
+      "display_name": "🎵 非常刀 | 音源"
+    },
+    {
+      "upstream_file": "fish_music.js",
+      "upstream_name": "fish_music",
+      "author": "大鱼吃小鱼",
+      "version_at_rename": "1.10.7",
+      "local_file": "大鱼音源.js",
+      "display_name": "🎵 大鱼 | 音源"
+    },
+    {
+      "upstream_file": "HelloWorld.js",
+      "upstream_name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
+      "author": "hello world",
+      "version_at_rename": "260925",
+      "local_file": "世界音源.js",
+      "display_name": "🎵 世界 | 音源"
+    },
+    {
+      "upstream_file": "幻音音源.js",
+      "upstream_name": "幻音音源",
+      "author": "竹佀",
+      "version_at_rename": "v3",
+      "local_file": "幻音音源.js",
+      "display_name": "🎵 幻音 | 音源"
+    },
+    {
+      "upstream_file": "Huibq_lxmusic源.js",
+      "upstream_name": "Huibq_lxmusic源",
+      "author": "Huibq",
+      "version_at_rename": "v1.2.0",
+      "local_file": "Huibq音源.js",
+      "display_name": "🎵 Huibq | 音源"
+    },
+    {
+      "upstream_file": "HYWmusic_公益版.js",
+      "upstream_name": "HYWmusic_公益版",
+      "author": "Ryn",
+      "version_at_rename": "v1.3.2",
+      "local_file": "HYW音源.js",
+      "display_name": "🎵 HYW | 音源"
+    },
+    {
+      "upstream_file": "杰翔聚合音源.js",
+      "upstream_name": "杰翔聚合音源",
+      "author": "https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&jump_from=webapi&authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi",
+      "version_at_rename": "2.4.9",
+      "local_file": "杰翔聚合.js",
+      "display_name": "🎵 杰翔 | 聚合"
+    },
+    {
+      "upstream_file": "聚合API接口 (CF).js",
+      "upstream_name": "聚合API接口 (CF)",
+      "author": "lerd",
+      "version_at_rename": "3",
+      "local_file": "接口聚合.js",
+      "display_name": "🎵 接口 | 聚合"
+    },
+    {
+      "upstream_file": "全豆要[聚合音源].js",
+      "upstream_name": "全豆要[聚合音源]",
+      "author": "全豆要 & Gemini & Toskysun & TZB679 & DeepSeek优化",
+      "version_at_rename": "9.7 修复优化版",
+      "local_file": "全豆聚合.js",
+      "display_name": "🎵 全豆 | 聚合"
+    },
+    {
+      "upstream_file": "溯音音源.js",
+      "upstream_name": "溯音音源",
+      "author": "竹佀",
+      "version_at_rename": "v1",
+      "local_file": "溯音音源.js",
+      "display_name": "🎵 溯音 | 音源"
+    },
+    {
+      "upstream_file": "星海音乐源.js",
+      "upstream_name": "星海音乐源",
+      "author": "万去了了 / 科学大魔王",
+      "version_at_rename": "v3.2.23",
+      "local_file": "星海音源.js",
+      "display_name": "🎵 星海 | 音源"
+    },
+    {
+      "upstream_file": "星澜聚合音源 (StellarWave).js",
+      "upstream_name": "星澜聚合音源 (StellarWave)",
+      "author": "星澜团队",
+      "version_at_rename": "v4.0.2",
+      "local_file": "星澜聚合.js",
+      "display_name": "🎵 星澜 | 聚合"
+    },
+    {
+      "upstream_file": "lx-玉宁熙-Pro.js",
+      "upstream_name": "lx-玉宁熙-Pro",
+      "author": "ynx(2363768762)",
+      "version_at_rename": "v1.2.5",
+      "local_file": "玉宁熙音源.js",
+      "display_name": "🎵 玉宁熙 | 音源"
+    },
+    {
+      "upstream_file": "gdstudio音乐源.js",
+      "upstream_name": "gdstudio音乐源",
+      "author": "lx-music",
+      "version_at_rename": "1.0.1",
+      "local_file": "GDStudio音源.js",
+      "display_name": "🎵 GDStudio | 音源"
+    },
+    {
+      "upstream_file": "屿溪-终章.js",
+      "upstream_name": "屿溪-终章（修复版）",
+      "author": "屿溪（接口修复：Kodi）",
+      "version_at_rename": "0.1.0",
+      "local_file": "屿溪音源.js",
+      "display_name": "🎵 屿溪 | 音源"
+    },
+    {
+      "upstream_file": "收集の聚合接口.js",
+      "upstream_name": "收集の聚合接口(LX版)",
+      "author": "QZ",
+      "version_at_rename": "1.0.0-beta",
+      "local_file": "收集聚合.js",
+      "display_name": "🎵 收集 | 聚合"
+    },
+    {
+      "upstream_file": "稳定版音源.js",
+      "upstream_name": "稳定版音源 v1.0.3",
+      "author": "LX",
+      "version_at_rename": "1.0.3",
+      "local_file": "稳定音源.js",
+      "display_name": "🎵 稳定 | 音源"
+    },
+    {
+      "upstream_file": "统一音乐源.js",
+      "upstream_name": "统一音乐源",
+      "author": "脚本作者：7878gyc API提供者：GDSTUDIO",
+      "version_at_rename": "1.0.0",
+      "local_file": "统一音源.js",
+      "display_name": "🎵 统一 | 音源"
+    },
+    {
+      "upstream_file": "西瓜聚合源.js",
+      "upstream_name": "西瓜聚合源",
+      "author": "整合自多个音源",
+      "version_at_rename": "v1.40",
+      "local_file": "西瓜聚合.js",
+      "display_name": "🎵 西瓜 | 聚合"
+    },
+    {
+      "upstream_file": "回避聚合.js",
+      "upstream_name": "回避聚合 (HuiBi Aggregate)",
+      "author": "回避",
+      "version_at_rename": "0.0.1",
+      "local_file": "回避聚合.js",
+      "display_name": "🎵 回避 | 聚合"
+    },
+    {
+      "upstream_file": "六源合一.js",
+      "upstream_name": "六源合一",
+      "author": "hebijunge",
+      "version_at_rename": "1.7.6",
+      "local_file": "六源合一.js",
+      "display_name": "🎵 六源 | 合一"
+    },
+    {
+      "upstream_file": "三音源融合.js",
+      "upstream_name": "三音源融合",
+      "author": "三源融合",
+      "version_at_rename": "9.9.9",
+      "local_file": "三源融合.js",
+      "display_name": "🎵 三源 | 融合"
+    },
+    {
+      "upstream_file": "星尘音源.js",
+      "upstream_name": "星尘音乐源",
+      "author": "",
+      "version_at_rename": "1.1.0",
+      "local_file": "星尘音源.js",
+      "display_name": "🎵 星尘 | 音源"
+    },
+    {
+      "upstream_file": "宇宙音源.js",
+      "upstream_name": "宇宙音源",
+      "author": "Toskysun",
+      "version_at_rename": "1.0.3",
+      "local_file": "宇宙音源.js",
+      "display_name": "🎵 宇宙 | 音源"
+    },
+    {
+      "upstream_file": "轻量音源.js",
+      "upstream_name": "轻量音源（四平台多源并行）",
+      "author": "本地定制",
+      "version_at_rename": "2.1.0",
+      "local_file": "轻量音源.js",
+      "display_name": "🎵 轻量 | 音源"
+    },
+    {
+      "upstream_file": "aya音源.js",
+      "upstream_name": "aya `https://t.me/aya_app_tool`",
+      "author": "aya `https://t.me/aya_app_tool`",
+      "version_at_rename": "v1.0.2",
+      "local_file": "aya音源.js",
+      "display_name": "🎵 aya | 音源"
+    },
+    {
+      "upstream_file": "YX_Music_Free.js",
+      "upstream_name": "YX_Music_VIP",
+      "author": "YX",
+      "version_at_rename": "v1.3.0",
+      "local_file": "YX音源.js",
+      "display_name": "🎵 YX | 音源"
+    }
+  ]
+}
