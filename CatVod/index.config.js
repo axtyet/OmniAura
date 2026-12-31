@@ -63,6 +63,6 @@ var index_config_default = {
     token: "",
     refresh_token: ""
   },
-  color: [],
-  alist: []
+  alist: [],
+  color: []
 };
