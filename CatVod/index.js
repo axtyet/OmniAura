@@ -800,7 +800,7 @@ function openSheet(c){
   }).join('');
   $('sheetQr').innerHTML=c.qr?
     '<div class="row"><button class="btn green" onclick="startQr()">\u626B\u7801\u767B\u5F55</button>'+
-    (c.pan==='uc'?'<button class="btn blue" onclick="startQr('uc-tv')">\u626B\u7801 TV Token</button>':'')+'</div>'+
+    (c.pan==='uc'?'<button class="btn blue" onclick="startQr(\\'uc-tv\\')">\u626B\u7801 TV Token</button>':'')+'</div>'+
     '<p class="tip">\u70B9\u626B\u7801\u767B\u5F55\u540E, \u7528'+c.name+' App \u626B\u7801\u786E\u8BA4, \u83B7\u53D6\u5230\u7684 Cookie \u4F1A\u663E\u793A\u5728\u4E0B\u65B9, \u70B9\u300C\u4FDD\u5B58\u300D\u624D\u5199\u5165\u3002\u4E5F\u53EF\u4EE5\u624B\u52A8\u586B\u5199\u3002</p>':'';
   if(c.account){
     $('sheetQr').innerHTML+='<div class="qrbox"><div class="qrstat">\u8D26\u53F7\u5BC6\u7801\u767B\u5F55</div>'+
