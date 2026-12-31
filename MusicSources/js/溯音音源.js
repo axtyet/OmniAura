@@ -1,5 +1,5 @@
 /*!
- * @name 溯音音源
+ * @name 🎵 溯音 | 音源
  * @description 集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749
  * @version v1
  * @author 竹佀
