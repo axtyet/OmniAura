@@ -767,11 +767,11 @@ function showQrCredentials(creds){
     el.value=creds[k];
   });
   $('sheetQr').innerHTML='<div class="qrbox"><div class="qrstat">\u2705 \u626B\u7801\u767B\u5F55\u6210\u529F, \u5DF2\u83B7\u53D6 '+
-    keys.join('\u3001')+'\uFF08\u5DF2\u586B\u5165\u4E0B\u65B9\u8F93\u5165\u6846\uFF09\u3002<br>\u786E\u8BA4\u65E0\u8BEF\u540E\u70B9\u4E0B\u65B9\u300C\u4FDD\u5B58\u300D\u624D\u4F1A\u5199\u5165\u914D\u7F6E, \u4E0D\u70B9\u4FDD\u5B58\u4E0D\u4F1A\u751F\u6548\u3002</div>'+
+    keys.join('\u3001')+'</div>'+
     keys.map(function(k){return '<button class="btn blue" data-copy="'+k+'">\u590D\u5236 '+k+'</button> '}).join('')+'</div>';
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){
     b.onclick=function(){copyText(creds[b.getAttribute('data-copy')]||'')}});
-  toast('\u626B\u7801\u6210\u529F, \u8BF7\u70B9\u4FDD\u5B58');
+  toast('\u626B\u7801\u6210\u529F');
   var saveBtn=$('sheetSave');if(saveBtn)saveBtn.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function startQr(){
