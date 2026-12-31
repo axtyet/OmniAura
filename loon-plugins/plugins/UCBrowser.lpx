@@ -1,5 +1,5 @@
-#!name=UC浏览器
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!name=UC浏览器去广告
+#!desc=移除开屏广告、弹窗及推送，拦截广告与统计域名。某些APP要清除缓存或者重新安装拦截广告才会生效！
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/wool_scripts/icons/apps/UCBrowser.png
