@@ -1,5 +1,5 @@
 /*!
- * @name 幻音音源
+ * @name 🎵 幻音 | 音源
  * @version v3
  * @author 竹佀
  */
