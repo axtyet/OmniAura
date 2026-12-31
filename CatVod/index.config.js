@@ -29,7 +29,7 @@ var index_config_default = {
   // ali.token / quark.cookie / uc.cookie|token / y115.cookie / baidu.cookie 等
   ali: { token: "" },
   quark: { cookie: "" },
-  uc: { cookie: "", token: "" },
+  uc: { cookie: "", token: "", refresh_token: "" },
   y115: { cookie: "" },
   baidu: { cookie: "" },
   tianyi: { cookie: "", username: "", password: "" },
@@ -42,6 +42,7 @@ var index_config_default = {
     quark_cookie: "",
     uc_cookie: "",
     uc_token: "",
+    uc_refresh_token: "",
     y115_cookie: "",
     baidu_cookie: "",
     tianyi_cookie: "",
