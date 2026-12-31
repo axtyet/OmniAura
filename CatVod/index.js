@@ -453,7 +453,7 @@ select{width:100%;background:#0d1730;border:1px solid #2a3c5f;border-radius:12px
 <section class="panel" id="p-general">
 <div class="head"><h2>\u7EFC\u5408\u8BBE\u7F6E</h2><p id="generalInfo">\u52A0\u8F7D\u4E2D\u2026</p></div>
 <div class="card"><h3>\u64AD\u653E\u9009\u9879</h3><p id="playOptSummary">\u52A0\u8F7D\u4E2D\u2026</p><div id="playOptions"></div></div>
-<div class="card"><h3>\u7F51\u76D8\u6392\u5E8F</h3><p>\u9760\u524D\u7684\u7F51\u76D8\u7EBF\u8DEF\u4F18\u5148\u663E\u793A\uFF08\u8BE6\u60C5\u7EBF\u8DEF\u4E0E\u8C46\u74E3\u8DE8\u7AD9\u805A\u5408\u6309\u6B64\u6392\u5E8F\uFF09\u3002\u7528 \u2191 \u2193 \u8C03\u6574\u540E\u81EA\u52A8\u4FDD\u5B58\u3002</p><div id="panOrder"></div></div>
+<div class="card"><div class="fold" id="panOrderFold"><h3 style="margin:0">\u7F51\u76D8\u6392\u5E8F</h3><span id="panOrderArrow">\u5C55\u5F00 \u25BE</span></div><p id="panOrderSummary" style="margin-top:6px">\u52A0\u8F7D\u4E2D\u2026</p><div class="foldbody" id="panOrderBody"><p style="margin-top:8px">\u9760\u524D\u7684\u7F51\u76D8\u7EBF\u8DEF\u4F18\u5148\u663E\u793A\uFF08\u8BE6\u60C5\u7EBF\u8DEF\u4E0E\u8C46\u74E3\u8DE8\u7AD9\u805A\u5408\u6309\u6B64\u6392\u5E8F\uFF09\u3002\u7528 \u2191 \u2193 \u8C03\u6574\u540E\u81EA\u52A8\u4FDD\u5B58\u3002</p><div id="panOrder"></div></div></div>
 <div class="card"><h3>Emby\u670D\u52A1\u5668\uFF08\u4EC5\u4FDD\u5B58\u914D\u7F6E\uFF0C\u6682\u65E0 Emby \u7AD9\u70B9\uFF0C\u586B\u4E86\u8FD8\u4E0D\u80FD\u64AD\uFF09</h3><p id="embyInfo">\u672A\u914D\u7F6E</p>
 <label>\u670D\u52A1\u5668\u5730\u5740</label><input type="text" id="embyServer" placeholder="http://192.168.1.10:8096">
 <label>\u8D26\u53F7</label><input type="text" id="embyUser" placeholder="\u7528\u6237\u540D">
@@ -495,6 +495,7 @@ select{width:100%;background:#0d1730;border:1px solid #2a3c5f;border-radius:12px
 <script>
 var DATA=${JSON.stringify({cards:t,settings:ey,msg:e}).replace(/</g,"\\u003c")};
 var state={fields:{},settings:{}};
+var panOrderOpen=false;
 var apiPrefix=null;
 var currentCard=null;
 function $(id){return document.getElementById(id)}
@@ -648,6 +649,10 @@ function renderGeneral(){
   var po2=$('panOrder');
   if(po2){
     var order=state.panOrder||[];var labels=state.panOrderLabels||{};
+    var ps=$('panOrderSummary');
+    if(ps)ps.textContent=order.length?('\u5F53\u524D\u987A\u5E8F\uFF1A'+order.map(function(k){return labels[k]||k}).join(' \u2192 ')):'\u52A0\u8F7D\u4E2D\u2026';
+    var pb=$('panOrderBody');if(pb)pb.className='foldbody'+(panOrderOpen?' on':'');
+    var pa=$('panOrderArrow');if(pa)pa.textContent=panOrderOpen?'\u6536\u8D77 \u25B4':'\u5C55\u5F00 \u25BE';
     po2.innerHTML=order.map(function(k,i){
       return '<div class="optrow"><div>'+(i+1)+'. '+(labels[k]||k)+'</div><div>'+
         '<button class="btn" data-up="'+i+'" style="margin:0;padding:8px 13px">\u2191</button> '+
@@ -816,6 +821,7 @@ $('sheetClear').onclick=function(){
   currentCard.fields.forEach(function(f){fields[f.key]=''});
   saveFields(fields).then(function(ok){if(ok)openSheet(currentCard)});
 };
+$('panOrderFold').onclick=function(){panOrderOpen=!panOrderOpen;renderGeneral()};
 $('refresh').onclick=function(){loadState(true)};
 $('refreshShared').onclick=function(){loadState(true)};
 $('embySave').onclick=function(){
