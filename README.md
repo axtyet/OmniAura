@@ -27,6 +27,11 @@ https://raw.githubusercontent.com/axtyet/script-silo/main/CatVod/index.js.md5
 https://raw.githubusercontent.com/axtyet/script-silo/main/Webox/index.json
 ```
 
+**Loon iPhone 配置**（脱敏版：节点订阅与 MITM 证书为占位，使用前填入自己的订阅并生成/导入证书）
+```
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/iPhone.lcf
+```
+
 **Loon 插件**（示例：优酷去广告，其余见 loon-plugins 索引）
 ```
 https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Youku.plugin
