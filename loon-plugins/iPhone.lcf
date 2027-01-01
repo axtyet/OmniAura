@@ -1,6 +1,6 @@
 # iPhone Loon 配置【自用】
 # 脱敏版：节点订阅链接、MITM 证书已替换为占位，使用前请填入自己的订阅并在 Loon 内生成/导入证书。
-# 导出日期：2027-01-01
+# 导出日期：2027-01-02
 
 # Loon全局配置 by Tartarus
 # 作者GitHub： https://github.com/Tartarus2014
@@ -104,23 +104,23 @@ DOMAIN,gs-loc-cn.apple.com,REJECT
 FINAL,FINAL
 
 [Remote Rule]
-https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list, policy=DIRECT, tag=局域网, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Reject/Advertising.lsr, policy=REJECT, tag=去广告, enabled=true
-https://raw.githubusercontent.com/eulac-dev/Proxy/refs/heads/main/Loon/Rules/ResourceSite.lsr, policy=DIRECT, tag=玩偶站点, enabled=true
-https://raw.githubusercontent.com/eulac-dev/Proxy/refs/heads/main/Loon/Rules/PanVod.lsr, policy=DIRECT, tag=网盘站点, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/LocalAreaNetwork.list, policy=DIRECT, tag=局域网, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Advertising.lsr, policy=REJECT, tag=去广告, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ResourceSite.lsr, policy=DIRECT, tag=玩偶站点, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/PanVod.lsr, policy=DIRECT, tag=网盘站点, enabled=true
 https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AI.lsr, policy=美国节点, tag=AI, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Other/Telegram.lsr, policy=电报消息, tag=电报消息, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Media/YouTube.lsr, policy=油管视频, tag=油管视频, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Media/Netflix.lsr, policy=奈飞视频, tag=奈飞视频, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Media/Bahamut.lsr, policy=巴哈姆特, tag=巴哈姆特, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Media/CN.lsr, policy=港台番剧, tag=国内媒体, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Apple/Apple.lsr, policy=苹果服务, tag=苹果服务, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Other/Github.lsr, policy=节点选择, tag=Github, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Apple/TestFlight.lsr, policy=节点选择, tag=TestFlight, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/ChinaMaxNoIP/ChinaMaxNoIP.list, policy=DIRECT, tag=国内域名, enabled=true
-https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list, policy=节点选择, tag=全球规则, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Direct.lsr, policy=DIRECT, tag=全球直连, enabled=true
-https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/GEOIP.lsr, policy=DIRECT, tag=GEOIP_CN, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Telegram.lsr, policy=电报消息, tag=电报消息, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/YouTube.lsr, policy=油管视频, tag=油管视频, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Netflix.lsr, policy=奈飞视频, tag=奈飞视频, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Bahamut.lsr, policy=巴哈姆特, tag=巴哈姆特, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/CNMedia.lsr, policy=港台番剧, tag=国内媒体, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Apple.lsr, policy=苹果服务, tag=苹果服务, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Github.lsr, policy=节点选择, tag=Github, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/TestFlight.lsr, policy=节点选择, tag=TestFlight, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ChinaMaxNoIP.list, policy=DIRECT, tag=国内域名, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ProxyGFWlist.list, policy=节点选择, tag=全球规则, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Direct.lsr, policy=DIRECT, tag=全球直连, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/GEOIP_CN.lsr, policy=DIRECT, tag=GEOIP_CN, enabled=true
 
 [Host]
 
@@ -129,59 +129,60 @@ https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/GEOIP.lsr
 [Script]
 
 [Plugin]
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BlockAdvertisers.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Block_HTTPDNS.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/loon_resource_parser.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AWAvenue-Ads-Rule.lpx, policy=REJECT, tag=秋风去广告, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AppleWeatherEnhancer.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/bilibiliEx.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weibo_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/CoolApk_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/bilibili.lpx, enabled=false
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QuarkBrowser_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/DiDi_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Taobao_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/JD_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/FleaMarket_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Zhihu.plugin, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Zhihu_remove_ads.lpx, enabled=false
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Cainiao_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Keep_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/12306_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Huazhu.plugin, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/RedPaper_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/XiaChuFang_remove_ads.lpx, tag=下厨房去广告, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/PinDuoDuo_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QQMusic_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Bilibili_remove_ads.lpx, policy=香港节点, enabled=false
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduMap.lpx, tag=百度地图去广告, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Amap_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SF-Express_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduNetDisk_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/DragonRead_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SevenCat_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Umetrip_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BooHee_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/TXDocs_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/WPS_Documents_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduSearchWebpage_remove_ads.lpx, enabled=true
 https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/UCBrowser.lpx, tag=UC浏览器去广告, enabled=true
-https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.plugin, tag=百度地图去广告, enabled=true
-https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.lpx, enabled=true
-https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Loon.module, policy=REJECT, tag=秋风去广告, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
-https://raw.githubusercontent.com/mc2u/Loon/refs/heads/main/Plugins/loon_resource_parser.lpx, pin=true, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
-https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/release/loon/plugin/bilibili.lpx, enabled=false
-https://kelee.one/Tool/Loon/Lpx/AppleWeatherEnhancer.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/JD_Price.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/CoolApk_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Cainiao_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/QuarkBrowser_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Zhihu_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Weibo_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/JD_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/FleaMarket_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Keep_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/XiaChuFang_remove_ads.lpx, tag=下厨房去广告, enabled=true
-https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/QQMusic_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Bilibili_remove_ads.lpx, policy=香港节点, enabled=false
-https://kelee.one/Tool/Loon/Lpx/SF-Express_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BaiduNetDisk_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/SevenCat_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BooHee_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/WPS_Documents_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/TXDocs_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BaiduSearchWebpage_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/NeteaseCloudMusic_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Weixin_Official_Accounts_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/MailMaster_remove_ads.lpx, enabled=true
-https://yfamilys.com/plugin/CamScanner.plugin, enabled=true
-https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/YouTube_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/YouTubeSubtitlesTranslation.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/QQ_Redirect.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Weixin_external_links_unlock.lpx, enabled=true
-https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/General.plugin, tag=配置增强, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
-https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Node_detection_tool.plugin, enabled=false
-https://raw.githubusercontent.com/Roddy-D/Loon_plugins/refs/heads/main/plugin/iptest.lpx, enabled=true
-https://raw.githubusercontent.com/Roddy-D/Loon_plugins/refs/heads/main/plugin/nodetcpcheck.lpx, policy=节点选择, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=FINAL, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=香港节点, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/NeteaseCloudMusic_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weixin_Official_Accounts_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/MailMaster_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/WexinMiniPrograms_Remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/JD_Price.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/CamScanner.plugin, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTube_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTubeSubtitlesTranslation.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QuickSearch.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QQ_Redirect.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weixin_external_links_unlock.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/General.plugin, tag=配置增强, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/iptest.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Node_detection_tool.lpx, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/nodetcpcheck.lpx, policy=节点选择, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BoxJs.lpx, policy=FINAL, enabled=true
+https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Script-Hub.lpx, policy=香港节点, enabled=true
 
 [Mitm]
 hostname = -*.ts.net
