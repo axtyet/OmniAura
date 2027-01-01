@@ -1,0 +1,17 @@
+# 奈飞视频（自用）
+# 用途：Netflix 分流；建议策略：奈飞视频
+# 来源：Tartarus2014/Loon-Script，上游链接 https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Media/Netflix.lsr
+# 2027-01-01 按 iPhone Loon 当前远程规则补入本仓库，版权归原作者所有。
+# > Netflix
+DOMAIN-SUFFIX,fast.com
+DOMAIN-SUFFIX,netflix.com
+DOMAIN-SUFFIX,netflix.net
+DOMAIN-SUFFIX,nflxext.com
+DOMAIN-SUFFIX,nflximg.com
+DOMAIN-SUFFIX,nflximg.net
+DOMAIN-SUFFIX,nflxso.net
+DOMAIN-SUFFIX,nflxvideo.net
+DOMAIN-KEYWORD,netflixdnstest
+DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
+DOMAIN-KEYWORD,dualstack.apiproxy-
+GEOIP,NETFLIX,no-resolve
