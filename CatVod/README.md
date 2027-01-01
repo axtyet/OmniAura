@@ -1,6 +1,6 @@
 # CatVod 猫源
 
-自写猫源（CatPawOpen 格式 bundle），49 个站点，App 本地 Node 运行时执行，无需服务器。不含成人源、壁纸源。
+自写猫源（CatPawOpen 格式 bundle），94 个站点，App 本地 Node 运行时执行，无需服务器。不含成人源、壁纸源。
 
 ## 订阅链接
 
@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/index.js.md5
 |---|---|
 | `index.js` / `index.js.md5` | 构建好的猫源 bundle 及校验文件（订阅入口） |
 | `index.config.js` / `index.config.js.md5` | bundle 配置（网盘 cookie/token 均为空占位）及校验文件 |
-| `src/` | 源码工程：`src/sites/` 49 站 spider、`src/lib/` 公共引擎、`src/util/`、`src/catLib/`、`src/rules/`、`src/spider/`、`src/index.js`、`src/router.js`、`src/index.config.js` |
+| `src/` | 源码工程：`src/sites/` 94 站 spider、`src/lib/` 公共引擎、`src/util/`、`src/catLib/`、`src/rules/`、`src/spider/`、`src/index.js`、`src/router.js`、`src/index.config.js` |
 | `esbuild.js` / `esbuild-config.js` | 构建脚本（esbuild 打包 bundle 与配置） |
 | `package.json` / `package-lock.json` | 依赖清单 |
 | `sites-meta.json` | 站点元数据 |
