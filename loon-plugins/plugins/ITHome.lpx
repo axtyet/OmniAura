@@ -1,6 +1,6 @@
 # IT之家去广告 (Loon, upstream kelee)
-#!name=IT之家去广告【自用】
-#!desc=【自用精选·kelee】过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。
+#!name=IT之家去广告
+#!desc=【精选·kelee】过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。
 #!openUrl=https://apps.apple.com/app/id570610859
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!tag=去广告
@@ -11,7 +11,7 @@
 #!icon=https://hub.kelee.one/icons/app/IThome.png
 #!date=2026-10-02 13:57:49
 #!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ITHome.lpx
-# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 removePinnedArticles = switch, false, true, tag=移除置顶文章, desc=启用后将移除置顶文章

@@ -1,6 +1,6 @@
 # QQ链接解锁 (Loon, upstream kelee)
-#!name=QQ链接解锁【自用】
-#!desc=【自用精选·kelee】解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数，使用前需要清除QQ的缓存数据。
+#!name=QQ链接解锁
+#!desc=【精选·kelee】解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数，使用前需要清除QQ的缓存数据。
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQ.png
@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id444934666
-# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rewrite]
 request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/middlem\.html\?pfurl=)(http.*)(&pfuin=.*)/i as urlMatch then redirect(307, "${urlMatch.2}")

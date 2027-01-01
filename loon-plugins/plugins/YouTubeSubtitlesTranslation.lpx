@@ -1,6 +1,6 @@
 # YouTube双语翻译 (Loon, upstream kelee)
-#!name=YouTube双语翻译【自用】
-#!desc=【自用精选·kelee】字幕增强及双语翻译，支持Youtube Music歌词翻译。此插件需要置于YouTube去广告插件之下，且和YouTube去广告插件的歌词翻译冲突，不支持tvOS设备。
+#!name=YouTube双语翻译
+#!desc=【精选·kelee】字幕增强及双语翻译，支持Youtube Music歌词翻译。此插件需要置于YouTube去广告插件之下，且和YouTube去广告插件的歌词翻译冲突，不支持tvOS设备。
 #!author=VirgilClyne[https://github.com/VirgilClyne]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png
@@ -10,7 +10,7 @@
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id544007664
 #!system_version=15
-# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 Type=select, "Official", "Translate", tag=字幕类型, desc=请选择要使用的字幕，双语字幕将使用您选择类型呈现。

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""同步 mingforge 精选（自用）到本仓库。
+"""同步 mingforge 精选到本仓库。
 
 只更新 loon-plugins/mingforge-manifest.json 清单内的插件、规则与脚本：
-- 插件源自 mingforge/ios-rules rewrite/Loon/*.lpx，统一头部（中文名+【自用】、
-  desc 前缀【自用精选·mingforge】、raw-url 指本仓库；原作者/homepage 保留，
+- 插件源自 mingforge/ios-rules rewrite/Loon/*.lpx，统一头部（中文名+、
+  desc 前缀【精选·mingforge】、raw-url 指本仓库；原作者/homepage 保留，
   本仓库 icons/ 有对应图标时改用本仓库图标）。
 - 插件引用的脚本全部下载到 loon-plugins/scripts/，链接改指本仓库 raw；
   清单 scripts 映射之外的脚本链接按文件名自动收编并告警，请补进清单。
 - 规则源自 rule/Loon/*/*.list（Tailscale 为 rule/Extra/Loon/T/tailscale/），
-  头部注明自用精选、来源与建议策略。
+  头部注明精选、来源与建议策略。
 用法：python3 .github/scripts/sync_mingforge.py [--root 仓库根] [--check] [--update-readme]
 --check 只比对不写文件，有差异退出码 1。重复运行幂等（每次从上游原文重建）。
 """
@@ -63,8 +63,8 @@ def transform_plugin(text: str, item: dict, manifest: dict, script_map: dict, wa
     fields = {k: v for k, v in header if k}
     fields["name"] = item["name"]
     desc = fields.get("desc", "")
-    desc = re.sub(r"^【自用精选·mingforge】", "", desc)
-    fields["desc"] = "【自用精选·mingforge】" + desc
+    desc = re.sub(r"^【精选·mingforge】", "", desc)
+    fields["desc"] = "【精选·mingforge】" + desc
     if item.get("icon_repo"):
         fields["icon"] = raw_url(self_base, item["icon_repo"])
     fields["raw-url"] = raw_url(self_base, item["target"])
@@ -79,7 +79,7 @@ def transform_plugin(text: str, item: dict, manifest: dict, script_map: dict, wa
              "loon_version", "date", "tg-channel"]
     first = next((v for k, v in header if k is None and "(Loon" in v), None)
     if not first:
-        base = item["name"].replace("【自用】", "")
+        base = item["name"].replace("", "")
         first = f"# {base} (Loon, upstream {manifest['upstream_repo']})"
     out = [first]
     seen = set()
@@ -91,7 +91,7 @@ def transform_plugin(text: str, item: dict, manifest: dict, script_map: dict, wa
         if key and key not in seen and key in fields:
             out.append(f"#!{key}={fields[key]}")
             seen.add(key)
-    out.append(f"# 自用精选：源自 mingforge（{manifest['upstream_repo']} {item['source']}），"
+    out.append(f"# 精选：源自 mingforge（{manifest['upstream_repo']} {item['source']}），"
                "原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。")
     text = "\n".join(out) + "\n\n" + "\n".join(body).lstrip("\n")
     if not text.endswith("\n"):
@@ -119,7 +119,7 @@ def transform_rule(text: str, item: dict, manifest: dict) -> str:
     head = [l for l in lines if l.startswith("# NAME:") or l.startswith("# AUTHOR:")
             or l.startswith("# REPO:")]
     rest = [l for l in lines if l not in head]
-    note = [f"# 自用精选（mingforge）：源自 {manifest['upstream_repo']} {item['source']}",
+    note = [f"# 精选（mingforge）：源自 {manifest['upstream_repo']} {item['source']}",
             f"# 用途：{item['purpose']}；{item['overlap']}；建议策略：{item['policy']}"]
     text = "\n".join(head + note + rest).strip("\n") + "\n"
     return text
@@ -142,10 +142,10 @@ def plugin_author(path: Path) -> str:
 
 def render_readme_section(root: Path, manifest: dict) -> str:
     self_base = manifest["self_raw_base"]
-    out = ["## mingforge 精选（自用）", "",
+    out = ["## mingforge 精选", "",
            "从 [mingforge/ios-rules](https://github.com/mingforge/ios-rules)（OriginGlean `upstream/mingforge` 同源）"
-           "精选，只补现有已装插件/远程规则的缺口，不与 kelee 等已装插件重复；名称带【自用】、"
-           "desc 标【自用精选·mingforge】，原作者署名与 homepage 保留上游头部，插件引用脚本全部收进"
+           "精选，只补现有已装插件/远程规则的缺口，不与 kelee 等已装插件重复；名称带、"
+           "desc 标【精选·mingforge】，原作者署名与 homepage 保留上游头部，插件引用脚本全部收进"
            "`scripts/` 并改指本仓库。清单见 [mingforge-manifest.json](mingforge-manifest.json)，"
            "定期同步脚本 `.github/scripts/sync_mingforge.py`（workflow 模板见 "
            "[sync-mingforge.workflow.yml](sync-mingforge.workflow.yml)，需手动放进 `.github/workflows/`）。"

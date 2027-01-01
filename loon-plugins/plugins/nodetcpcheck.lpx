@@ -1,6 +1,6 @@
 # 节点TCPing连通性测试 (Loon, upstream Roddy-D)
-#!name=节点TCPing连通性测试【自用】
-#!desc=【自用精选·Roddy-D】尝试使用全球多个位置对当前节点的入口进行TCPing，以判断入口是否是被运营商/GFW阻断或确认入口位置。一般仅TCP协议有效。在节点（策略）页面选择一个节点长按，出现菜单后点击。MaskIP:是否对IP后一半进行打码（需要截图分享则打开）。PROXY：该策略用于对查询TCPing的网站api发起请求（而非对该策略进行检测），切换策略以解决可能出现的速率限制。
+#!name=节点TCPing连通性测试
+#!desc=【精选·Roddy-D】尝试使用全球多个位置对当前节点的入口进行TCPing，以判断入口是否是被运营商/GFW阻断或确认入口位置。一般仅TCP协议有效。在节点（策略）页面选择一个节点长按，出现菜单后点击。MaskIP:是否对IP后一半进行打码（需要截图分享则打开）。PROXY：该策略用于对查询TCPing的网站api发起请求（而非对该策略进行检测），切换策略以解决可能出现的速率限制。
 #!author=Roddy-D[https://github.com/Roddy-D]
 #!homepage=https://github.com/Roddy-D
 #!icon=https://raw.githubusercontent.com/Roddy-D/Loon_plugins/refs/heads/main/icon/nodetcpcheck.png
@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-07-17
 #!select=MaskIP,false,true
-# 自用精选：源自 Roddy-D（https://github.com/Roddy-D），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 Roddy-D（https://github.com/Roddy-D），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN,api.globalping.io,PROXY

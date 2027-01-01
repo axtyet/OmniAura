@@ -1,6 +1,6 @@
 # QQ音乐去广告 (Loon, upstream kelee)
-#!name=QQ音乐去广告【自用】
-#!desc=【自用精选·kelee】过滤QQ音乐广告
+#!name=QQ音乐去广告
+#!desc=【精选·kelee】过滤QQ音乐广告
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQMusic.png
@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id414603431
-# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN, adstats.tencentmusic.com, REJECT

@@ -1,114 +1,114 @@
 {
-  "comment": "mingforge 精选（自用）清单：只补现有插件/远程规则缺口，不与已装 kelee 等重复。同步脚本 .github/scripts/sync_mingforge.py 只更新本清单内文件；增删精选先改本清单。插件原作者署名与 homepage 保留上游头部，脚本全部收进 loon-plugins/scripts/ 并改指本仓库。",
+  "comment": "mingforge 精选清单：只补现有插件/远程规则缺口，不与已装 kelee 等重复。同步脚本 .github/scripts/sync_mingforge.py 只更新本清单内文件；增删精选先改本清单。插件原作者署名与 homepage 保留上游头部，脚本全部收进 loon-plugins/scripts/ 并改指本仓库。",
   "plugins": [
     {
       "icon_repo": null,
-      "name": "南方航空去广告【自用】",
+      "name": "南方航空去广告",
       "purpose": "南航 App 去广告（主屏保留应用，此前无插件）",
       "source": "rewrite/Loon/南方航空.lpx",
       "target": "loon-plugins/plugins/ChinaSouthernAirlines.lpx"
     },
     {
       "icon_repo": null,
-      "name": "爱奇艺去广告【自用】",
+      "name": "爱奇艺去广告",
       "purpose": "爱奇艺去广告（规则+重写+脚本，补视频站缺口）",
       "source": "rewrite/Loon/爱奇艺.lpx",
       "target": "loon-plugins/plugins/iQIYI.lpx"
     },
     {
       "icon_repo": null,
-      "name": "芒果TV去广告【自用】",
+      "name": "芒果TV去广告",
       "purpose": "芒果TV 去广告（规则+重写+脚本，补视频站缺口）",
       "source": "rewrite/Loon/芒果TV.lpx",
       "target": "loon-plugins/plugins/MangoTV.lpx"
     },
     {
       "icon_repo": "icons/douban.png",
-      "name": "豆瓣去广告【自用】",
+      "name": "豆瓣去广告",
       "purpose": "豆瓣去广告（猫源豆瓣找片常用，此前无插件）",
       "source": "rewrite/Loon/豆瓣.lpx",
       "target": "loon-plugins/plugins/Douban.lpx"
     },
     {
       "icon_repo": "icons/Tieba.png",
-      "name": "贴吧 Lite【自用】",
+      "name": "贴吧 Lite",
       "purpose": "贴吧精简净化+自动签到（nekosayax 版，开关细；不用签到可在插件参数关）",
       "source": "rewrite/Loon/百度贴吧-nekosayax.lpx",
       "target": "loon-plugins/plugins/BaiduTiebaLite.lpx"
     },
     {
       "icon_repo": null,
-      "name": "起点读书去广告【自用】",
+      "name": "起点读书去广告",
       "purpose": "起点读书去广告（阅读类补缺口，番茄/七猫已有）",
       "source": "rewrite/Loon/起点读书.lpx",
       "target": "loon-plugins/plugins/QiDianReading.lpx"
     },
     {
       "icon_repo": "icons/Himalaya.png",
-      "name": "喜马拉雅去广告【自用】",
+      "name": "喜马拉雅去广告",
       "purpose": "喜马拉雅去广告（规则+重写）",
       "source": "rewrite/Loon/喜马拉雅.lpx",
       "target": "loon-plugins/plugins/Ximalaya.lpx"
     },
     {
       "icon_repo": "icons/meituan.png",
-      "name": "美团外卖去广告【自用】",
+      "name": "美团外卖去广告",
       "purpose": "美团外卖全场景去广告（杏九版，含独立开关）",
       "source": "rewrite/Loon/美团外卖-xingjiu29.lpx",
       "target": "loon-plugins/plugins/MeituanWaimai.lpx"
     },
     {
       "icon_repo": "icons/ALiYun.png",
-      "name": "阿里云盘去广告【自用】",
+      "name": "阿里云盘去广告",
       "purpose": "阿里云盘去广告（猫源网盘常用）",
       "source": "rewrite/Loon/阿里云盘.lpx",
       "target": "loon-plugins/plugins/AlibabaCloudDrive.lpx"
     },
     {
       "icon_repo": null,
-      "name": "天翼云盘去广告【自用】",
+      "name": "天翼云盘去广告",
       "purpose": "天翼云盘去广告（猫源网盘常用）",
       "source": "rewrite/Loon/天翼云盘.lpx",
       "target": "loon-plugins/plugins/TianYiCloudDrive.lpx"
     },
     {
       "icon_repo": null,
-      "name": "中国移动云盘去广告【自用】",
+      "name": "中国移动云盘去广告",
       "purpose": "中国移动云盘去广告（规则+重写）",
       "source": "rewrite/Loon/中国移动云盘.lpx",
       "target": "loon-plugins/plugins/ChinaMobileCloudDrive.lpx"
     },
     {
       "icon_repo": null,
-      "name": "PikPak去广告【自用】",
+      "name": "PikPak去广告",
       "purpose": "PikPak 去广告（猫源网盘常用；与 PikPak 分流规则配套）",
       "source": "rewrite/Loon/pikpak.lpx",
       "target": "loon-plugins/plugins/PikPak.lpx"
     },
     {
       "icon_repo": null,
-      "name": "迅雷去广告【自用】",
+      "name": "迅雷去广告",
       "purpose": "迅雷去广告（规则+重写，猫源网盘常用）",
       "source": "rewrite/Loon/迅雷.lpx",
       "target": "loon-plugins/plugins/Thunder.lpx"
     },
     {
       "icon_repo": "icons/douyu.png",
-      "name": "斗鱼去广告【自用】",
+      "name": "斗鱼去广告",
       "purpose": "斗鱼去广告+直播间/动态/分区/我的页精简+屏蔽 P2P（nekosayax 版）",
       "source": "rewrite/Loon/斗鱼直播-nekosayax.lpx",
       "target": "loon-plugins/plugins/DouyuLive.lpx"
     },
     {
       "icon_repo": "icons/smzdm.png",
-      "name": "什么值得买去广告【自用】",
+      "name": "什么值得买去广告",
       "purpose": "什么值得买去广告（规则+重写+脚本）",
       "source": "rewrite/Loon/什么值得买.lpx",
       "target": "loon-plugins/plugins/SMZDM.lpx"
     },
     {
       "icon_repo": "icons/ITHome.png",
-      "name": "IT之家去广告【自用】",
+      "name": "IT之家去广告",
       "purpose": "IT之家去广告（脚本净化）",
       "source": "rewrite/Loon/IT之家.lpx",
       "target": "loon-plugins/plugins/ITHome.lpx"
@@ -230,7 +230,7 @@
   "upstream_repo": "mingforge/ios-rules",
   "existing_loon_plugins": [
     {
-      "name": "百度地图去广告【自用】",
+      "name": "百度地图去广告",
       "target": "loon-plugins/plugins/BaiduMap.lpx",
       "source": "xingjiu29/BaiduMap",
       "scripts": [
@@ -238,7 +238,7 @@
       ]
     },
     {
-      "name": "bilibiliEx【自用】",
+      "name": "bilibiliEx",
       "target": "loon-plugins/plugins/bilibiliEx.lpx",
       "source": "nekosayax/bilibiliEx",
       "scripts": [
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "资源解析器【自用】",
+      "name": "资源解析器",
       "target": "loon-plugins/plugins/loon_resource_parser.lpx",
       "source": "mc2u/Loon",
       "scripts": [
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "name": "秋风去广告【自用】",
+      "name": "秋风去广告",
       "target": "loon-plugins/plugins/AWAvenue-Ads-Rule.lpx",
       "source": "TG-Twilight/AWAvenue-Ads-Rule",
       "scripts": []

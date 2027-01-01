@@ -1,6 +1,6 @@
 # Keep去广告 (Loon, upstream kelee)
-#!name=Keep去广告【自用】
-#!desc=【自用精选·kelee】移除开屏广告、搜索推荐和弹窗广告，精简底栏和首页标签。移除关注推荐、文章相关推荐和信息流中的课程推广。
+#!name=Keep去广告
+#!desc=【精选·kelee】移除开屏广告、搜索推荐和弹窗广告，精简底栏和首页标签。移除关注推荐、文章相关推荐和信息流中的课程推广。
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Keep.png
@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id952694580
-# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN, kad.gotokeep.com, REJECT

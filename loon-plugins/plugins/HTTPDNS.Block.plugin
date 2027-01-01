@@ -1,15 +1,15 @@
 # 🍟 Fries: 🚫 Block HTTPDNS (Loon, upstream VirgilClyne/GetSomeFries)
-#!name=🍟 Fries: 🚫 Block HTTPDNS【自用】
-#!desc=【自用精选·VirgilClyne】阻止常见的 HTTPDNS 服务器
+#!name=🍟 Fries: 🚫 Block HTTPDNS
+#!desc=【精选·VirgilClyne】阻止常见的 HTTPDNS 服务器
 #!author=VirgilClyne
 #!homepage=https://github.com/VirgilClyne/GetSomeFries/wiki/🚫-HTTPDNS
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
 #!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/HTTPDNS.Block.plugin
-#!tag=自用
+#!tag=功能增强
 #!loon_version=3.5.1(998)
 #!date=2027-01-01
 #!category=🍟 Fries
-# 自用精选：源自 VirgilClyne（https://github.com/VirgilClyne/GetSomeFries/wiki/🚫-HTTPDNS），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 VirgilClyne（https://github.com/VirgilClyne/GetSomeFries/wiki/🚫-HTTPDNS），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [General]
 force-http-engine-hosts = 119.29.29.29:80, dns.weixin.qq.com:80, dns.weixin.qq.com:8080, dns.weixin.qq.com:443, 203.107.1.65:80, 203.107.1.66:80

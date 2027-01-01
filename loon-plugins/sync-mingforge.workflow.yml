@@ -1,4 +1,4 @@
-# mingforge 精选（自用）定期同步 workflow 模板
+# mingforge 精选定期同步 workflow 模板
 # 手动启用步骤：把本文件复制为 .github/workflows/sync-mingforge.yml 并推送
 # （Muse 的 GitHub App 无 Workflows 权限，不能代放 .github/workflows/）。
 # 启用后每周一 11:17（Asia/Shanghai）自动从 mingforge/ios-rules 拉取清单
@@ -36,6 +36,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "mingforge 精选无变化"
           else
-            git commit -m "mingforge 精选同步（自用）"
+            git commit -m "mingforge 精选同步"
             git push
           fi

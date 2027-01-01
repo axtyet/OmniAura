@@ -1,6 +1,6 @@
 # 芒果TV (Loon, upstream-native fmz200/wool_scripts)
-#!name=芒果TV去广告【自用】
-#!desc=【自用精选·奶思 fmz200/wool_scripts】某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!name=芒果TV去广告
+#!desc=【精选·奶思 fmz200/wool_scripts】某些APP要清除缓存或者重新安装拦截广告才会生效！
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/MangoTV.png
@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-11-11 21:17:23
 #!tg-channel=https://t.me/inaisi
-# 自用精选：源自 mingforge（https://github.com/fmz200/wool_scripts），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 mingforge（https://github.com/fmz200/wool_scripts），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 mhgotv_enable = switch,true,false,tag=芒果TV-脚本开关

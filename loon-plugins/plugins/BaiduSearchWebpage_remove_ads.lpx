@@ -1,6 +1,6 @@
 # 百度网页去广告 (Loon, upstream kelee)
-#!name=百度网页去广告【自用】
-#!desc=【自用精选·kelee】移除百度搜索移动端网页的首页广告信息流
+#!name=百度网页去广告
+#!desc=【精选·kelee】移除百度搜索移动端网页的首页广告信息流
 #!author=Keywos[https://github.com/Keywos]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Baidu.png
@@ -8,7 +8,7 @@
 #!tag=去广告
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
-# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Script]
 response if ${url} ~= /^https?:\/\/(www|m)\.baidu\.com\/?($|\?from=\w{8,9})/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/BaiduSearchHomePage_remove_ads.js") with tag="移除百度搜索首页信息流广告", requires_body=true

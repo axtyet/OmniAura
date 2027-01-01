@@ -1,6 +1,6 @@
 # 12306去广告 (Loon, upstream kelee)
-#!name=12306去广告【自用】
-#!desc=【自用精选·kelee】过滤12306应用内广告及开屏广告
+#!name=12306去广告
+#!desc=【精选·kelee】过滤12306应用内广告及开屏广告
 #!author=RuCu6[https://github.com/RuCu6], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/12306.png
@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id564818797
-# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN, ad.12306.cn, DIRECT

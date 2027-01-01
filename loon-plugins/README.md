@@ -1,116 +1,100 @@
-# Loon 插件与规则（自用）
-
-本目录是 axtyet 自用的 Loon 插件、规则与配置备份：插件收进 `plugins/`、规则收进 `rules/`、插件引用的脚本收进 `scripts/`，插件内脚本链接全部指向本仓库。原作者署名保留在各文件头部，版权归各原作者所有。
-
-| 项目 | 链接 | 说明 |
-|---|---|---|
-| iPhone 配置 | [iPhone.lcf](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/iPhone.lcf) | 当前 iPhone Loon 配置备份（节点订阅与 MITM 证书已脱敏占位，使用前自行填入） |
-| 插件目录 | [plugins/](plugins/) | 仓库全部插件文件 |
-| 规则目录 | [rules/](rules/) | 仓库全部规则文件 |
-| 脚本目录 | [scripts/](scripts/) | 插件引用的脚本（81 个） |
+# Loon 插件与规则
 
 更新方式约定：插件与规则订阅均设**手动更新**。安装时复制表中链接，在 Loon 中以插件/规则订阅添加，并按表设置策略。
 
-## 目录
-
-1. [仓库全部插件](#一仓库全部插件)
-2. [仓库全部规则](#二仓库全部规则)
-3. [脚本](#三脚本)
-
 ## 一、仓库全部插件
 
-`plugins/` 共 76 个插件文件，下表列 75 个（另有 1 个按要求不在此列）。状态为与 iPhone Loon 已安装清单的对照：已装的标启用/禁用，未装的是精选或备份，装前请冷启动对应 App 验证。
+`plugins/` 共 76 个插件文件，下表列 75 个（另有 1 个按要求不在此列）。
 
-| 插件 | 文件 | 状态 | 用途 | 来源 |
-|---|---|---|---|---|
-| 12306去广告 | [12306_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/12306_remove_ads.lpx) | ✅ 已装·启用 | 12306去广告 | kelee |
-| 阿里巴巴 | [Alibaba.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Alibaba.lpx) | 未装 |  | 奶思 |
-| 阿里云盘去广告【自用】 | [AlibabaCloudDrive.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AlibabaCloudDrive.lpx) | 未装 | 阿里云盘去广告 | 奶思 |
-| 高德地图去广告 | [Amap_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Amap_remove_ads.lpx) | ✅ 已装·启用 | 高德地图去广告 | kelee |
-| Apple天气增强 | [AppleWeatherEnhancer.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AppleWeatherEnhancer.lpx) | ✅ 已装·启用 |  | kelee |
-| 秋风去广告【自用】 | [AWAvenue-Ads-Rule.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AWAvenue-Ads-Rule.lpx) | ✅ 已装·启用 | 秋风广告规则拦截 | TG-Twilight |
-| 百度地图去广告【自用】 | [BaiduMap.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduMap.lpx) | ✅ 已装·启用 | 百度地图去广告与精简 | 杏九 |
-| 百度网盘去广告 | [BaiduNetDisk_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduNetDisk_remove_ads.lpx) | ✅ 已装·启用 | 百度网盘去广告 | kelee |
-| 百度网页去广告 | [BaiduSearchWebpage_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduSearchWebpage_remove_ads.lpx) | ✅ 已装·启用 | 百度网页去广告 | kelee |
-| 贴吧去广告【自用】 | [BaiduTiebaLite.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduTiebaLite.lpx) | 未装 | 贴吧精简净化（app2smile 版） | app2smile |
-| 哔哩哔哩增强 | [bilibili.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/bilibili.lpx) | ⏸️ 已装·禁用 | 哔哩哔哩增强 | kokoryh |
-| 哔哩哔哩去广告 | [Bilibili_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Bilibili_remove_ads.lpx) | ⏸️ 已装·禁用 | 哔哩哔哩去广告 | kelee |
-| bilibiliEx【自用】 | [bilibiliEx.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/bilibiliEx.lpx) | ✅ 已装·启用 | 哔哩哔哩增强净化 | nekosayax |
-| HTTPDNS拦截器 | [Block_HTTPDNS.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Block_HTTPDNS.lpx) | ✅ 已装·启用 |  | kelee |
-| 广告平台拦截器 | [BlockAdvertisers.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BlockAdvertisers.lpx) | ✅ 已装·启用 |  | kelee |
-| 薄荷健康去广告 | [BooHee_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BooHee_remove_ads.lpx) | ✅ 已装·启用 | 薄荷健康去广告 | kelee |
-| BoxJs | [BoxJs.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BoxJs.lpx) | ✅ 已装·启用 |  | kelee |
-| 菜鸟去广告 | [Cainiao_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Cainiao_remove_ads.lpx) | ✅ 已装·启用 | 菜鸟去广告 | kelee |
-| 扫描全能王 | [CamScanner.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/CamScanner.plugin) | ✅ 已装·启用 |  | yfamilys |
-| 中国移动云盘去广告【自用】 | [ChinaMobileCloudDrive.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ChinaMobileCloudDrive.lpx) | 未装 | 中国移动云盘去广告 | 奶思 |
-| 南方航空去广告【自用】 | [ChinaSouthernAirlines.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ChinaSouthernAirlines.lpx) | 未装 | 南航 App 去广告 | 奶思 |
-| 酷安去广告 | [CoolApk_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/CoolApk_remove_ads.lpx) | ✅ 已装·启用 | 酷安去广告 | kelee |
-| 滴滴去广告 | [DiDi_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/DiDi_remove_ads.lpx) | ✅ 已装·启用 | 滴滴去广告 | kelee |
-| 豆瓣去广告【自用】 | [Douban.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Douban.lpx) | 未装 | 豆瓣去广告 | 奶思 |
-| 斗鱼去广告【自用】 | [DouyuLive.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/DouyuLive.lpx) | 未装 | 斗鱼去广告与页面精简、屏蔽 P2P | nekosayax |
-| 番茄小说去广告 | [DragonRead_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/DragonRead_remove_ads.lpx) | ✅ 已装·启用 | 番茄小说去广告 | kelee |
-| 闲鱼去广告 | [FleaMarket_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/FleaMarket_remove_ads.lpx) | ✅ 已装·启用 | 闲鱼去广告 | kelee |
-| 🍟 Fries: 🌐 General Enhanced | [General.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/General.plugin) | ✅ 已装·启用 |  | Moli-X |
-| 🍟 Fries: 🚫 Block HTTPDNS | [HTTPDNS.Block.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/HTTPDNS.Block.plugin) | 未装 |  | VirgilClyne |
-| 节点质量查询 | [iptest.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/iptest.lpx) | ✅ 已装·启用 | 节点质量查询 | Roddy-D |
-| 爱奇艺去广告【自用】 | [iQIYI.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/iQIYI.lpx) | 未装 | 爱奇艺去广告 | 奶思 |
-| IT之家去广告【自用】 | [ITHome.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ITHome.lpx) | 未装 | IT之家去广告（kelee 版） | kelee |
-| 京东比价 | [JD_Price.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/JD_Price.lpx) | ✅ 已装·启用 |  | kelee |
-| 京东去广告 | [JD_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/JD_remove_ads.lpx) | ✅ 已装·启用 | 京东去广告 | kelee |
-| Keep去广告 | [Keep_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Keep_remove_ads.lpx) | ✅ 已装·启用 | Keep去广告 | kelee |
-| 资源解析器【自用】 | [loon_resource_parser.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/loon_resource_parser.lpx) | ✅ 已装·启用 | 订阅资源解析 | mc2u |
-| 网易邮箱大师去广告 | [MailMaster_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/MailMaster_remove_ads.lpx) | ✅ 已装·启用 | 网易邮箱大师去广告 | kelee |
-| 芒果TV去广告【自用】 | [MangoTV.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/MangoTV.lpx) | 未装 | 芒果TV 去广告 | 奶思 |
-| 美团外卖去广告【自用】 | [MeituanWaimai.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/MeituanWaimai.lpx) | 未装 | 美团外卖全场景去广告 | 杏九 |
-| 网易云音乐去广告 | [NeteaseCloudMusic_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/NeteaseCloudMusic_remove_ads.lpx) | ✅ 已装·启用 | 网易云音乐去广告 | kelee |
-| 节点检测工具 | [Node_detection_tool.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Node_detection_tool.lpx) | ✅ 已装·启用 |  | kelee |
-| 节点检测工具 | [Node_detection_tool.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Node_detection_tool.plugin) | ⏸️ 已装·禁用 |  | Moli-X |
-| 节点TCPing连通性测试 | [nodetcpcheck.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/nodetcpcheck.lpx) | ✅ 已装·启用 | 节点TCPing连通性测试 | Roddy-D |
-| 向日葵去广告 | [OraySunlogin_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/OraySunlogin_remove_ads.lpx) | 未装 | 向日葵去广告 | kelee |
-| PikPak去广告【自用】 | [PikPak.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/PikPak.lpx) | 未装 | PikPak 去广告 | 奶思 |
-| 拼多多去广告 | [PinDuoDuo_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/PinDuoDuo_remove_ads.lpx) | ✅ 已装·启用 | 拼多多去广告 | kelee |
-| 起点读书去广告【自用】 | [QiDianReading.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QiDianReading.lpx) | 未装 | 起点读书去广告（kelee 版） | kelee |
-| QQ链接解锁 | [QQ_Redirect.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QQ_Redirect.lpx) | ✅ 已装·启用 |  | kelee |
-| QQ音乐去广告 | [QQMusic_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QQMusic_remove_ads.lpx) | ✅ 已装·启用 | QQ音乐去广告 | kelee |
-| 夸克去广告 | [QuarkBrowser_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QuarkBrowser_remove_ads.lpx) | ✅ 已装·启用 | 夸克去广告 | kelee |
-| 快捷搜索 | [QuickSearch.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QuickSearch.lpx) | ✅ 已装·启用 |  | kelee |
-| 小红书去广告 | [RedPaper_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/RedPaper_remove_ads.lpx) | ✅ 已装·启用 | 小红书去广告 | kelee |
-| Script-Hub | [Script-Hub.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Script-Hub.lpx) | ✅ 已装·启用 |  | kelee |
-| Script Hub: 重写 & 规则集转换 | [Script-Hub.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Script-Hub.plugin) | 未装 | Script Hub: 重写 & 规则集转换 | Moli-X |
-| 七猫小说去广告 | [SevenCat_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SevenCat_remove_ads.lpx) | ✅ 已装·启用 | 七猫小说去广告 | kelee |
-| 顺丰速运去广告 | [SF-Express_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SF-Express_remove_ads.lpx) | ✅ 已装·启用 | 顺丰速运去广告 | kelee |
-| 什么值得买去广告【自用】 | [SMZDM.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SMZDM.lpx) | 未装 | 什么值得买去广告（kelee 版） | kelee |
-| 淘宝去广告 | [Taobao_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Taobao_remove_ads.lpx) | ✅ 已装·启用 | 淘宝去广告 | kelee |
-| 迅雷去广告【自用】 | [Thunder.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Thunder.lpx) | 未装 | 迅雷去广告 | 奶思 |
-| 天翼云盘去广告【自用】 | [TianYiCloudDrive.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/TianYiCloudDrive.lpx) | 未装 | 天翼云盘去广告 | 奶思 |
-| 腾讯文档去广告 | [TXDocs_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/TXDocs_remove_ads.lpx) | ✅ 已装·启用 | 腾讯文档去广告 | kelee |
-| UC浏览器去广告 | [UCBrowser.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/UCBrowser.lpx) | ✅ 已装·启用 | UC浏览器去广告 | 奶思 |
-| 航旅纵横去广告 | [Umetrip_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Umetrip_remove_ads.lpx) | ✅ 已装·启用 | 航旅纵横去广告 | kelee |
-| 微博去广告 | [Weibo_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weibo_remove_ads.lpx) | ✅ 已装·启用 | 微博去广告 | kelee |
-| 微信外部链接解锁 | [Weixin_external_links_unlock.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weixin_external_links_unlock.lpx) | ✅ 已装·启用 |  | kelee |
-| 微信公众号去广告 | [Weixin_Official_Accounts_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weixin_Official_Accounts_remove_ads.lpx) | ✅ 已装·启用 | 微信公众号去广告 | kelee |
-| 微信小程序去广告 | [WexinMiniPrograms_Remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/WexinMiniPrograms_Remove_ads.lpx) | ✅ 已装·启用 | 微信小程序去广告 | kelee |
-| 金山文档去广告 | [WPS_Documents_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/WPS_Documents_remove_ads.lpx) | ✅ 已装·启用 | 金山文档去广告 | kelee |
-| 下厨房去广告 | [XiaChuFang_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/XiaChuFang_remove_ads.lpx) | ✅ 已装·启用 | 下厨房去广告 | kelee |
-| 小黑盒去广告 | [XiaoHeiHe_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/XiaoHeiHe_remove_ads.lpx) | 未装 | 小黑盒去广告 | kelee |
-| 小红书 | [Xiaohongshu.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Xiaohongshu.lpx) | 未装 |  | 奶思 |
-| 喜马拉雅去广告【自用】 | [Ximalaya.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Ximalaya.lpx) | 未装 | 喜马拉雅去广告 | 奶思 |
-| YouTube去广告 | [YouTube_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTube_remove_ads.lpx) | ✅ 已装·启用 | YouTube去广告 | kelee |
-| YouTube双语翻译 | [YouTubeSubtitlesTranslation.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTubeSubtitlesTranslation.lpx) | ✅ 已装·启用 |  | kelee |
-| 知乎去广告 | [Zhihu_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Zhihu_remove_ads.lpx) | ✅ 已装·启用 | 知乎去广告 | kelee |
-
+| 插件 | 文件 | 用途 | 来源 |
+|---|---|---|---|
+| 12306去广告 | [12306_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/12306_remove_ads.lpx) | 12306去广告 | kelee |
+| 阿里巴巴 | [Alibaba.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Alibaba.lpx) |  | 奶思 |
+| 阿里云盘去广告 | [AlibabaCloudDrive.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AlibabaCloudDrive.lpx) | 阿里云盘去广告 | 奶思 |
+| 高德地图去广告 | [Amap_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Amap_remove_ads.lpx) | 高德地图去广告 | kelee |
+| Apple天气增强 | [AppleWeatherEnhancer.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AppleWeatherEnhancer.lpx) |  | kelee |
+| 秋风去广告 | [AWAvenue-Ads-Rule.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AWAvenue-Ads-Rule.lpx) | 秋风广告规则拦截 | TG-Twilight |
+| 百度地图去广告 | [BaiduMap.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduMap.lpx) | 百度地图去广告与精简 | 杏九 |
+| 百度网盘去广告 | [BaiduNetDisk_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduNetDisk_remove_ads.lpx) | 百度网盘去广告 | kelee |
+| 百度网页去广告 | [BaiduSearchWebpage_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduSearchWebpage_remove_ads.lpx) | 百度网页去广告 | kelee |
+| 贴吧去广告 | [BaiduTiebaLite.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduTiebaLite.lpx) | 贴吧精简净化（app2smile 版） | app2smile |
+| 哔哩哔哩增强 | [bilibili.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/bilibili.lpx) | 哔哩哔哩增强 | kokoryh |
+| 哔哩哔哩去广告 | [Bilibili_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Bilibili_remove_ads.lpx) | 哔哩哔哩去广告 | kelee |
+| bilibiliEx | [bilibiliEx.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/bilibiliEx.lpx) | 哔哩哔哩增强净化 | nekosayax |
+| HTTPDNS拦截器 | [Block_HTTPDNS.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Block_HTTPDNS.lpx) |  | kelee |
+| 广告平台拦截器 | [BlockAdvertisers.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BlockAdvertisers.lpx) |  | kelee |
+| 薄荷健康去广告 | [BooHee_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BooHee_remove_ads.lpx) | 薄荷健康去广告 | kelee |
+| BoxJs | [BoxJs.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BoxJs.lpx) |  | kelee |
+| 菜鸟去广告 | [Cainiao_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Cainiao_remove_ads.lpx) | 菜鸟去广告 | kelee |
+| 扫描全能王 | [CamScanner.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/CamScanner.plugin) |  | yfamilys |
+| 中国移动云盘去广告 | [ChinaMobileCloudDrive.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ChinaMobileCloudDrive.lpx) | 中国移动云盘去广告 | 奶思 |
+| 南方航空去广告 | [ChinaSouthernAirlines.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ChinaSouthernAirlines.lpx) | 南航 App 去广告 | 奶思 |
+| 酷安去广告 | [CoolApk_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/CoolApk_remove_ads.lpx) | 酷安去广告 | kelee |
+| 滴滴去广告 | [DiDi_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/DiDi_remove_ads.lpx) | 滴滴去广告 | kelee |
+| 豆瓣去广告 | [Douban.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Douban.lpx) | 豆瓣去广告 | 奶思 |
+| 斗鱼去广告 | [DouyuLive.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/DouyuLive.lpx) | 斗鱼去广告与页面精简、屏蔽 P2P | nekosayax |
+| 番茄小说去广告 | [DragonRead_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/DragonRead_remove_ads.lpx) | 番茄小说去广告 | kelee |
+| 闲鱼去广告 | [FleaMarket_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/FleaMarket_remove_ads.lpx) | 闲鱼去广告 | kelee |
+| 🍟 Fries: 🌐 General Enhanced | [General.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/General.plugin) |  | Moli-X |
+| 🍟 Fries: 🚫 Block HTTPDNS | [HTTPDNS.Block.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/HTTPDNS.Block.plugin) |  | VirgilClyne |
+| 节点质量查询 | [iptest.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/iptest.lpx) | 节点质量查询 | Roddy-D |
+| 爱奇艺去广告 | [iQIYI.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/iQIYI.lpx) | 爱奇艺去广告 | 奶思 |
+| IT之家去广告 | [ITHome.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ITHome.lpx) | IT之家去广告（kelee 版） | kelee |
+| 京东比价 | [JD_Price.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/JD_Price.lpx) |  | kelee |
+| 京东去广告 | [JD_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/JD_remove_ads.lpx) | 京东去广告 | kelee |
+| Keep去广告 | [Keep_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Keep_remove_ads.lpx) | Keep去广告 | kelee |
+| 资源解析器 | [loon_resource_parser.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/loon_resource_parser.lpx) | 订阅资源解析 | mc2u |
+| 网易邮箱大师去广告 | [MailMaster_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/MailMaster_remove_ads.lpx) | 网易邮箱大师去广告 | kelee |
+| 芒果TV去广告 | [MangoTV.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/MangoTV.lpx) | 芒果TV 去广告 | 奶思 |
+| 美团外卖去广告 | [MeituanWaimai.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/MeituanWaimai.lpx) | 美团外卖全场景去广告 | 杏九 |
+| 网易云音乐去广告 | [NeteaseCloudMusic_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/NeteaseCloudMusic_remove_ads.lpx) | 网易云音乐去广告 | kelee |
+| 节点检测工具 | [Node_detection_tool.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Node_detection_tool.lpx) |  | kelee |
+| 节点检测工具 | [Node_detection_tool.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Node_detection_tool.plugin) |  | Moli-X |
+| 节点TCPing连通性测试 | [nodetcpcheck.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/nodetcpcheck.lpx) | 节点TCPing连通性测试 | Roddy-D |
+| 向日葵去广告 | [OraySunlogin_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/OraySunlogin_remove_ads.lpx) | 向日葵去广告 | kelee |
+| PikPak去广告 | [PikPak.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/PikPak.lpx) | PikPak 去广告 | 奶思 |
+| 拼多多去广告 | [PinDuoDuo_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/PinDuoDuo_remove_ads.lpx) | 拼多多去广告 | kelee |
+| 起点读书去广告 | [QiDianReading.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QiDianReading.lpx) | 起点读书去广告（kelee 版） | kelee |
+| QQ链接解锁 | [QQ_Redirect.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QQ_Redirect.lpx) |  | kelee |
+| QQ音乐去广告 | [QQMusic_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QQMusic_remove_ads.lpx) | QQ音乐去广告 | kelee |
+| 夸克去广告 | [QuarkBrowser_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QuarkBrowser_remove_ads.lpx) | 夸克去广告 | kelee |
+| 快捷搜索 | [QuickSearch.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QuickSearch.lpx) |  | kelee |
+| 小红书去广告 | [RedPaper_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/RedPaper_remove_ads.lpx) | 小红书去广告 | kelee |
+| Script-Hub | [Script-Hub.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Script-Hub.lpx) |  | kelee |
+| Script Hub: 重写 & 规则集转换 | [Script-Hub.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Script-Hub.plugin) | Script Hub: 重写 & 规则集转换 | Moli-X |
+| 七猫小说去广告 | [SevenCat_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SevenCat_remove_ads.lpx) | 七猫小说去广告 | kelee |
+| 顺丰速运去广告 | [SF-Express_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SF-Express_remove_ads.lpx) | 顺丰速运去广告 | kelee |
+| 什么值得买去广告 | [SMZDM.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SMZDM.lpx) | 什么值得买去广告（kelee 版） | kelee |
+| 淘宝去广告 | [Taobao_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Taobao_remove_ads.lpx) | 淘宝去广告 | kelee |
+| 迅雷去广告 | [Thunder.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Thunder.lpx) | 迅雷去广告 | 奶思 |
+| 天翼云盘去广告 | [TianYiCloudDrive.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/TianYiCloudDrive.lpx) | 天翼云盘去广告 | 奶思 |
+| 腾讯文档去广告 | [TXDocs_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/TXDocs_remove_ads.lpx) | 腾讯文档去广告 | kelee |
+| UC浏览器去广告 | [UCBrowser.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/UCBrowser.lpx) | UC浏览器去广告 | 奶思 |
+| 航旅纵横去广告 | [Umetrip_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Umetrip_remove_ads.lpx) | 航旅纵横去广告 | kelee |
+| 微博去广告 | [Weibo_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weibo_remove_ads.lpx) | 微博去广告 | kelee |
+| 微信外部链接解锁 | [Weixin_external_links_unlock.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weixin_external_links_unlock.lpx) |  | kelee |
+| 微信公众号去广告 | [Weixin_Official_Accounts_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Weixin_Official_Accounts_remove_ads.lpx) | 微信公众号去广告 | kelee |
+| 微信小程序去广告 | [WexinMiniPrograms_Remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/WexinMiniPrograms_Remove_ads.lpx) | 微信小程序去广告 | kelee |
+| 金山文档去广告 | [WPS_Documents_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/WPS_Documents_remove_ads.lpx) | 金山文档去广告 | kelee |
+| 下厨房去广告 | [XiaChuFang_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/XiaChuFang_remove_ads.lpx) | 下厨房去广告 | kelee |
+| 小黑盒去广告 | [XiaoHeiHe_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/XiaoHeiHe_remove_ads.lpx) | 小黑盒去广告 | kelee |
+| 小红书 | [Xiaohongshu.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Xiaohongshu.lpx) |  | 奶思 |
+| 喜马拉雅去广告 | [Ximalaya.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Ximalaya.lpx) | 喜马拉雅去广告 | 奶思 |
+| YouTube去广告 | [YouTube_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTube_remove_ads.lpx) | YouTube去广告 | kelee |
+| YouTube双语翻译 | [YouTubeSubtitlesTranslation.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTubeSubtitlesTranslation.lpx) |  | kelee |
+| 知乎去广告 | [Zhihu_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Zhihu_remove_ads.lpx) | 知乎去广告 | kelee |
 
 ## 二、仓库全部规则
 
-`rules/` 共 **28 条**：iPhone Loon 正在用的 17 条（AI 原有 + 本次补入 16 条），加上此前精选的可选规则 11 条。⚠️ 可选规则与正在用的多有重叠，表中已注明二选一关系，不要叠加同类。
+`rules/` 共 **28 条**。⚠️ 部分规则多有重叠，表中已注明二选一关系，不要叠加同类。
 
 | 规则 | 文件 | 条数 | 用途 | 建议策略 | 来源 |
 |---|---|---:|---|---|---|
 | AdvertisingLite | [AdvertisingLite.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AdvertisingLite.list) | 376 | 轻量广告拦截，与 Advertising.lsr/秋风去广告勿全开 | REJECT | mingforge |
-| AI | [AI.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AI.lsr) | 245 | AI 服务分流（iPhone Loon 正在用） | 美国节点 | kelee |
+| AI | [AI.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AI.lsr) | 245 | AI 服务分流 | 美国节点 | kelee |
 | AppleCDN | [AppleCDN.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AppleCDN.list) | 58 | Apple CDN 下载分流，与 Apple.lsr 二选一 | 直连/自选 | mingforge |
 | BiliBili | [BiliBili.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/BiliBili.list) | 134 | 哔哩哔哩单独分流 | 直连/自选 | mingforge |
-| BlockHttpDNS | [BlockHttpDNS.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/BlockHttpDNS.list) | 63 | 拦截 HTTPDNS，与已装 HTTPDNS 拦截器插件二选一 | REJECT | mingforge |
+| BlockHttpDNS | [BlockHttpDNS.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/BlockHttpDNS.list) | 63 | 拦截 HTTPDNS，与 HTTPDNS 拦截器插件二选一 | REJECT | mingforge |
 | ChinaMedia | [ChinaMedia.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ChinaMedia.list) | 453 | 国内流媒体分流，与 CNMedia.lsr 二选一 | 直连/国内媒体 | mingforge |
 | Disney | [Disney.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Disney.list) | 262 | Disney+ 分流 | 流媒体策略组 | mingforge |
 | GEOIP_CN | [GEOIP_CN.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/GEOIP_CN.lsr) | 1 | 中国 IP 直连（GEOIP,CN） | DIRECT | Tartarus2014 |
@@ -135,11 +119,9 @@
 | 网盘站点 | [PanVod.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/PanVod.lsr) | 52 | 网盘站点直连 | DIRECT | eulac-dev |
 | 苹果服务 | [Apple.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Apple.lsr) | 20 | Apple 服务分流 | 苹果服务 | Tartarus2014 |
 
-注意：Tailscale 务必走 DIRECT；BlockHttpDNS 规则与已装 HTTPDNS 拦截器插件二选一；AdvertisingLite 与 Advertising/秋风去广告勿全开；GlobalAI 与 AI.lsr 二选一；GlobalMedia 与油管/奈飞等单项媒体规则二选一。
-
-
+注意：Tailscale 务必走 DIRECT；BlockHttpDNS 规则与 HTTPDNS 拦截器插件二选一；AdvertisingLite 与 Advertising/秋风去广告勿全开；GlobalAI 与 AI.lsr 二选一；GlobalMedia 与油管/奈飞等单项媒体规则二选一。
 
 ## 三、脚本
 
 - `scripts/`：插件引用的脚本共 81 个，插件内链接全部指向本仓库，不依赖外部脚本源。
-- 插件注释统一格式：首行来源、`#!name=名称【自用】`、`#!desc=【自用精选·来源】功能`，并保留原作者与 homepage。
+- 插件注释统一格式：首行来源、`#!name=名称`、`#!desc=【精选·来源】功能`，并保留原作者与 homepage。

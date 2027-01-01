@@ -1,14 +1,14 @@
 # CamScanner (Loon, upstream axtyet/script-silo)
-#!name=CamScanner【自用】
-#!desc=【自用精选·上游】CamScanner
+#!name=CamScanner
+#!desc=【精选·上游】CamScanner
 #!author=上游
 #!homepage=https://github.com/axtyet/script-silo
 #!icon=https://raw.githubusercontent.com/axtyet/script-silo/main/icons/AdBlock.png
 #!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/CamScanner.plugin
-#!tag=自用
+#!tag=去广告
 #!loon_version=3.5.1(998)
 #!date=2027-01-01
-# 自用精选：源自 上游（https://github.com/axtyet/script-silo），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 上游（https://github.com/axtyet/script-silo），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 ﻿#!name=扫描全能王
 

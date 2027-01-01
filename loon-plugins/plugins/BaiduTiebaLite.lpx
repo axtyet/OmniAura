@@ -1,6 +1,6 @@
 # 百度贴吧 (Loon, upstream app2smile/rules)
-#!name=贴吧去广告【自用】
-#!desc=【自用精选·app2smile】20260106;开屏广告;推荐和吧内帖子列表的直播及广告;详情页直播/关联商品/广告;看图模式广告;首页和帖子详情页右下角悬浮广告;部分吧内的置顶/最新中间的广告/head图片广告/head直播
+#!name=贴吧去广告
+#!desc=【精选·app2smile】20260106;开屏广告;推荐和吧内帖子列表的直播及广告;详情页直播/关联商品/广告;看图模式广告;首页和帖子详情页右下角悬浮广告;部分吧内的置顶/最新中间的广告/head图片广告/head直播
 #!openUrl=https://github.com/app2smile/rules
 #!author=app2smile
 #!homepage=https://github.com/app2smile/rules
@@ -8,7 +8,7 @@
 #!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduTiebaLite.lpx
 #!tag=去广告
 #!date=2026-01-06
-# 自用精选：源自 app2smile/rules，原作者 app2smile；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 app2smile/rules，原作者 app2smile；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 per_filter_video_thread = select,"0","1",tag=推荐页不展示视频贴,desc=设置为1则推荐页不展示视频贴
