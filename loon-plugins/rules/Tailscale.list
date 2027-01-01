@@ -1,0 +1,9 @@
+# NAME: tailscale
+# AUTHOR: mingforge
+# REPO: https://github.com/mingforge/ios-rules
+# 自用精选（mingforge）：源自 mingforge/ios-rules rule/Extra/Loon/T/tailscale/tailscale.list
+# 用途：Tailscale 域名直连分流；与局域网规则不完全重叠；务必走 DIRECT，勿走代理；建议策略：DIRECT
+# NOTE: no main-directory service existed for this app; kept in the Extra layer (rule/Extra/) so the main directories stay browsable. QX policy defaults to Proxy (see rule/MANIFEST.md).
+DOMAIN-SUFFIX,tailscale.com
+DOMAIN-SUFFIX,tailscale.io
+DOMAIN-SUFFIX,ts.net

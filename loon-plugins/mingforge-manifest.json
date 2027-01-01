@@ -1,0 +1,265 @@
+{
+  "comment": "mingforge 精选（自用）清单：只补现有插件/远程规则缺口，不与已装 kelee 等重复。同步脚本 .github/scripts/sync_mingforge.py 只更新本清单内文件；增删精选先改本清单。插件原作者署名与 homepage 保留上游头部，脚本全部收进 loon-plugins/scripts/ 并改指本仓库。",
+  "plugins": [
+    {
+      "icon_repo": null,
+      "name": "南方航空去广告【自用】",
+      "purpose": "南航 App 去广告（主屏保留应用，此前无插件）",
+      "source": "rewrite/Loon/南方航空.lpx",
+      "target": "loon-plugins/plugins/ChinaSouthernAirlines.lpx"
+    },
+    {
+      "icon_repo": null,
+      "name": "爱奇艺去广告【自用】",
+      "purpose": "爱奇艺去广告（规则+重写+脚本，补视频站缺口）",
+      "source": "rewrite/Loon/爱奇艺.lpx",
+      "target": "loon-plugins/plugins/iQIYI.lpx"
+    },
+    {
+      "icon_repo": null,
+      "name": "芒果TV去广告【自用】",
+      "purpose": "芒果TV 去广告（规则+重写+脚本，补视频站缺口）",
+      "source": "rewrite/Loon/芒果TV.lpx",
+      "target": "loon-plugins/plugins/MangoTV.lpx"
+    },
+    {
+      "icon_repo": "icons/douban.png",
+      "name": "豆瓣去广告【自用】",
+      "purpose": "豆瓣去广告（猫源豆瓣找片常用，此前无插件）",
+      "source": "rewrite/Loon/豆瓣.lpx",
+      "target": "loon-plugins/plugins/Douban.lpx"
+    },
+    {
+      "icon_repo": "icons/Tieba.png",
+      "name": "贴吧 Lite【自用】",
+      "purpose": "贴吧精简净化+自动签到（nekosayax 版，开关细；不用签到可在插件参数关）",
+      "source": "rewrite/Loon/百度贴吧-nekosayax.lpx",
+      "target": "loon-plugins/plugins/BaiduTiebaLite.lpx"
+    },
+    {
+      "icon_repo": null,
+      "name": "起点读书去广告【自用】",
+      "purpose": "起点读书去广告（阅读类补缺口，番茄/七猫已有）",
+      "source": "rewrite/Loon/起点读书.lpx",
+      "target": "loon-plugins/plugins/QiDianReading.lpx"
+    },
+    {
+      "icon_repo": "icons/Himalaya.png",
+      "name": "喜马拉雅去广告【自用】",
+      "purpose": "喜马拉雅去广告（规则+重写）",
+      "source": "rewrite/Loon/喜马拉雅.lpx",
+      "target": "loon-plugins/plugins/Ximalaya.lpx"
+    },
+    {
+      "icon_repo": "icons/meituan.png",
+      "name": "美团外卖去广告【自用】",
+      "purpose": "美团外卖全场景去广告（杏九版，含独立开关）",
+      "source": "rewrite/Loon/美团外卖-xingjiu29.lpx",
+      "target": "loon-plugins/plugins/MeituanWaimai.lpx"
+    },
+    {
+      "icon_repo": "icons/ALiYun.png",
+      "name": "阿里云盘去广告【自用】",
+      "purpose": "阿里云盘去广告（猫源网盘常用）",
+      "source": "rewrite/Loon/阿里云盘.lpx",
+      "target": "loon-plugins/plugins/AlibabaCloudDrive.lpx"
+    },
+    {
+      "icon_repo": null,
+      "name": "天翼云盘去广告【自用】",
+      "purpose": "天翼云盘去广告（猫源网盘常用）",
+      "source": "rewrite/Loon/天翼云盘.lpx",
+      "target": "loon-plugins/plugins/TianYiCloudDrive.lpx"
+    },
+    {
+      "icon_repo": null,
+      "name": "中国移动云盘去广告【自用】",
+      "purpose": "中国移动云盘去广告（规则+重写）",
+      "source": "rewrite/Loon/中国移动云盘.lpx",
+      "target": "loon-plugins/plugins/ChinaMobileCloudDrive.lpx"
+    },
+    {
+      "icon_repo": null,
+      "name": "PikPak去广告【自用】",
+      "purpose": "PikPak 去广告（猫源网盘常用；与 PikPak 分流规则配套）",
+      "source": "rewrite/Loon/pikpak.lpx",
+      "target": "loon-plugins/plugins/PikPak.lpx"
+    },
+    {
+      "icon_repo": null,
+      "name": "迅雷去广告【自用】",
+      "purpose": "迅雷去广告（规则+重写，猫源网盘常用）",
+      "source": "rewrite/Loon/迅雷.lpx",
+      "target": "loon-plugins/plugins/Thunder.lpx"
+    },
+    {
+      "icon_repo": "icons/douyu.png",
+      "name": "斗鱼去广告【自用】",
+      "purpose": "斗鱼去广告+直播间/动态/分区/我的页精简+屏蔽 P2P（nekosayax 版）",
+      "source": "rewrite/Loon/斗鱼直播-nekosayax.lpx",
+      "target": "loon-plugins/plugins/DouyuLive.lpx"
+    },
+    {
+      "icon_repo": "icons/smzdm.png",
+      "name": "什么值得买去广告【自用】",
+      "purpose": "什么值得买去广告（规则+重写+脚本）",
+      "source": "rewrite/Loon/什么值得买.lpx",
+      "target": "loon-plugins/plugins/SMZDM.lpx"
+    },
+    {
+      "icon_repo": "icons/ITHome.png",
+      "name": "IT之家去广告【自用】",
+      "purpose": "IT之家去广告（脚本净化）",
+      "source": "rewrite/Loon/IT之家.lpx",
+      "target": "loon-plugins/plugins/ITHome.lpx"
+    }
+  ],
+  "rules": [
+    {
+      "name": "GlobalAI",
+      "overlap": "与自有 AI 规则（245 条）重叠：二选一替代/可选，不要叠加",
+      "policy": "AI 策略组",
+      "purpose": "全球 AI 服务分流（922 条级）",
+      "source": "rule/Loon/GlobalAI/GlobalAI.list",
+      "target": "loon-plugins/rules/GlobalAI.list"
+    },
+    {
+      "name": "GlobalMedia",
+      "overlap": "与现有油管/奈飞/巴哈/国内媒体重叠：可选总集，装它可考虑停用单项",
+      "policy": "流媒体策略组",
+      "purpose": "全球流媒体分流总集",
+      "source": "rule/Loon/GlobalMedia/GlobalMedia.list",
+      "target": "loon-plugins/rules/GlobalMedia.list"
+    },
+    {
+      "name": "ChinaMedia",
+      "overlap": "与现有国内媒体重叠：替代/可选",
+      "policy": "直连或国内媒体策略组",
+      "purpose": "国内流媒体分流",
+      "source": "rule/Loon/ChinaMedia/ChinaMedia.list",
+      "target": "loon-plugins/rules/ChinaMedia.list"
+    },
+    {
+      "name": "BiliBili",
+      "overlap": "国内媒体可能已含：需要单拆 B 站策略时再装",
+      "policy": "直连/自选",
+      "purpose": "哔哩哔哩单独分流",
+      "source": "rule/Loon/BiliBili/BiliBili.list",
+      "target": "loon-plugins/rules/BiliBili.list"
+    },
+    {
+      "name": "Disney",
+      "overlap": "GlobalMedia 已含：二选一",
+      "policy": "流媒体策略组",
+      "purpose": "Disney+ 分流（此前无单项）",
+      "source": "rule/Loon/Disney/Disney.list",
+      "target": "loon-plugins/rules/Disney.list"
+    },
+    {
+      "name": "Spotify",
+      "overlap": "GlobalMedia 可能已含：二选一",
+      "policy": "流媒体/自选",
+      "purpose": "Spotify 分流（此前无单项）",
+      "source": "rule/Loon/Spotify/Spotify.list",
+      "target": "loon-plugins/rules/Spotify.list"
+    },
+    {
+      "name": "PikPak",
+      "overlap": "与现有网盘规则部分重叠：需单拆 PikPak 时装",
+      "policy": "网盘策略组",
+      "purpose": "PikPak 分流（与 PikPak 插件配套）",
+      "source": "rule/Loon/PikPak/PikPak.list",
+      "target": "loon-plugins/rules/PikPak.list"
+    },
+    {
+      "name": "Tailscale",
+      "overlap": "与局域网规则不完全重叠；务必走 DIRECT，勿走代理",
+      "policy": "DIRECT",
+      "purpose": "Tailscale 域名直连分流",
+      "source": "rule/Extra/Loon/T/tailscale/tailscale.list",
+      "target": "loon-plugins/rules/Tailscale.list"
+    },
+    {
+      "name": "AppleCDN",
+      "overlap": "与现有苹果规则重叠：替代/可选，下载慢时再试",
+      "policy": "直连/自选",
+      "purpose": "Apple CDN 下载加速分流",
+      "source": "rule/Loon/AppleCDN/AppleCDN.list",
+      "target": "loon-plugins/rules/AppleCDN.list"
+    },
+    {
+      "name": "BlockHttpDNS",
+      "overlap": "与已装 HTTPDNS 拦截器插件功能重复：二选一，勿叠加",
+      "policy": "REJECT",
+      "purpose": "拦截 HTTPDNS（规则版）",
+      "source": "rule/Loon/BlockHttpDNS/BlockHttpDNS.list",
+      "target": "loon-plugins/rules/BlockHttpDNS.list"
+    },
+    {
+      "name": "AdvertisingLite",
+      "overlap": "与去广告远程规则（969 条）及广告联盟插件重叠：三者勿全开",
+      "policy": "REJECT",
+      "purpose": "轻量广告域名拦截",
+      "source": "rule/Loon/AdvertisingLite/AdvertisingLite.list",
+      "target": "loon-plugins/rules/AdvertisingLite.list"
+    }
+  ],
+  "scripts": {
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/Meituan_Waimai.js": "Meituan_Waimai.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/adrive/adrive.js": "mingforge-adrive.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/cnftp.js": "mingforge-cnftp.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/ithome/ithome.js": "mingforge-ithome.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/ordiluna-douyu-config.js": "ordiluna-douyu-config.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/ordiluna-tieba-loon-proto.js": "ordiluna-tieba-loon-proto.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/ordiluna-tieba-loon-settings.js": "ordiluna-tieba-loon-settings.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/qidian-app2smile.js": "qidian-app2smile.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/smzdm/Smzdm.js": "Smzdm.js",
+    "https://raw.githubusercontent.com/mingforge/ios-rules/main/scripts/smzdm/smzdm_ads.js": "smzdm_ads.js",
+    "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/json.js": "tieba-lite-json.js",
+    "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/loon/sign.js": "tieba-lite-sign.js"
+  },
+  "self_raw_base": "https://raw.githubusercontent.com/axtyet/script-silo/main",
+  "skipped": [
+    "Ai.list：与 GlobalAI 二选一，取覆盖更全的 GlobalAI",
+    "百度贴吧（奶思版）/斗鱼直播（奶思版）/美团&美团外卖（奶思版）：同应用已有更强的 nekosayax/杏九版，不重复收",
+    "优酷：script-silo 已有杏九版 Youku.plugin，不重复",
+    "与已装 kelee 插件同应用的（淘宝/京东/拼多多/微博/知乎/小红书/QQ音乐/网易云/夸克/UC/百度地图/番茄/七猫/12306/滴滴/高德/薄荷等）：不重复收"
+  ],
+  "upstream_branch": "main",
+  "upstream_raw_base": "https://raw.githubusercontent.com/mingforge/ios-rules/main",
+  "upstream_repo": "mingforge/ios-rules",
+  "existing_loon_plugins": [
+    {
+      "name": "百度地图去广告【自用】",
+      "target": "loon-plugins/plugins/BaiduMap.lpx",
+      "source": "xingjiu29/BaiduMap",
+      "scripts": [
+        "loon-plugins/scripts/BaiduMap.js"
+      ]
+    },
+    {
+      "name": "bilibiliEx【自用】",
+      "target": "loon-plugins/plugins/bilibiliEx.lpx",
+      "source": "nekosayax/bilibiliEx",
+      "scripts": [
+        "loon-plugins/scripts/bilibiliEx-request.js",
+        "loon-plugins/scripts/bilibiliEx-response.js",
+        "loon-plugins/scripts/bilibiliEx-settings.js"
+      ]
+    },
+    {
+      "name": "资源解析器【自用】",
+      "target": "loon-plugins/plugins/loon_resource_parser.lpx",
+      "source": "mc2u/Loon",
+      "scripts": [
+        "loon-plugins/scripts/loon_resource_parser.js"
+      ]
+    },
+    {
+      "name": "秋风去广告【自用】",
+      "target": "loon-plugins/plugins/AWAvenue-Ads-Rule.lpx",
+      "source": "TG-Twilight/AWAvenue-Ads-Rule",
+      "scripts": []
+    }
+  ]
+}

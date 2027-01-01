@@ -1,0 +1,41 @@
+# mingforge 精选（自用）定期同步 workflow 模板
+# 手动启用步骤：把本文件复制为 .github/workflows/sync-mingforge.yml 并推送
+# （Muse 的 GitHub App 无 Workflows 权限，不能代放 .github/workflows/）。
+# 启用后每周一 11:17（Asia/Shanghai）自动从 mingforge/ios-rules 拉取清单
+# （loon-plugins/mingforge-manifest.json）内插件/规则/脚本，改写头部与脚本
+# 链接后提交；也可在 Actions 页手动 Run workflow。无变化时不提交。
+name: Sync mingforge curated
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # 每周一 03:17 UTC = 11:17 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-mingforge
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Sync mingforge curated plugins/rules/scripts
+        run: python3 .github/scripts/sync_mingforge.py --update-readme
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add loon-plugins
+          if git diff --cached --quiet; then
+            echo "mingforge 精选无变化"
+          else
+            git commit -m "mingforge 精选同步（自用）"
+            git push
+          fi

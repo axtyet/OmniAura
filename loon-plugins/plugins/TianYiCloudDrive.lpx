@@ -1,0 +1,21 @@
+# 天翼云盘 (Loon, upstream-native fmz200/wool_scripts)
+#!name=天翼云盘去广告【自用】
+#!desc=【自用精选·mingforge】某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/TianYiCloudDrive.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/TianYiCloudDrive.lpx
+#!date=2026-11-11 21:17:23
+#!tg-channel=https://t.me/inaisi
+# 自用精选：源自 mingforge/ios-rules rewrite/Loon/天翼云盘.lpx，原作者见 #!author；引用脚本已收进本仓库 loon-plugins/scripts/。
+
+#############################################
+
+
+[Rewrite]
+# 感谢【All in 梭哈】分享
+request if ${url} ~= /^https?:\/\/api\.cloud\.189\.cn\/guns\/(img\/recommendedPosition|getOpenscreenBanners)/i then reject_dict(200)
+
+
+[MITM]
+hostname = api.cloud.189.cn

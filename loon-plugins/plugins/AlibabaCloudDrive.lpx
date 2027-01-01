@@ -1,0 +1,29 @@
+# 阿里云盘 (Loon, upstream-native fmz200/wool_scripts)
+#!name=阿里云盘去广告【自用】
+#!desc=【自用精选·mingforge】某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://raw.githubusercontent.com/axtyet/script-silo/main/icons/ALiYun.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AlibabaCloudDrive.lpx
+#!date=2026-11-11 21:17:23
+#!tg-channel=https://t.me/inaisi
+# 自用精选：源自 mingforge/ios-rules rewrite/Loon/阿里云盘.lpx，原作者见 #!author；引用脚本已收进本仓库 loon-plugins/scripts/。
+
+#############################################
+
+
+[Argument]
+alyp_enable = switch,true,false,tag=阿里云盘-脚本开关
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle/i then reject_dict(200)
+
+
+[Script]
+response if ${url} ~= /^https:\/\/api\.alipan\.com\/apps\/v2\/users\/home\/(news|widgets)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/mingforge-adrive.js") with enable=${alyp_enable}, tag="阿里云盘", timeout=60, requires_body=true
+response if ${url} ~= /^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/mingforge-adrive.js") with enable=${alyp_enable}, tag="阿里云盘", timeout=60, requires_body=true
+
+
+[MITM]
+hostname = api.alipan.com, member.alipan.com
