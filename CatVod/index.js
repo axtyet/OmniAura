@@ -444,9 +444,24 @@ box-shadow:0 6px 20px rgba(227,179,65,.32),inset 0 1px 0 rgba(255,255,255,.5)}
 .card{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:12px 0;position:relative;box-shadow:var(--shadow);
 transition:border-color .25s ease,transform .15s ease}
-#cards .card{cursor:pointer}
-#cards .card:active{transform:scale(.985);border-color:var(--gold-dim)}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cards .card{cursor:pointer;margin:0;padding:15px 14px 13px;min-height:126px;display:flex;flex-direction:column}
+#cards .card:active{transform:scale(.975);border-color:var(--gold-dim)}
+#cards .card h3{margin:10px 0 3px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cards .card p{font-size:12px;line-height:1.5;color:var(--faint);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card h3{margin:0 96px 6px 0;font-size:18px;font-weight:650;letter-spacing:.01em}
+.avatar{width:40px;height:40px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;
+font-size:16px;font-weight:750;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.cardfoot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between}
+.cardfoot .chev{color:var(--faint);font-size:17px;line-height:1}
+#cards .badge{position:static;padding:3px 10px;font-size:11.5px}
+.badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.panhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.panhead .btn{margin-top:2px;min-height:38px;padding:8px 15px;border-radius:12px;font-size:13.5px;flex:none}
+.progress{height:6px;border-radius:99px;background:rgba(148,175,220,.16);overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),#35d99a);transition:width .45s ease}
+.progresslbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-top:7px}
+.progresslbl b{color:var(--gold2);font-weight:650}
 .card p{margin:0;color:var(--sub);font-size:14px;line-height:1.65}
 .badge{position:absolute;top:16px;right:16px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600;
 border:1px solid rgba(227,179,65,.4);color:var(--gold2);background:rgba(227,179,65,.08)}
@@ -461,7 +476,29 @@ padding:14px 20px calc(28px + env(safe-area-inset-bottom));max-height:92vh;overf
 box-shadow:0 -18px 50px rgba(0,0,0,.55);animation:sheetUp .38s cubic-bezier(.32,.9,.35,1) both}
 .sheet:before{content:'';display:block;width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 16px}
 @keyframes sheetUp{from{transform:translateY(56px);opacity:.4}to{transform:none;opacity:1}}
-.sheet h3{margin:0 44px 14px 0;font-size:21px;font-weight:700}
+.sheet h3{margin:0;font-size:20px;font-weight:700}
+.sheethead{display:flex;align-items:center;gap:13px;margin-bottom:16px;padding-right:42px}
+.sheethead .avatar{width:46px;height:46px;border-radius:15px;font-size:18px}
+.sheethead .sub{color:var(--sub);font-size:13px;margin-top:2px}
+.secttl{font-size:13px;font-weight:650;color:var(--gold2);letter-spacing:.08em;margin:20px 0 10px}
+.loginbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.loginbtns .btn{margin-top:0;min-height:50px}
+.loginbtns .btn:only-child{grid-column:1/-1}
+.actionbar{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom));margin:22px -20px calc(-28px - env(safe-area-inset-bottom));
+padding:12px 20px calc(16px + env(safe-area-inset-bottom));display:flex;gap:10px;
+background:rgba(16,26,46,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.actionbar .btn{margin-top:0;min-height:52px;font-size:16px}
+.actionbar #sheetSave{flex:2}.actionbar #sheetClear{flex:1}
+.status .srow{display:flex;align-items:center;gap:9px;padding:5px 0}
+.status .srow+.srow{border-top:1px solid rgba(148,175,220,.10)}
+.status .dot{width:8px;height:8px;border-radius:50%;flex:none;background:rgba(148,175,220,.4)}
+.status .dot.ok{background:#35d99a;box-shadow:0 0 8px rgba(53,217,154,.7)}
+.status .srow .grow{flex:1;min-width:0}
+.status .srow .meta{color:var(--faint);font-size:12.5px;flex:none}
+.keychip{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--faint);font-weight:500;margin-left:6px}
+.acctbox{background:rgba(10,18,34,.65);border:1px solid var(--line);border-radius:16px;padding:4px 15px 15px;margin-top:12px}
+.acctbox .btn{width:100%}
+#sheetLinks{margin-top:12px}#sheetLinks .btn{width:100%;margin-top:0;min-height:44px}
 .x{position:absolute;top:20px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
 background:rgba(255,255,255,.06);color:var(--sub);font-size:15px;cursor:pointer;transition:all .2s}
 .x:active{transform:scale(.92);color:#fff}
@@ -484,7 +521,7 @@ box-shadow:0 12px 32px rgba(227,179,65,.4);transition:all .3s cubic-bezier(.32,.
 .toast.on{opacity:1;transform:translate(-50%,0)}
 a.btn{text-decoration:none}
 .qrbox{text-align:center;background:rgba(10,18,34,.65);border:1px solid var(--line);border-radius:16px;padding:18px 14px;margin:14px 0}
-.qrbox img{width:220px;height:220px;max-width:80vw;background:#fff;border-radius:14px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.qrbox .btn{margin-top:14px}.qrbox img{width:220px;height:220px;max-width:80vw;background:#fff;border-radius:14px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
 .siterow{display:flex;align-items:center;justify-content:space-between;gap:12px;
 border-top:1px solid rgba(148,175,220,.10);padding:8px 2px}
 .siterow:first-child{border-top:0}
@@ -520,10 +557,12 @@ color:var(--txt);padding:13px 14px;font-size:15px;outline:none;transition:border
 </div>
 
 <section class="panel on" id="p-pan">
-<div class="head"><h2>\u7F51\u76D8\u767B\u5F55</h2><p>Cookie\u3001TV Token \u548C\u767B\u5F55\u72B6\u6001\u3002\u51ED\u636E\u53EA\u4FDD\u5B58\u5728\u672C\u673A App \u5185\uFF0C\u4E0D\u4E0A\u4F20\u3002</p>
-<button class="btn" id="refresh">\u5237\u65B0\u72B6\u6001</button></div>
+<div class="head"><div class="panhead"><div><h2>\u7F51\u76D8\u767B\u5F55</h2><p>\u51ED\u636E\u53EA\u4FDD\u5B58\u5728\u672C\u673A App \u5185\uFF0C\u4E0D\u4E0A\u4F20\u3002</p></div>
+<button class="btn" id="refresh">\u21BB \u5237\u65B0</button></div>
+<div class="progress"><i id="panProgress" style="width:0%"></i></div>
+<div class="progresslbl"><span id="panSummary">\u52A0\u8F7D\u4E2D\u2026</span><span>\u70B9\u5361\u7247\u767B\u5F55 / \u7F16\u8F91</span></div></div>
 <div id="cards"></div>
-<p class="tip">\u70B9\u5361\u7247\u586B\u5199 Cookie/Token\u3002\u4E5F\u53EF\u4EE5\u5728\u2699\uFE0F \u914D\u7F6E | \u4E2D\u5FC3\u7AD9\u7684\u641C\u7D22\u6846\u8F93\u5165\u300C\u5B57\u6BB5\u540D=\u503C\u300D\u4FDD\u5B58\uFF0C\u5982 quark_cookie=xxxx\u3002</p>
+<p class="tip">\u4E5F\u53EF\u4EE5\u5728\u2699\uFE0F \u914D\u7F6E | \u4E2D\u5FC3\u7AD9\u7684\u641C\u7D22\u6846\u8F93\u5165\u300C\u5B57\u6BB5\u540D=\u503C\u300D\u4FDD\u5B58\uFF0C\u5982 quark_cookie=xxxx\u3002</p>
 </section>
 
 <section class="panel" id="p-site">
@@ -565,14 +604,17 @@ color:var(--txt);padding:13px 14px;font-size:15px;outline:none;transition:border
 </div>
 
 <div class="mask" id="mask"><div class="sheet sheetwrap">
-<button class="x" id="closeSheet">\u2715</button><h3 id="sheetTitle"></h3>
+<button class="x" id="closeSheet">\u2715</button>
+<div class="sheethead"><div class="avatar" id="sheetAvatar">\u76D8</div>
+<div><h3 id="sheetTitle"></h3><div class="sub" id="sheetSub"></div></div></div>
 <div class="status" id="sheetStatus"></div>
 <div id="sheetQr"></div>
+<div class="secttl">\u624B\u52A8\u586B\u5199</div>
 <div id="sheetFields"></div>
-<div class="row"><button class="btn gold" id="sheetSave">\u4FDD\u5B58</button>
-<button class="btn red" id="sheetClear">\u6E05\u9664</button></div>
-<div class="row" id="sheetLinks"></div>
+<div id="sheetLinks"></div>
 <p class="tip">\u8F93\u5165\u6846\u7559\u7A7A\u8868\u793A\u4E0D\u4FEE\u6539\u8BE5\u9879\uFF1B\u4FDD\u5B58\u540E\u4F1A\u56DE\u8BFB\u786E\u8BA4\u72B6\u6001\u3002</p>
+<div class="actionbar"><button class="btn red" id="sheetClear">\u6E05\u9664</button>
+<button class="btn gold" id="sheetSave">\u4FDD\u5B58</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -622,15 +664,27 @@ function req(method,path,body){
 function cardConfigured(c){
   return c.fields.some(function(f){return state.fields[f.key]&&state.fields[f.key].configured});
 }
+var PAN_STYLE={ali:['\u963F','linear-gradient(145deg,#ff8a3d,#e85d04)'],quark:['\u5938','linear-gradient(145deg,#4d7cff,#2743c7)'],
+uc:['UC','linear-gradient(145deg,#ff9f2e,#e56b00)'],115:['115','linear-gradient(145deg,#37b6ff,#1463c3)'],
+baidu:['\u767E','linear-gradient(145deg,#4d8dff,#1f4fd8)'],tianyi:['\u5929','linear-gradient(145deg,#2ec5b6,#0e7c86)'],
+123:['123','linear-gradient(145deg,#8b6cf0,#5a35c9)'],pikpak:['P','linear-gradient(145deg,#ffb03a,#e07b00)'],
+xunlei:['\u8FC5','linear-gradient(145deg,#3d9be9,#155eaa)'],guangya:['\u5149','linear-gradient(145deg,#f2c14e,#c98a12)']};
+function panAvatar(c){var st=PAN_STYLE[c.pan]||[c.name.slice(0,1),'linear-gradient(145deg,#5b7db1,#33496e)'];
+  return {ch:st[0],bg:st[1],size:st[0].length>2?'12px':''}}
 function render(){
-  var html='';
+  var html='';var doneN=0;
   DATA.cards.forEach(function(c,i){
-    var ok=cardConfigured(c);
+    var ok=cardConfigured(c);if(ok)doneN++;
     var shared=ok&&c.fields.every(function(f){var st=state.fields[f.key];return !st||!st.configured||st.source==='shared'});
-    html+='<div class="card" data-i="'+i+'"><span class="badge'+(ok?' ok':'')+'">'+(ok?(shared?'\u5DF2\u914D\u7F6E\xB7\u5171\u4EAB':'\u5DF2\u914D\u7F6E'):'\u672A\u914D\u7F6E')+
-      '</span><h3>'+c.name+'</h3><p>'+c.desc+'</p></div>';
+    var av=panAvatar(c);
+    html+='<div class="card" data-i="'+i+'"><div class="avatar" style="background:'+av.bg+(av.size?';font-size:'+av.size:'')+'">'+av.ch+'</div>'+
+      '<h3>'+c.name+'</h3><p>'+c.desc+'</p>'+
+      '<div class="cardfoot"><span class="badge'+(ok?' ok':'')+'"><i></i>'+(ok?(shared?'\u5DF2\u914D\u7F6E\xB7\u5171\u4EAB':'\u5DF2\u914D\u7F6E'):'\u672A\u914D\u7F6E')+
+      '</span><span class="chev">\u203A</span></div></div>';
   });
   $('cards').innerHTML=html;
+  var ps=$('panSummary');if(ps)ps.innerHTML='\u5DF2\u914D\u7F6E <b>'+doneN+' / '+DATA.cards.length+'</b> \u4E2A\u7F51\u76D8';
+  var pp=$('panProgress');if(pp)pp.style.width=(DATA.cards.length?Math.round(doneN/DATA.cards.length*100):0)+'%';
   Array.prototype.forEach.call(document.querySelectorAll('#cards .card'),function(el){
     el.onclick=function(){openSheet(DATA.cards[+el.getAttribute('data-i')])};
   });
@@ -908,7 +962,7 @@ function showQrCredentials(creds){
   });
   $('sheetQr').innerHTML='<div class="qrbox"><div class="qrstat">\u2705 \u626B\u7801\u767B\u5F55\u6210\u529F, \u5DF2\u83B7\u53D6 '+
     keys.join('\u3001')+'</div>'+
-    keys.map(function(k){return '<button class="btn blue" data-copy="'+k+'">\u590D\u5236 '+k+'</button> '}).join('')+'</div>';
+    keys.map(function(k){return '<button class="btn blue" data-copy="'+k+'" style="margin:12px 4px 0">\u590D\u5236 '+k+'</button>'}).join('')+'</div>';
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){
     b.onclick=function(){copyText(creds[b.getAttribute('data-copy')]||'')}});
   toast('\u626B\u7801\u6210\u529F');
