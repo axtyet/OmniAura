@@ -11,7 +11,7 @@
 #!icon=https://hub.kelee.one/icons/app/smzdm.png
 #!date=2026-10-02 13:57:49
 #!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SMZDM.lpx
-# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/Kelee/lpx/smzdm_remove_ads.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 # 广告下发

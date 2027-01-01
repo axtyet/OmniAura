@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.x"
       - name: Sync mingforge curated plugins/rules/scripts
-        run: python3 .github/scripts/sync_mingforge.py --update-readme
+        run: python3 .github/scripts/sync_plugins.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-09-22 00:00:00
 #!type=parser
-# 精选：源自 mc2u（https://github.com/mc2u/Loon），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 mc2u（https://raw.githubusercontent.com/mc2u/Loon/main/Plugins/loon_resource_parser.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 pre = input,"",tag=节点前缀,desc=添加到所有节点名称开头 和去除 Emoji 不冲突

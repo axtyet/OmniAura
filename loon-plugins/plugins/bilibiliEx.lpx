@@ -8,7 +8,7 @@
 #!tag=ツキユキサヤ
 #!loon_version=3.5.1(988)
 #!date=2026-12-30
-# 精选：源自 nekosayax（https://github.com/nekosayax/bilibiliEx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 nekosayax（https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/bilibiliEx.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 过滤推荐页视频流 = switch,true,tag=过滤推荐页视频流

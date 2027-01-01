@@ -9,10 +9,20 @@
 #!loon_version=3.5.1(998)
 #!date=2026-10-16 11:03:37
 #!openUrl=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/QuickSearch/README.md
-# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/Kelee/lpx/QuickSearch.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rewrite]
+# Safari内输入快捷键+空格+搜索关键词快速指定搜索引擎搜索
+# 先进入设置更改Safari默认搜索为DuckDuckGo
 
+# bd=百度搜索
+# bdimg=百度图片搜索
+# gimg=谷歌图片搜索
+# b=Bing搜索
+# wk=维基搜索
+# qm=七麦搜索
+# gh=GitHub搜索
+# 无快捷键则默认使用Google搜索
 
 request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=bd\+([^&]+).+/i as urlMatch then redirect(307, "https://www.baidu.com/s?wd=${urlMatch.1}")
 request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?q=bdimg\+([^&]+).+/i as urlMatch then redirect(307, "https://image.baidu.com/search/index?tn=baiduimage&word=${urlMatch.1}")

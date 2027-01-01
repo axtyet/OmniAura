@@ -11,7 +11,7 @@
 #!openUrl=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 #!system=iOS,iPadOS
 #!system_version=15
-# 精选：源自 上游（https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kokoryh（https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/loon/plugin/bilibili.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 displayUpList=select,"show","hide","auto",tag=动态最常访问,desc=show: 显示；hide: 隐藏；auto: 仅当列表中存在直播状态时显示

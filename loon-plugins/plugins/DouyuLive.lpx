@@ -8,7 +8,7 @@
 #!tag=ツキユキサヤ
 #!loon_version=3.5.1(983)
 #!date=2026-12-19
-# 精选：源自 mingforge（https://codeberg.org/nekosayax），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 mingforge（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/mingforge/rewrite/Loon/%E6%96%97%E9%B1%BC%E7%9B%B4%E6%92%AD-nekosayax.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 隐藏直播间其他页签 = switch,false,tag=隐藏直播间其他页签

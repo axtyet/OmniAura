@@ -8,7 +8,7 @@
 #!tag=节点检测
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
-# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/Kelee/lpx/Node_detection_tool.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Script]
 generic then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/Node_detection_tool-NetworkEntryAndExitQueries.js") with tag="入口落地查询", img_url="globe.asia.australia.system", timeout=10

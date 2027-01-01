@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-12-17 15:05:00
 #!tg-channel=https://t.me/inaisi
-# 精选：源自 mingforge（https://github.com/fmz200/wool_scripts），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 奶思（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/wool_scripts/Loon/plugin/split/partX/Ximalaya.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 ximalaya_hide_vip_enable = switch,true,tag=喜马拉雅-隐藏VIP/SVIP入口,desc=开启时“我的”页面只保留“全部服务”入口并移除SVIP分类 关闭后恢复显示

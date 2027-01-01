@@ -1,0 +1,46 @@
+# 插件库全量上游同步 workflow 模板
+# 手动启用步骤：把本文件复制为 .github/workflows/sync-plugins.yml 并推送
+# （Muse 的 GitHub App 无 Workflows 权限，不能代放 .github/workflows/）。
+# 启用后每周一 11:17（Asia/Shanghai）按 loon-plugins/upstream-manifest.json
+# 从各原作者上游拉取全部插件/规则/脚本，注释统一、脚本链接改指本仓库后提交；
+# 也可在 Actions 页手动 Run workflow。无变化时不提交，单条失败保留旧文件并在日志告警。
+# 后续新收录的插件/规则无需改清单：文件头保留来源注释行（插件
+# 「# 精选：源自 作者（上游raw链接）」、规则「# 来源：作者，上游链接 URL」），
+# 同步脚本会自动发现、写回 upstream-manifest.json 并纳入周同步。
+name: Sync loon plugins upstream
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # 每周一 03:17 UTC = 11:17 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-loon-plugins
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Sync all plugins/rules/scripts from upstream
+        run: python3 .github/scripts/sync_plugins.py
+      - name: Commit if changed
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add loon-plugins
+          if git diff --cached --quiet; then
+            echo "插件库无变化"
+          else
+            git commit -m "插件库上游同步"
+            git push
+          fi

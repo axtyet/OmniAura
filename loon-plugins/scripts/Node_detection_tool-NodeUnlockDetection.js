@@ -1,6 +1,6 @@
 /*
  * 节点解锁查询
- * 感谢并修改自 https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js
+ * 感谢并修改自 https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/KOP-XIAO/Scripts/streaming-ui-check.js
  * 脚本功能：检查节点是否支持Dazn/Discovery/Param/Disney/Netflix/ChatGPT/YouTube解锁服务
  * 原作者：XIAO_KOP  keywos
  * 2025.6.7  修复ChatGPT检测（禁用308重定向） by dcpengx

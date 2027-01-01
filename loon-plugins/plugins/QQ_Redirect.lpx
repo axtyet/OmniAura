@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id444934666
-# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/Kelee/lpx/QQ_Redirect.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rewrite]
 request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/middlem\.html\?pfurl=)(http.*)(&pfuin=.*)/i as urlMatch then redirect(307, "${urlMatch.2}")

@@ -4,7 +4,6 @@
 # 2027-01-01 按 iPhone Loon 当前远程规则补入本仓库，版权归原作者所有。
 # 本地/局域网地址
 # 参考：https://en.wikipedia.org/wiki/Reserved_IP_addresses
-
 # ACL4SSR标志 如没有，代表不是用ACL4SSR规则
 DOMAIN-SUFFIX,acl4.ssr
 

@@ -8,7 +8,7 @@
 #!tag=去广告
 #!loon_version=3.5.3(1014)
 #!date=2027-01-01
-# 精选：源自 mingforge（https://t.me/XinG9102），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 杏九（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/xingjiu29/Meituan-Waimai/Meituan%20Waimai.plugin），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 hide_tab_shenquan = switch, true, tag = 隐藏底栏神券, desc = 隐藏首页底部导航栏神券标签

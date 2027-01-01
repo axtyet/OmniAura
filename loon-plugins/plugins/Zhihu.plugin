@@ -8,7 +8,7 @@
 #!tag=去广告
 #!loon_version=3.5.3(1014)
 #!date=2027-01-01
-# 精选：源自 杏九（https://t.me/XinG9102），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 杏九（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/xingjiu29/Zhihu/Zhihu.plugin），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 homeClub = switch, true, tag = 首页-活动Tab(CLUB), desc = 隐藏首页顶部 CLUB 等活动标签

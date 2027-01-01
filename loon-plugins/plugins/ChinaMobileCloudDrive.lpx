@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-11-11 21:17:23
 #!tg-channel=https://t.me/inaisi
-# 精选：源自 mingforge（https://github.com/fmz200/wool_scripts），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 mingforge（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/mingforge/rewrite/Loon/%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E4%BA%91%E7%9B%98.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN, ad.mcloud.139.com, REJECT

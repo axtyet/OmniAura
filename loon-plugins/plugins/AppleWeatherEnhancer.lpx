@@ -11,7 +11,7 @@
 #!openUrl=https://itunes.apple.com/app/id1069513131
 #!system=iOS, iPadOS, macOS, watchOS
 #!system_version=18
-# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/Kelee/lpx/AppleWeatherEnhancer.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 Weather.Provider=select, "ColorfulClouds", "WeatherKit", "QWeather", tag=[天气]数据源, desc=使用选定的数据源替换天气数据。

@@ -1,6 +1,6 @@
 /* 测试 api
  * 地理位置查询
- * 感谢并修改自https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/geo_location.js
+ * 感谢并修改自https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/KOP-XIAO/Scripts/geo_location.js
  * 脚本功能：检查节点的地理位置
  * 原作者：XIAO_KOP
 */

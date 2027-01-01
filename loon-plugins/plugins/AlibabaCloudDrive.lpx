@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-11-11 21:17:23
 #!tg-channel=https://t.me/inaisi
-# 精选：源自 mingforge（https://github.com/fmz200/wool_scripts），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 奶思（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/wool_scripts/Loon/plugin/split/partA/AlibabaCloudDrive.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 alyp_enable = switch,true,false,tag=阿里云盘-脚本开关

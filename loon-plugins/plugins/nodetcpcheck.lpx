@@ -9,7 +9,7 @@
 #!loon_version=3.5.1(998)
 #!date=2026-07-17
 #!select=MaskIP,false,true
-# 精选：源自 Roddy-D（https://github.com/Roddy-D），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 Roddy-D（https://raw.githubusercontent.com/Roddy-D/Loon_plugins/main/plugin/nodetcpcheck.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN,api.globalping.io,PROXY

@@ -9,16 +9,21 @@
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id564818797
-# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/Kelee/lpx/12306_remove_ads.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
+# 放行规则
 DOMAIN, ad.12306.cn, DIRECT
 
 [Rewrite]
+# 开屏广告、首页头图广告
 response if ${url} ~= /^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$/i then response.json.delete(["materialsList", "advertParam"])
 
 [Script]
+# 移除12306开屏广告
+# http-request ^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ script-path=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/12306_remove_splashscreen_ads.js, requires-body=true, tag=移除12306开屏广告
 
+# 移除12306应用内广告
 request if ${url} ~= /^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/12306_remove_ads.js") with tag="移除12306应用内广告"
 
 [MitM]

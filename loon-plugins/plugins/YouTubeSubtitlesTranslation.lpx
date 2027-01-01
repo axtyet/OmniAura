@@ -10,7 +10,7 @@
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id544007664
 #!system_version=15
-# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/Kelee/lpx/YouTubeSubtitlesTranslation.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 Type=select, "Official", "Translate", tag=字幕类型, desc=请选择要使用的字幕，双语字幕将使用您选择类型呈现。
@@ -19,6 +19,7 @@ ShowOnly=switch, true, false, tag=仅显示“自动翻译”字幕, desc=开启
 Position=select, "Forward", "Reverse", tag=原文字幕位置, desc=原文字幕的显示位置
 
 [Script]
+# YouTube字幕翻译
 request if ${url} ~= /^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player\?(.*)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag="JSON·YouTube播放器请求", requires_body=true
 response if ${url} ~= /^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player\?(.*)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/YouTube_Subtitles_response.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag="JSON·YouTube播放器响应", requires_body=true
 request if ${url} ~= /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\?(.*)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag="Proto·YouTube播放器请求", requires_body=true, binary_body_mode=true
@@ -28,6 +29,7 @@ request if ${url} ~= /^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)/i 
 response if ${url} ~= /^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=(Official|External)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/YouTube_Composite_Subtitles_response.js") with tag="YouTube合成定时文本响应", requires_body=true
 response if ${url} ~= /^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=Translate/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/YouTube_Subtitles_Translate_response.js") with tag="YouTube翻译定时文本响应", requires_body=true
 
+# YouTube Music歌词翻译
 request if ${url} ~= /^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse\?(.*)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag="JSON·YouTube Music浏览请求", requires_body=true
 request if ${url} ~= /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse\?(.*)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/YouTube_Subtitles_request.js", {${Type}, ${AutoCC}, ${ShowOnly}, ${Position}}) with tag="Proto·YouTube Music浏览请求", requires_body=true, binary_body_mode=true
 response if ${url} ~= /^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/YouTube_Subtitles_Translate_response.js") with tag="JSON·YouTube Music翻译歌词响应", requires_body=true

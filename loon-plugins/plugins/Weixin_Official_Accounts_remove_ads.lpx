@@ -9,16 +9,21 @@
 #!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
 #!openUrl=https://apps.apple.com/app/id414478124
-# 精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+# 精选：源自 kelee（https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/Kelee/lpx/Weixin_Official_Accounts_remove_ads.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN-SUFFIX, wxs.qq.com, REJECT
 
 [Rewrite]
+# 移除公众号中的推广内容 //mp.weixin.qq.com
+# ^http:\/\/\w+\.wxs\.qq\.com\/\d+\/\d+\/(snscosdownload|snssvpdownload)\/(SH|SZ)\/reserved\/\w+ reject-dict
 request if ${url} ~= /^https:\/\/mp\.weixin\.qq\.com\/mp\/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\?/i then reject_dict(200)
 
+# 移除微信公众号文章底栏都在搜 @wish
 request if ${url} ~= /^https:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword/i then reject_dict(200)
 
+# [Script]
+# http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad script-path=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/Weixin_Official_Accounts_remove_ads.js, requires-body=true, tag=微信公众号去广告
 
 [MitM]
 hostname=mp.weixin.qq.com
