@@ -1,14 +1,15 @@
-#!name=菜鸟去广告
-#!desc=过滤菜鸟广告
-#!openUrl=https://apps.apple.com/app/id951610982
+# 菜鸟去广告 (Loon, upstream kelee)
+#!name=菜鸟去广告【自用】
+#!desc=【自用精选·kelee】过滤菜鸟广告
 #!author=小白脸
-#!tag=去广告
-#!system=
-#!system_version=
-#!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cainiao.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Cainiao_remove_ads.lpx
+#!tag=去广告
+#!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
+#!openUrl=https://apps.apple.com/app/id951610982
+# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/nbcps-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn/i then reject(404)

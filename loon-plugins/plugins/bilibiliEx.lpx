@@ -1,11 +1,14 @@
-#!name = bilibiliEx【自用】
-#!desc =【自用整理】 bilibiliEx！by nekosayax
-#!author = nekosayax
-#!homepage = https://github.com/nekosayax/bilibiliEx
-#!icon = https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/icon/bilibili.png
-#!loon_version = 3.5.1(988)
-#!date = 2026-12-30
-#!tag = ツキユキサヤ
+# bilibiliEx (Loon, upstream nekosayax/bilibiliEx)
+#!name=bilibiliEx【自用】
+#!desc=【自用精选·nekosayax】bilibiliEx！by nekosayax
+#!author=nekosayax
+#!homepage=https://github.com/nekosayax/bilibiliEx
+#!icon=https://raw.githubusercontent.com/nekosayax/bilibiliEx/main/icon/bilibili.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/bilibiliEx.lpx
+#!tag=ツキユキサヤ
+#!loon_version=3.5.1(988)
+#!date=2026-12-30
+# 自用精选：源自 nekosayax（https://github.com/nekosayax/bilibiliEx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 过滤推荐页视频流 = switch,true,tag=过滤推荐页视频流

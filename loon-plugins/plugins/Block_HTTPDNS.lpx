@@ -1,14 +1,14 @@
-#!name=HTTPDNS拦截器
-#!desc=此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。
-#!openUrl=
+# HTTPDNS拦截器 (Loon, upstream kelee)
+#!name=HTTPDNS拦截器【自用】
+#!desc=【自用精选·kelee】此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], VirgilClyne[https://github.com/VirgilClyne]
-#!tag=去广告, 依赖
-#!system=
-#!system_version=
-#!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Block_HTTPDNS.lpx
+#!tag=去广告, 依赖
+#!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
+# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN-KEYWORD, httpdns, REJECT

@@ -1,14 +1,15 @@
-#!name=七猫小说去广告
-#!desc=移除大部分七猫小说广告，但受限于七猫小说自身对MitM和VPN状态的检测，部分页面广告无法移除。
-#!openUrl=https://apps.apple.com/app/id1387717110
+# 七猫小说去广告 (Loon, upstream kelee)
+#!name=七猫小说去广告【自用】
+#!desc=【自用精选·kelee】移除大部分七猫小说广告，但受限于七猫小说自身对MitM和VPN状态的检测，部分页面广告无法移除。
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!tag=去广告
-#!system=
-#!system_version=
-#!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SevenCat.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/SevenCat_remove_ads.lpx
+#!tag=去广告
+#!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
+#!openUrl=https://apps.apple.com/app/id1387717110
+# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN, cdn-ad.wtzw.com, REJECT

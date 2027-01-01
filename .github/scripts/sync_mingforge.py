@@ -68,9 +68,20 @@ def transform_plugin(text: str, item: dict, manifest: dict, script_map: dict, wa
     if item.get("icon_repo"):
         fields["icon"] = raw_url(self_base, item["icon_repo"])
     fields["raw-url"] = raw_url(self_base, item["target"])
+    # 统一注释风格（同 DouyuLive.lpx）：补齐缺失项
+    fields.setdefault("author", "mingforge")
+    fields.setdefault("homepage", f"https://github.com/{manifest['upstream_repo']}")
+    fields.setdefault("icon", raw_url(self_base, "icons/AdBlock.png"))
+    fields.setdefault("tag", "去广告")
+    fields.setdefault("loon_version", "3.5.1(998)")
+    fields.setdefault("date", "2027-01-01")
     order = ["name", "desc", "author", "homepage", "icon", "raw-url", "tag",
              "loon_version", "date", "tg-channel"]
-    out = [v for k, v in header if k is None]
+    first = next((v for k, v in header if k is None and "(Loon" in v), None)
+    if not first:
+        base = item["name"].replace("【自用】", "")
+        first = f"# {base} (Loon, upstream {manifest['upstream_repo']})"
+    out = [first]
     seen = set()
     for key in order:
         if key in fields:
@@ -80,8 +91,8 @@ def transform_plugin(text: str, item: dict, manifest: dict, script_map: dict, wa
         if key and key not in seen and key in fields:
             out.append(f"#!{key}={fields[key]}")
             seen.add(key)
-    out.append(f"# 自用精选：源自 {manifest['upstream_repo']} {item['source']}，"
-               "原作者见 #!author；引用脚本已收进本仓库 loon-plugins/scripts/。")
+    out.append(f"# 自用精选：源自 mingforge（{manifest['upstream_repo']} {item['source']}），"
+               "原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。")
     text = "\n".join(out) + "\n\n" + "\n".join(body).lstrip("\n")
     if not text.endswith("\n"):
         text += "\n"

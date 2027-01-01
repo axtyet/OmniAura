@@ -1,14 +1,17 @@
-#!name=Apple天气增强
-#!desc=解锁Apple天气的全部功能、替换空气质量数据源、添加下一小时降水数据、添加天气数据。
-#!openUrl=https://itunes.apple.com/app/id1069513131
+# Apple天气增强 (Loon, upstream kelee)
+#!name=Apple天气增强【自用】
+#!desc=【自用精选·kelee】解锁Apple天气的全部功能、替换空气质量数据源、添加下一小时降水数据、添加天气数据。
 #!author=VirgilClyne[https://github.com/VirgilClyne], WordlessEcho[https://github.com/WordlessEcho], 001[https://github.com/001ProMax]
-#!tag=功能增强
-#!system=iOS, iPadOS, macOS, watchOS
-#!system_version=18
-#!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AppleWeather.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AppleWeatherEnhancer.lpx
+#!tag=功能增强
+#!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
+#!openUrl=https://itunes.apple.com/app/id1069513131
+#!system=iOS, iPadOS, macOS, watchOS
+#!system_version=18
+# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 Weather.Provider=select, "ColorfulClouds", "WeatherKit", "QWeather", tag=[天气]数据源, desc=使用选定的数据源替换天气数据。

@@ -1,14 +1,14 @@
-#!name=节点检测工具
-#!desc=适用于Loon的节点检测工具，可进行地理位置、节点解锁、入口落地等查询。请在所有节点页面选择一个节点长按，出现菜单后进行测试。
-#App链接=
+# 节点检测工具 (Loon, upstream Moli-X/Tool)
+#!name=节点检测工具【自用】
+#!desc=【自用精选·xream】适用于Loon的节点检测工具，可进行地理位置、节点解锁、入口落地等查询。请在所有节点页面选择一个节点长按，出现菜单后进行测试。
 #!author=xream[https://github.com/xream], Keywos[https://github.com/Keywos], KOP-XIAO[https://github.com/KOP-XIAO], dcpengx[https://github.com/Moli-X/Tool/blob/X/Loon/Readme.md]
-#!tag=节点检测
-#!system=
-#!system_version=
-#!loon_version=3.5.1(998)
 #!homepage=https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Node_detection_tool.plugin
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Node_detection_tool.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Node_detection_tool.plugin
+#!tag=节点检测
+#!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
+# 自用精选：源自 xream（https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Node_detection_tool.plugin），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Script]
 generic then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/Script-NetworkEntryAndExitQueries.js") with tag="入口落地查询", img_url="globe.asia.australia.system", timeout=10

@@ -1,9 +1,15 @@
-#!name = 秋风去广告【自用】
-#!desc=【自用整理】Update time: 2026-12-30 22:03:39 UTC+8\nHomepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
-#!category=广告拦截
+# 秋风去广告 (Loon, upstream TG-Twilight)
+#!name=秋风去广告【自用】
+#!desc=【自用精选·TG-Twilight】Update time: 2026-12-30 22:03:39 UTC+8\nHomepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 #!author=TG-Twilight[https://github.com/TG-Twilight]
-#!icon=https://avatars.githubusercontent.com/u/121682528?s=144
 #!homepage=https://awavenue.top
+#!icon=https://avatars.githubusercontent.com/u/121682528?s=144
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/AWAvenue-Ads-Rule.lpx
+#!tag=去广告
+#!loon_version=3.5.1(998)
+#!date=2027-01-01
+#!category=广告拦截
+# 自用精选：源自 TG-Twilight（https://awavenue.top），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 IP-CIDR,111.20.26.186/32,REJECT,no-resolve,pre-matching

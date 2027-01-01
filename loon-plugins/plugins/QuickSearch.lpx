@@ -1,14 +1,15 @@
-#!name=快捷搜索
-#!desc=为Safari提供快速切换搜索引擎的能力，在插件列表中点击此插件上的链接查看使用方法。
-#!openUrl=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/QuickSearch/README.md
+# 快捷搜索 (Loon, upstream kelee)
+#!name=快捷搜索【自用】
+#!desc=【自用精选·kelee】为Safari提供快速切换搜索引擎的能力，在插件列表中点击此插件上的链接查看使用方法。
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!tag=去广告
-#!system=
-#!system_version=
-#!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Safari.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/QuickSearch.lpx
+#!tag=去广告
+#!loon_version=3.5.1(998)
 #!date=2026-10-16 11:03:37
+#!openUrl=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/QuickSearch/README.md
+# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rewrite]
 

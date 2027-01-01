@@ -1,11 +1,16 @@
-#!name=墨鱼手记页一键添加插件
-#!desc=Tab栏显示Loon，代表网页变身成功，即可一键添加插件
+# 墨鱼手记页一键添加插件 (Loon, upstream @ddgksf2013)
+#!name=墨鱼手记页一键添加插件【自用】
+#!desc=【自用精选·@ddgksf2013】Tab栏显示Loon，代表网页变身成功，即可一键添加插件
 #!author=@ddgksf2013 @小白脸 @xream @keywos @ckyb
-#!tag=工具
-#!icon=https://avatars.githubusercontent.com/u/116851128?v=4
 #!homepage=https://ddgksf2013.top
+#!icon=https://avatars.githubusercontent.com/u/116851128?v=4
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ScriptHub.Loon.plugin
+#!tag=工具
+#!loon_version=3.5.1(998)
+#!date=2027-01-01
 #!openurl=https://ddgksf2013.top
 #!pluginUrl=https://ddgksf2013.top/module/ScriptHub.Loon.plugin
+# 自用精选：源自 @ddgksf2013（https://ddgksf2013.top），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [General]
 force-http-engine-hosts = script.hub, *.script.hub

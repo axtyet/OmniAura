@@ -1,16 +1,16 @@
-#!name=Script Hub: 重写 & 规则集转换
-#!desc=https://script.hub
+# Script Hub: 重写 & 规则集转换 (Loon, upstream Moli-X/Tool)
+#!name=Script Hub: 重写 & 规则集转换【自用】
+#!desc=【自用精选·@小白脸】https://script.hub
 #!author=@小白脸 @xream @keywos @ckyb[https://github.com/Moli-X/Tool/blob/X/Loon/Readme.md]
-#!tag=工具
 #!homepage=https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script-Hub.plugin
-#App链接=https://script.hub/
 #!icon=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/assets/icon-dark.png
-#!select=启用插件随机图标, 启用, 禁用
-#!select=替换原始插件图标, 启用, 禁用
-#!select=插件随机图标合集, Doraemon(100P),Shin-chan(100P),Weslie-Wolffy(100P),Tom-Jerry(100P),Genshin(160P),Shin-Miya(100P),OnePiece(100P),Stitch(100P),Pokemon(112P),PokemonGif(56P),Digimon(56P),Transformers(48P),Maruko-chan(100P),AttackOnTitan(84P),Naruto(284P)
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Script-Hub.plugin
+#!tag=工具
+#!loon_version=3.5.1(998)
+#!date=2027-01-01
 #!select=ScriptHub通知, 开启通知, 关闭通知, 跟随链接
-#!input=Parser_body_max
 #!input=Parser_http_timeout
+# 自用精选：源自 @小白脸（https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script-Hub.plugin），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN,scripthub.vercel.app,PROXY

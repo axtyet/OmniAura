@@ -8,7 +8,7 @@
 #!tag=ツキユキサヤ
 #!loon_version=3.5.1(983)
 #!date=2026-12-28
-# 自用精选：源自 mingforge/ios-rules rewrite/Loon/百度贴吧-nekosayax.lpx，原作者见 #!author；引用脚本已收进本仓库 loon-plugins/scripts/。
+# 自用精选：源自 mingforge（https://github.com/nekosayax/TiebaLite），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 抓取签到参数 = switch,true,tag=抓取签到参数

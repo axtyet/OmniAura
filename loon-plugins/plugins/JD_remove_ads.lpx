@@ -1,14 +1,15 @@
-#!name=京东去广告
-#!desc=移除京东开屏广告，精简我的页面产品推广。
-#!openUrl=https://apps.apple.com/app/id414245413
+# 京东去广告 (Loon, upstream kelee)
+#!name=京东去广告【自用】
+#!desc=【自用精选·kelee】移除京东开屏广告，精简我的页面产品推广。
 #!author=RuCu6[https://github.com/RuCu6], Maasea[https://github.com/Maasea]
-#!tag=去广告
-#!system=
-#!system_version=
-#!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/JD_remove_ads.lpx
+#!tag=去广告
+#!loon_version=3.5.1(998)
 #!date=2026-10-02 13:57:49
+#!openUrl=https://apps.apple.com/app/id414245413
+# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 URL-REGEX, "^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT

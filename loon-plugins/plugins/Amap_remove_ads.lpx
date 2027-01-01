@@ -1,14 +1,15 @@
-#!name=高德地图去广告
-#!desc=移除开屏广告、首页推荐、搜索推荐、打车广告、地点推荐及广告，精简我的页面。
-#!openUrl=https://apps.apple.com/app/id461703208
+# 高德地图去广告 (Loon, upstream kelee)
+#!name=高德地图去广告【自用】
+#!desc=【自用精选·kelee】移除开屏广告、首页推荐、搜索推荐、打车广告、地点推荐及广告，精简我的页面。
 #!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!tag=去广告
-#!system=
-#!system_version=
-#!loon_version=3.4.0(962)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Amap.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Amap_remove_ads.lpx
+#!tag=去广告
+#!loon_version=3.4.0(962)
 #!date=2026-10-20 12:06:08
+#!openUrl=https://apps.apple.com/app/id461703208
+# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\?/i then reject_dict(200)

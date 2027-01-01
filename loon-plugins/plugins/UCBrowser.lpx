@@ -1,13 +1,15 @@
-#!name=UC浏览器去广告
-#!desc=移除开屏广告、弹窗及推送，拦截广告与统计域名。某些APP要清除缓存或者重新安装拦截广告才会生效！
+# UC浏览器去广告 (Loon, upstream fmz200/wool_scripts)
+#!name=UC浏览器去广告【自用】
+#!desc=【自用精选·奶思】移除开屏广告、弹窗及推送，拦截广告与统计域名。某些APP要清除缓存或者重新安装拦截广告才会生效！
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/axtyet/OriginGlean/main/upstream/wool_scripts/icons/apps/UCBrowser.png
 #!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/UCBrowser.lpx
-#!tg-channel=https://t.me/inaisi
+#!tag=去广告
+#!loon_version=3.5.1(998)
 #!date=2026-11-11 21:17:23
-#############################################
-
+#!tg-channel=https://t.me/inaisi
+# 自用精选：源自 奶思（https://github.com/fmz200/wool_scripts），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Rule]
 DOMAIN, safe.ucweb.com, REJECT

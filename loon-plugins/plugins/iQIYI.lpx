@@ -5,12 +5,11 @@
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/iqiyi.png
 #!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/iQIYI.lpx
+#!tag=去广告
+#!loon_version=3.5.1(998)
 #!date=2026-11-11 21:17:23
 #!tg-channel=https://t.me/inaisi
-# 自用精选：源自 mingforge/ios-rules rewrite/Loon/爱奇艺.lpx，原作者见 #!author；引用脚本已收进本仓库 loon-plugins/scripts/。
-
-#############################################
-
+# 自用精选：源自 mingforge（https://github.com/fmz200/wool_scripts），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 aiqiyi_enable = switch,true,false,tag=爱奇艺-脚本开关

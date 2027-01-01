@@ -1,13 +1,15 @@
-#!name=小红书
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+# 小红书 (Loon, upstream fmz200/wool_scripts)
+#!name=小红书【自用】
+#!desc=【自用精选·奶思】某些APP要清除缓存或者重新安装拦截广告才会生效！
 #!author=奶思
 #!homepage=https://github.com/fmz200/wool_scripts
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/xiaohongshu.png
-#!raw-url=https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partX/Xiaohongshu.lpx
-#!tg-channel=https://t.me/inaisi
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Xiaohongshu.lpx
+#!tag=自用
+#!loon_version=3.5.1(998)
 #!date=2026-10-01 22:20:00
-#############################################
-
+#!tg-channel=https://t.me/inaisi
+# 自用精选：源自 奶思（https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partX/Xiaohongshu.lpx），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 xhs_enable = switch,true,false,tag=小红书-脚本开关

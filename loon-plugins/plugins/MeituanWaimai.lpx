@@ -7,7 +7,8 @@
 #!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/MeituanWaimai.lpx
 #!tag=去广告
 #!loon_version=3.5.3(1014)
-# 自用精选：源自 mingforge/ios-rules rewrite/Loon/美团外卖-xingjiu29.lpx，原作者见 #!author；引用脚本已收进本仓库 loon-plugins/scripts/。
+#!date=2027-01-01
+# 自用精选：源自 mingforge（https://t.me/XinG9102），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 hide_tab_shenquan = switch, true, tag = 隐藏底栏神券, desc = 隐藏首页底部导航栏神券标签

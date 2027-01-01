@@ -1,13 +1,17 @@
-#!name=哔哩哔哩增强
-#!desc=拜托，没有广告的哔哩哔哩真的超酷的
-#!openUrl=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
+# 哔哩哔哩增强 (Loon, upstream kokoryh/Sparkle)
+#!name=哔哩哔哩增强【自用】
+#!desc=【自用精选·上游】拜托，没有广告的哔哩哔哩真的超酷的
+#!author=上游
 #!homepage=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/bilibili.lpx
 #!tag=Enhancement
+#!loon_version=3.5.1(992)
+#!date=2026-12-18
+#!openUrl=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 #!system=iOS,iPadOS
 #!system_version=15
-#!loon_version=3.5.1(992)
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
-#!date=2026-12-18
+# 自用精选：源自 上游（https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
 displayUpList=select,"show","hide","auto",tag=动态最常访问,desc=show: 显示；hide: 隐藏；auto: 仅当列表中存在直播状态时显示
