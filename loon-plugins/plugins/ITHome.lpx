@@ -1,22 +1,27 @@
-# IT之家 (Loon, upstream-native fmz200/wool_scripts)
+# IT之家去广告 (Loon, upstream kelee)
 #!name=IT之家去广告【自用】
-#!desc=【自用精选·mingforge】某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!author=奶思
-#!homepage=https://github.com/fmz200/wool_scripts
-#!icon=https://raw.githubusercontent.com/axtyet/script-silo/main/icons/ITHome.png
-#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ITHome.lpx
+#!desc=【自用精选·kelee】过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。
+#!openUrl=https://apps.apple.com/app/id570610859
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!tag=去广告
+#!system=
+#!system_version=
 #!loon_version=3.5.1(998)
-#!date=2026-11-11 21:17:23
-#!tg-channel=https://t.me/inaisi
-# 自用精选：源自 mingforge（https://github.com/fmz200/wool_scripts），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
+#!homepage=https://hub.kelee.one
+#!icon=https://hub.kelee.one/icons/app/IThome.png
+#!date=2026-10-02 13:57:49
+#!raw-url=https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ITHome.lpx
+# 自用精选：源自 kelee（https://hub.kelee.one），原作者见 #!author；本仓库整理版，引用脚本以本仓库链接为准。
 
 [Argument]
-itzj_enable = switch,true,false,tag=IT之家-脚本开关
+removePinnedArticles = switch, false, true, tag=移除置顶文章, desc=启用后将移除置顶文章
+removeAllBanners = switch, false, true, tag=移除全部横幅, desc=启用后将移除全部横幅
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/dat\.ruanmei\.com\/ithome\/money\/acd\.json$/i then reject(404)
 
 [Script]
-# 移除 轮播图 置顶文章 信息流广告
-response if ${url} ~= /^https?:\/\/napi\.ithome\.com\/api\/(news\/index|topmenu\/getfeeds)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/mingforge-ithome.js") with enable=${itzj_enable}, tag="ithome", timeout=60, requires_body=true
+response if ${url} ~= /^https:\/\/napi\.ithome\.com\/api\/(news\/indexv2\/iphone\/\d+|topmenu\/getfeeds\?)/i then script("https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/scripts/IThome_remove_ads.js", {${removeAllBanners}, ${removePinnedArticles}}) with tag="IT之家去广告", requires_body=true
 
-[MITM]
-hostname = napi.ithome.com
+[MitM]
+hostname=napi.ithome.com, api.zuihuimai.com, dat.ruanmei.com
