@@ -2,7 +2,7 @@
 
 # 🛡️ Loon 插件与规则
 **自用精选 · 统一托管 · 手动更新**
-[![插件](https://img.shields.io/badge/插件-76-blue?style=flat-square)](#-插件) [![规则](https://img.shields.io/badge/规则-28-green?style=flat-square)](#-规则) [![脚本](https://img.shields.io/badge/脚本-81-orange?style=flat-square)](#-脚本) [![iPhone 配置](https://img.shields.io/badge/iPhone-配置-purple?style=flat-square)](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/iPhone.lcf)
+[![插件](https://img.shields.io/badge/插件-78-blue?style=flat-square)](#-插件) [![规则](https://img.shields.io/badge/规则-28-green?style=flat-square)](#-规则) [![脚本](https://img.shields.io/badge/脚本-83-orange?style=flat-square)](#-脚本) [![iPhone 配置](https://img.shields.io/badge/iPhone-配置-purple?style=flat-square)](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/iPhone.lcf)
 </div>
 
 > 自用的Loon 插件、规则与配置备份：插件收进 plugins/、规则收进 rules/、插件引用的脚本收进 scripts/，插件内脚本链接全部指向本仓库。原作者署名保留在各文件头部，版权归各原作者所有。
@@ -29,7 +29,7 @@
 | **YouTube去广告** | YouTube去广告 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTube_remove_ads.lpx) |
 | **YouTube双语翻译** | YouTube 双语字幕翻译 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTubeSubtitlesTranslation.lpx) |
 
-### 💬 社交社区（12）
+### 💬 社交社区（13）
 | 插件 | 用途 | 来源 | 订阅 |
 |:--|:--|:--:|:--:|
 | **贴吧去广告** | 贴吧精简净化（app2smile 版） | app2smile | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduTiebaLite.lpx) |
@@ -43,7 +43,8 @@
 | **微信小程序去广告** | 微信小程序去广告 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/WexinMiniPrograms_Remove_ads.lpx) |
 | **小黑盒去广告** | 小黑盒去广告 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/XiaoHeiHe_remove_ads.lpx) |
 | **小红书** | 小红书去广告 | 奶思 | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Xiaohongshu.lpx) |
-| **知乎去广告** | 知乎去广告 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Zhihu_remove_ads.lpx) |
+| **知乎去广告** | 知乎去广告（kelee 版） | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Zhihu_remove_ads.lpx) |
+| **知乎去广告（杏九）** | 知乎全场景去广告，60 项细分开关 | 杏九 | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Zhihu.plugin) |
 
 ### 🛍️ 购物生活（14）
 | 插件 | 用途 | 来源 | 订阅 |
@@ -63,7 +64,7 @@
 | **淘宝去广告** | 淘宝去广告 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Taobao_remove_ads.lpx) |
 | **下厨房去广告** | 下厨房去广告 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/XiaChuFang_remove_ads.lpx) |
 
-### ✈️ 出行地图（5）
+### ✈️ 出行地图（6）
 | 插件 | 用途 | 来源 | 订阅 |
 |:--|:--|:--:|:--:|
 | **12306去广告** | 12306去广告 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/12306_remove_ads.lpx) |
@@ -71,6 +72,7 @@
 | **百度地图去广告** | 百度地图去广告与精简 | 杏九 | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/BaiduMap.lpx) |
 | **南方航空去广告** | 南航 App 去广告 | 奶思 | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/ChinaSouthernAirlines.lpx) |
 | **航旅纵横去广告** | 航旅纵横去广告 | kelee | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Umetrip_remove_ads.lpx) |
+| **华住会去广告** | 华住会去广告与页面精简 | 杏九 | [安装](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Huazhu.plugin) |
 
 ### 📚 阅读资讯（4）
 | 插件 | 用途 | 来源 | 订阅 |
@@ -170,4 +172,4 @@
 
 ## 📜 脚本
 
-`scripts/` 共 81 个，均为插件引用脚本，链接全部指向本仓库。插件注释统一格式：首行来源、`#!name=名称`、`#!desc=【精选·来源】功能`，保留原作者与 homepage。
+`scripts/` 共 83 个，均为插件引用脚本，链接全部指向本仓库。插件注释统一格式：首行来源、`#!name=名称`、`#!desc=【精选·来源】功能`，保留原作者与 homepage。
