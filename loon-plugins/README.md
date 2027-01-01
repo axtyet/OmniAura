@@ -1,10 +1,12 @@
 # Loon 插件与规则
 
-更新方式约定：插件与规则订阅均设**手动更新**。安装时复制表中链接，在 Loon 中以插件/规则订阅添加，并按表设置策略。
+自用的Loon 插件、规则与配置备份：插件收进 plugins/、规则收进 rules/、插件引用的脚本收进 scripts/，插件内脚本链接全部指向本仓库。原作者署名保留在各文件头部，版权归各原作者所有。
+
+更新方式约定：插件与规则订阅均设**手动更新**。安装时复制表中链接，在 Loon 中以插件/规则订阅添加。
 
 ## 一、仓库全部插件
 
-`plugins/` 共 76 个插件文件，下表列 75 个（另有 1 个按要求不在此列）。
+`plugins/` 共 76 个插件文件，下表全部列出。
 
 | 插件 | 文件 | 用途 | 来源 |
 |---|---|---|---|
@@ -80,6 +82,7 @@
 | 小黑盒去广告 | [XiaoHeiHe_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/XiaoHeiHe_remove_ads.lpx) | 小黑盒去广告 | kelee |
 | 小红书 | [Xiaohongshu.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Xiaohongshu.lpx) |  | 奶思 |
 | 喜马拉雅去广告 | [Ximalaya.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Ximalaya.lpx) | 喜马拉雅去广告 | 奶思 |
+| 优酷去广告 | [Youku.plugin](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Youku.plugin) | 优酷去广告 | 杏九 |
 | YouTube去广告 | [YouTube_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTube_remove_ads.lpx) | YouTube去广告 | kelee |
 | YouTube双语翻译 | [YouTubeSubtitlesTranslation.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/YouTubeSubtitlesTranslation.lpx) |  | kelee |
 | 知乎去广告 | [Zhihu_remove_ads.lpx](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/plugins/Zhihu_remove_ads.lpx) | 知乎去广告 | kelee |
@@ -88,36 +91,36 @@
 
 `rules/` 共 **28 条**。⚠️ 部分规则多有重叠，表中已注明二选一关系，不要叠加同类。
 
-| 规则 | 文件 | 条数 | 用途 | 建议策略 | 来源 |
-|---|---|---:|---|---|---|
-| AdvertisingLite | [AdvertisingLite.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AdvertisingLite.list) | 376 | 轻量广告拦截，与 Advertising.lsr/秋风去广告勿全开 | REJECT | mingforge |
-| AI | [AI.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AI.lsr) | 245 | AI 服务分流 | 美国节点 | kelee |
-| AppleCDN | [AppleCDN.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AppleCDN.list) | 58 | Apple CDN 下载分流，与 Apple.lsr 二选一 | 直连/自选 | mingforge |
-| BiliBili | [BiliBili.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/BiliBili.list) | 134 | 哔哩哔哩单独分流 | 直连/自选 | mingforge |
-| BlockHttpDNS | [BlockHttpDNS.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/BlockHttpDNS.list) | 63 | 拦截 HTTPDNS，与 HTTPDNS 拦截器插件二选一 | REJECT | mingforge |
-| ChinaMedia | [ChinaMedia.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ChinaMedia.list) | 453 | 国内流媒体分流，与 CNMedia.lsr 二选一 | 直连/国内媒体 | mingforge |
-| Disney | [Disney.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Disney.list) | 262 | Disney+ 分流 | 流媒体策略组 | mingforge |
-| GEOIP_CN | [GEOIP_CN.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/GEOIP_CN.lsr) | 1 | 中国 IP 直连（GEOIP,CN） | DIRECT | Tartarus2014 |
-| Github | [Github.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Github.lsr) | 6 | GitHub 分流 | 节点选择 | Tartarus2014 |
-| GlobalAI | [GlobalAI.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/GlobalAI.list) | 922 | 全球 AI 服务分流，与 AI.lsr 二选一勿叠加 | AI 策略组 | mingforge |
-| GlobalMedia | [GlobalMedia.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/GlobalMedia.list) | 1021 | 全球流媒体总集，与单项媒体规则二选一 | 流媒体策略组 | mingforge |
-| PikPak | [PikPak.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/PikPak.list) | 14 | PikPak 分流 | 网盘策略组 | mingforge |
-| Spotify | [Spotify.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Spotify.list) | 42 | Spotify 分流 | 流媒体/自选 | mingforge |
-| Tailscale | [Tailscale.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Tailscale.list) | 3 | Tailscale 域名直连，务必 DIRECT | DIRECT | mingforge |
-| TestFlight | [TestFlight.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/TestFlight.lsr) | 2 | TestFlight 分流 | 节点选择 | Tartarus2014 |
-| 全球直连 | [Direct.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Direct.lsr) | 24 | 全球直连规则集 | DIRECT | Tartarus2014 |
-| 全球规则 | [ProxyGFWlist.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ProxyGFWlist.list) | 7381 | 全球代理规则集 | 节点选择 | ACL4SSR |
-| 去广告 | [Advertising.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Advertising.lsr) | 969 | 广告域名拦截 | REJECT | Tartarus2014 |
-| 国内域名 | [ChinaMaxNoIP.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ChinaMaxNoIP.list) | 125 | 国内域名直连（无 IP 版） | DIRECT | blackmatrix7 |
-| 国内媒体 | [CNMedia.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/CNMedia.lsr) | 16 | 国内媒体分流（上游 CN.lsr） | 港台番剧 | Tartarus2014 |
-| 奈飞视频 | [Netflix.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Netflix.lsr) | 12 | Netflix 分流 | 奈飞视频 | Tartarus2014 |
-| 局域网 | [LocalAreaNetwork.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/LocalAreaNetwork.list) | 37 | 局域网与保留地址直连 | DIRECT | ACL4SSR |
-| 巴哈姆特 | [Bahamut.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Bahamut.lsr) | 5 | 巴哈姆特动画疯分流 | 巴哈姆特 | Tartarus2014 |
-| 油管视频 | [YouTube.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/YouTube.lsr) | 12 | YouTube 分流 | 油管视频 | Tartarus2014 |
-| 玩偶站点 | [ResourceSite.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ResourceSite.lsr) | 21 | 玩偶站点直连 | DIRECT | eulac-dev |
-| 电报消息 | [Telegram.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Telegram.lsr) | 29 | Telegram 分流 | 电报消息 | Tartarus2014 |
-| 网盘站点 | [PanVod.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/PanVod.lsr) | 52 | 网盘站点直连 | DIRECT | eulac-dev |
-| 苹果服务 | [Apple.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Apple.lsr) | 20 | Apple 服务分流 | 苹果服务 | Tartarus2014 |
+| 规则 | 文件 | 条数 | 用途 | 来源 |
+|---|---|---:|---|---|
+| AdvertisingLite | [AdvertisingLite.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AdvertisingLite.list) | 376 | 轻量广告拦截，与 Advertising.lsr/秋风去广告勿全开 | mingforge |
+| AI | [AI.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AI.lsr) | 245 | AI 服务分流 | kelee |
+| AppleCDN | [AppleCDN.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/AppleCDN.list) | 58 | Apple CDN 下载分流，与 Apple.lsr 二选一 | mingforge |
+| BiliBili | [BiliBili.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/BiliBili.list) | 134 | 哔哩哔哩单独分流 | mingforge |
+| BlockHttpDNS | [BlockHttpDNS.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/BlockHttpDNS.list) | 63 | 拦截 HTTPDNS，与 HTTPDNS 拦截器插件二选一 | mingforge |
+| ChinaMedia | [ChinaMedia.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ChinaMedia.list) | 453 | 国内流媒体分流，与 CNMedia.lsr 二选一 | mingforge |
+| Disney | [Disney.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Disney.list) | 262 | Disney+ 分流 | mingforge |
+| GEOIP_CN | [GEOIP_CN.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/GEOIP_CN.lsr) | 1 | 中国 IP 直连（GEOIP,CN） | Tartarus2014 |
+| Github | [Github.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Github.lsr) | 6 | GitHub 分流 | Tartarus2014 |
+| GlobalAI | [GlobalAI.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/GlobalAI.list) | 922 | 全球 AI 服务分流，与 AI.lsr 二选一勿叠加 | mingforge |
+| GlobalMedia | [GlobalMedia.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/GlobalMedia.list) | 1021 | 全球流媒体总集，与单项媒体规则二选一 | mingforge |
+| PikPak | [PikPak.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/PikPak.list) | 14 | PikPak 分流 | mingforge |
+| Spotify | [Spotify.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Spotify.list) | 42 | Spotify 分流 | mingforge |
+| Tailscale | [Tailscale.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Tailscale.list) | 3 | Tailscale 域名直连，务必 DIRECT | mingforge |
+| TestFlight | [TestFlight.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/TestFlight.lsr) | 2 | TestFlight 分流 | Tartarus2014 |
+| 全球直连 | [Direct.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Direct.lsr) | 24 | 全球直连规则集 | Tartarus2014 |
+| 全球规则 | [ProxyGFWlist.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ProxyGFWlist.list) | 7381 | 全球代理规则集 | ACL4SSR |
+| 去广告 | [Advertising.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Advertising.lsr) | 969 | 广告域名拦截 | Tartarus2014 |
+| 国内域名 | [ChinaMaxNoIP.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ChinaMaxNoIP.list) | 125 | 国内域名直连（无 IP 版） | blackmatrix7 |
+| 国内媒体 | [CNMedia.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/CNMedia.lsr) | 16 | 国内媒体分流（上游 CN.lsr） | Tartarus2014 |
+| 奈飞视频 | [Netflix.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Netflix.lsr) | 12 | Netflix 分流 | Tartarus2014 |
+| 局域网 | [LocalAreaNetwork.list](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/LocalAreaNetwork.list) | 37 | 局域网与保留地址直连 | ACL4SSR |
+| 巴哈姆特 | [Bahamut.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Bahamut.lsr) | 5 | 巴哈姆特动画疯分流 | Tartarus2014 |
+| 油管视频 | [YouTube.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/YouTube.lsr) | 12 | YouTube 分流 | Tartarus2014 |
+| 玩偶站点 | [ResourceSite.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/ResourceSite.lsr) | 21 | 玩偶站点直连 | eulac-dev |
+| 电报消息 | [Telegram.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Telegram.lsr) | 29 | Telegram 分流 | Tartarus2014 |
+| 网盘站点 | [PanVod.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/PanVod.lsr) | 52 | 网盘站点直连 | eulac-dev |
+| 苹果服务 | [Apple.lsr](https://raw.githubusercontent.com/axtyet/script-silo/main/loon-plugins/rules/Apple.lsr) | 20 | Apple 服务分流 | Tartarus2014 |
 
 注意：Tailscale 务必走 DIRECT；BlockHttpDNS 规则与 HTTPDNS 拦截器插件二选一；AdvertisingLite 与 Advertising/秋风去广告勿全开；GlobalAI 与 AI.lsr 二选一；GlobalMedia 与油管/奈飞等单项媒体规则二选一。
 
