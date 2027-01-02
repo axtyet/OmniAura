@@ -65,9 +65,9 @@ var index_config_default = {
   },
   danmu: {
     urls: [
-      { address: "https://dm.wodenas.xin/xiatianembydmff", name: "夏天" },
-      { address: "https://danmu.longemby.com/lilyemby", name: "Lily" },
-      { address: "https://dandan.wenjian.de/wenjian", name: "稳健" }
+      { address: "https://dandan.wenjian.de/wenjian", name: "稳健" },
+      { address: "https://dmfl.us.ci", name: "Uncle Joel" },
+      { address: "https://danmu.qianting168.com/456765847636987622146901", name: "小助理" }
     ],
     format: "xml",
     autoPush: true,
