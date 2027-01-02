@@ -7,7 +7,7 @@
 iOS 猫影视等支持猫源 bundle 的 App 用这个：
 
 ```
-https://raw.githubusercontent.com/axtyet/OmniAura/main/CatVod/index.js.md5
+https://raw.githubusercontent.com/axtyet/script-silo/main/CatVod/index.js.md5
 ```
 
 ## 目录结构
@@ -48,3 +48,5 @@ npm run build
 字段：`ali_token`、`quark_cookie`、`uc_cookie`、`uc_token`、`y115_cookie`、`baidu_cookie`、`tianyi_cookie`、`pan123_cookie`、`pan123_token`、`pikpak_cookie`、`xunlei_cookie`。
 
 凭据只保存在 App 本地 `db.json`，不上传；仓库内 `index.config.js` 与源码中均为空占位，不含任何账号信息。填入自己的凭据时请勿提交到公开仓库。
+
+弹幕：配置中心「综合设置 → 弹幕设置」可开关自动推送、勾选预置弹幕源（默认启用夏天/Lily/稳健）、填自定义源与格式。

@@ -63,6 +63,16 @@ var index_config_default = {
     token: "",
     refresh_token: ""
   },
+  danmu: {
+    urls: [
+      { address: "https://dm.wodenas.xin/xiatianembydmff", name: "夏天" },
+      { address: "https://danmu.longemby.com/lilyemby", name: "Lily" },
+      { address: "https://dandan.wenjian.de/wenjian", name: "稳健" }
+    ],
+    format: "xml",
+    autoPush: true,
+    autoPushBlacklist: []
+  },
   alist: [],
   color: []
 };
